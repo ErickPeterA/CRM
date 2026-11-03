@@ -1,8 +1,13 @@
 import { createRootRoute, HeadContent, Link, Outlet, Scripts } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import '@fontsource/roboto/400.css'
+import '@fontsource/roboto/500.css'
+import '@fontsource/roboto/600.css'
+import '@fontsource/roboto/700.css'
 import '../tailwind.css'
 import '../styles.css'
 import '../styles-overrides.css'
+import '../brand-theme.css'
 import { getCurrentUser } from '../lib/auth.functions'
 
 export const Route = createRootRoute({

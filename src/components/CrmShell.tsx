@@ -48,6 +48,7 @@ export function CrmShell({ children, title, eyebrow, action, fluid = false }: { 
       </Link>
       <SidebarSection label="COMERCIAL">
         <NavLink to="/crm" icon={<PipelineIcon />}>Pipeline</NavLink>
+        <NavLink to="/crm/arquivados" icon={<ArchiveIcon />}>Arquivados</NavLink>
         <NavLink to="/clientes" icon={<BuildingIcon />}>Clientes e contatos</NavLink>
         <NavLink to="/produtos" icon={<BoxIcon />}>Portfólio</NavLink>
       </SidebarSection>
@@ -64,10 +65,11 @@ export function CrmShell({ children, title, eyebrow, action, fluid = false }: { 
 }
 
 function SidebarSection({ label, children, className = 'mt-7' }: { label: string; children: ReactNode; className?: string }) { return <section className={className}><p className="mb-2 px-3 text-[8px] font-bold tracking-[1.5px] text-[#688f80] max-lg:hidden">{label}</p><nav className="grid gap-1">{children}</nav></section> }
-function NavLink({ to, icon, children }: { to: '/crm' | '/crm/propostas' | '/clientes' | '/produtos'; icon: ReactNode; children: ReactNode }) { return <Link to={to} activeOptions={{ exact: to === '/crm' }} activeProps={{ className: 'bg-white/10 !text-white' }} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[12px] text-[#a9c2b8] no-underline transition hover:bg-white/[.07] hover:text-white max-lg:justify-center max-lg:px-0 [&_svg]:size-4"><span>{icon}</span><span className="max-lg:hidden">{children}</span></Link> }
+function NavLink({ to, icon, children }: { to: '/crm' | '/crm/arquivados' | '/crm/propostas' | '/clientes' | '/produtos'; icon: ReactNode; children: ReactNode }) { return <Link to={to} activeOptions={{ exact: to === '/crm' }} activeProps={{ className: 'bg-white/10 !text-white' }} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[12px] text-[#a9c2b8] no-underline transition hover:bg-white/[.07] hover:text-white max-lg:justify-center max-lg:px-0 [&_svg]:size-4"><span>{icon}</span><span className="max-lg:hidden">{children}</span></Link> }
 function initials(name: string) { return name.split(' ').filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() }
 const iconClass = 'size-4 fill-none stroke-current stroke-[1.7]'
 function PipelineIcon() { return <svg viewBox="0 0 24 24" className={iconClass}><path d="M4 5h16M6 9v10m6-10v10m6-10v10M4 19h16" /></svg> }
+function ArchiveIcon() { return <svg viewBox="0 0 24 24" className={iconClass}><path d="M4 8v12h16V8M3 4h18v4H3V4Zm6 8h6" /></svg> }
 function BuildingIcon() { return <svg viewBox="0 0 24 24" className={iconClass}><path d="M4 21V3h11v18M15 9h5v12M8 7h3M8 11h3M8 15h3M2 21h20" /></svg> }
 function BoxIcon() { return <svg viewBox="0 0 24 24" className={iconClass}><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v8l9 5 9-5V8M12 13v8" /></svg> }
 function DocumentIcon() { return <svg viewBox="0 0 24 24" className={iconClass}><path d="M6 2h8l4 4v16H6V2Zm8 0v5h4M9 12h6M9 16h6" /></svg> }

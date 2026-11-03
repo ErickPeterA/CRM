@@ -1,4 +1,4 @@
-export type PipelineStage = 'entrada' | 'qualificacao' | 'diagnostico' | 'proposta' | 'negociacao' | 'ganho'
+export type PipelineStage = 'entrada' | 'qualificacao' | 'proposta' | 'negociacao' | 'ganho'
 
 export type Opportunity = {
   id: string
@@ -16,17 +16,16 @@ export type Opportunity = {
 }
 
 export const pipelineStages: { id: PipelineStage; name: string; color: string }[] = [
-  { id: 'entrada', name: 'Novas entradas', color: '#7f9189' },
-  { id: 'qualificacao', name: 'Qualificação', color: '#4f8d7b' },
-  { id: 'diagnostico', name: 'Diagnóstico', color: '#5289a5' },
-  { id: 'proposta', name: 'Proposta', color: '#8a67ad' },
-  { id: 'negociacao', name: 'Negociação', color: '#c38a3e' },
-  { id: 'ganho', name: 'Ganho', color: '#5b944b' },
+  { id: 'entrada', name: 'Nova oportunidade', color: '#202c51' },
+  { id: 'qualificacao', name: 'Qualificação', color: '#68b468' },
+  { id: 'proposta', name: 'Proposta', color: '#ee7b05' },
+  { id: 'negociacao', name: 'Negociação', color: '#4e6597' },
+  { id: 'ganho', name: 'Ganho', color: '#4b954b' },
 ]
 
 export const initialOpportunities: Opportunity[] = [
   { id: 'aurora-saude', company: 'Aurora Saúde', contact: 'Rafael Mendes', email: 'rafael@aurora.demo', phone: '(11) 99999-1002', area: 'Processos', stage: 'proposta', value: 42000, owner: 'Marina Costa', dueDate: 'Hoje', initials: 'AS', color: '#dff0e8' },
-  { id: 'atlas-tech', company: 'Atlas Tecnologia', contact: 'Camila Rocha', email: 'camila@atlas.demo', phone: '(41) 99999-1003', area: 'Estratégia', stage: 'diagnostico', value: 28000, owner: 'João Lima', dueDate: '15 out', initials: 'AT', color: '#e8e5f4' },
+  { id: 'atlas-tech', company: 'Atlas Tecnologia', contact: 'Camila Rocha', email: 'camila@atlas.demo', phone: '(41) 99999-1003', area: 'Estratégia', stage: 'qualificacao', value: 28000, owner: 'João Lima', dueDate: '15 out', initials: 'AT', color: '#e8e5f4' },
   { id: 'horizonte-logistica', company: 'Horizonte Logística', contact: 'Marina Costa', email: 'marina@horizonte.demo', phone: '(19) 99999-1001', area: 'Financeiro', stage: 'qualificacao', value: 18500, owner: 'Lucas Alves', dueDate: '16 out', initials: 'HL', color: '#f5ead6' },
   { id: 'norte-alimentos', company: 'Norte Alimentos', contact: 'Paula Vieira', email: 'paula@norte.demo', phone: '(51) 99999-2001', area: 'Processos', stage: 'entrada', value: 32000, owner: 'Marina Costa', dueDate: '18 out', initials: 'NA', color: '#e2eee3' },
   { id: 'orbita-engenharia', company: 'Órbita Engenharia', contact: 'André Souza', email: 'andre@orbita.demo', phone: '(31) 99999-2002', area: 'Pessoas', stage: 'negociacao', value: 56000, owner: 'João Lima', dueDate: '14 out', initials: 'OE', color: '#e2ebf3' },

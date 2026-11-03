@@ -3,7 +3,7 @@ import { AreaBadge } from '../components/AreaBadge'
 import { CrmShell } from '../components/CrmShell'
 import { JourneyDetails } from '../components/JourneyInfo'
 import { getOpportunity } from '../lib/commercial.functions'
-import type { OpportunityStage } from '../lib/domain.types'
+import { activePipelineStage, activePipelineStages, type OpportunityStage } from '../lib/domain.types'
 
 export const Route = createFileRoute('/crm_/$opportunityId')({
   beforeLoad: ({ context }) => { if (!context.user) throw redirect({ to: '/login' }) },
@@ -11,18 +11,11 @@ export const Route = createFileRoute('/crm_/$opportunityId')({
   component: OpportunityWorkspace,
 })
 
-const journey: { id: OpportunityStage; label: string }[] = [
-  { id: 'entrada', label: 'Entrada' },
-  { id: 'qualificacao', label: 'Qualificação' },
-  { id: 'diagnostico', label: 'Diagnóstico' },
-  { id: 'proposta', label: 'Proposta' },
-  { id: 'negociacao', label: 'Negociação' },
-  { id: 'ganho', label: 'Ganho' },
-]
+const journey=activePipelineStages.map(({id,name})=>({id,label:name}))
 
 function OpportunityWorkspace() {
   const { opportunity, proposal } = Route.useLoaderData()
-  const currentIndex = journey.findIndex((step) => step.id === opportunity.stage)
+  const currentIndex = journey.findIndex((step) => step.id === activePipelineStage(opportunity.stage))
 
   return <CrmShell title={opportunity.company} eyebrow="CRM · FICHA DA OPORTUNIDADE" action={<div className="flex flex-wrap gap-2"><Link to="/crm" className="rounded-[10px] border border-[#d5ddd8] bg-white px-4 py-2.5 text-[10px] font-bold text-[#53655d] no-underline">← Pipeline</Link><Link to="/crm/propostas/$opportunityId" params={{ opportunityId: opportunity.id }} className="rounded-[10px] border-0 bg-[#173e32] px-4 py-2.5 text-[10px] font-bold text-white no-underline">{proposal ? 'Abrir proposta' : 'Criar proposta'} →</Link></div>}>
     <section className="overflow-hidden rounded-[22px] bg-[#173e32] text-white shadow-[0_18px_45px_rgba(23,62,50,.12)]">
@@ -61,7 +54,7 @@ function OpportunityWorkspace() {
 function WorkspaceSection({ eyebrow, title, description, children }: { eyebrow: string; title: string; description: string; children: React.ReactNode }) { return <section className="rounded-[20px] border border-[#dfe5e1] bg-white p-6"><p className="m-0 text-[8px] font-extrabold tracking-[1.3px] text-[#7e8c85]">{eyebrow}</p><h3 className="mt-2 mb-1 text-base text-[#24463a]">{title}</h3><p className="mt-0 mb-5 text-[9px] leading-5 text-[#87938d]">{description}</p>{children}</section> }
 function Placeholder({ text }: { text: string }) { return <div className="rounded-xl border border-dashed border-[#cdd7d1] bg-[#f8faf8] px-4 py-7 text-center text-[9px] leading-5 text-[#89958f]">{text}</div> }
 function Info({ label, value }: { label: string; value: string }) { return <div className="mt-4 flex items-start justify-between gap-5 border-b border-[#edf0ee] pb-3 last:border-0 last:pb-0"><span className="text-[9px] text-[#849089]">{label}</span><strong className="max-w-[190px] text-right text-[10px] text-[#304d42]">{value}</strong></div> }
-function stageLabel(stage: OpportunityStage) { return journey.find((item) => item.id === stage)?.label ?? stage }
+function stageLabel(stage: OpportunityStage) { return journey.find((item) => item.id === activePipelineStage(stage))?.label ?? stage }
 function proposalStatus(value: string) { return ({ draft: 'Proposta em rascunho', sent: 'Proposta enviada', accepted: 'Proposta aceita', rejected: 'Proposta recusada' } as Record<string, string>)[value] ?? value }
 function formatCurrency(value: number) { return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(value) }
 function formatDate(value: string | null) { if (!value) return 'Não definida'; return new Intl.DateTimeFormat('pt-BR').format(new Date(`${value.slice(0, 10)}T12:00:00`)) }

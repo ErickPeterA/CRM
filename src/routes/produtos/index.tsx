@@ -1,6 +1,7 @@
 import { createFileRoute, Link, redirect } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
 import { CrmShell } from '../../components/CrmShell'
+import { AreaBadge } from '../../components/AreaBadge'
 import { listProducts } from '../../lib/catalog.functions'
 import type { ProductRecord } from '../../lib/domain.types'
 import { processServices, type ProcessService } from '../../lib/process-services'
@@ -45,7 +46,7 @@ function ServiceRow({ service, products, open, onToggle }: { service: ProcessSer
   return <article className={`overflow-hidden rounded-2xl border bg-white transition ${open ? 'border-[#92b6a5] shadow-[0_14px_36px_rgba(25,57,47,.07)]' : 'border-[#dfe5e1] hover:border-[#afc2b8]'}`}>
     <button type="button" aria-expanded={open} onClick={onToggle} className="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center gap-5 border-0 bg-white p-5 text-left md:grid-cols-[auto_1fr_auto]">
       <span className="hidden rounded-lg bg-[#edf4ef] px-2.5 py-1.5 text-[9px] font-extrabold tracking-[.8px] text-[#46705e] md:block">{service.code}</span>
-      <div><div className="flex flex-wrap items-center gap-2"><h3 className="m-0 text-base font-bold tracking-[-.3px] text-[#1d4035]">{service.name}</h3><span className="rounded-full bg-[#f0f4f1] px-2.5 py-1 text-[8px] font-bold text-[#63756c]">{service.area}</span></div><p className="mt-2 mb-0 text-[11px] leading-5 text-[#75817b]">{service.description}</p></div>
+      <div><div className="flex flex-wrap items-center gap-2"><h3 className="m-0 text-base font-bold tracking-[-.3px] text-[#1d4035]">{service.name}</h3><AreaBadge area={service.area}/></div><p className="mt-2 mb-0 text-[11px] leading-5 text-[#75817b]">{service.description}</p></div>
       <div className="flex items-center gap-4"><span className="hidden text-right md:block"><strong className="block text-sm text-[#315f4e]">{products.length}</strong><small className="text-[8px] text-[#8a9690]">produto(s)</small></span><span className={`grid size-8 place-items-center rounded-full bg-[#eef3f0] text-[#49695c] transition ${open ? 'rotate-180' : ''}`}>⌄</span></div>
     </button>
 
