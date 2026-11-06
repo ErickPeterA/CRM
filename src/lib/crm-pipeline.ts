@@ -17,7 +17,7 @@ export type Opportunity = {
 
 export const pipelineStages: { id: PipelineStage; name: string; color: string }[] = [
   { id: 'entrada', name: 'Nova oportunidade', color: '#202c51' },
-  { id: 'qualificacao', name: 'Qualificação', color: '#68b468' },
+  { id: 'qualificacao', name: 'Qualificação', color: '#00a78b' },
   { id: 'proposta', name: 'Proposta', color: '#ee7b05' },
   { id: 'negociacao', name: 'Negociação', color: '#4e6597' },
   { id: 'ganho', name: 'Ganho', color: '#4b954b' },

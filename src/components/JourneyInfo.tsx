@@ -9,7 +9,7 @@ const labels:Record<JourneyInstanceRecord['status'],string>={generated:'Link ger
 
 export function JourneyCardInfo({journey}:{journey:JourneyInstanceRecord}){
   const progress=journey.status==='completed'?100:journey.progress
-  return <div className="mt-3 rounded-lg border border-[#d9e6df] bg-[#f4faf6] p-2.5 text-[8px] text-[#527064]"><div className="flex items-center justify-between gap-2"><strong className="text-[#315d4d]">Jornada do Empreendedor</strong><span>{labels[journey.status]}</span></div>{progress!==null&&progress!==undefined?<><div className="mt-2 flex justify-between"><span>Jornada {progress}%</span><span>{expiry(journey.expires_at)}</span></div><div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#d8e8df]"><i className="block h-full bg-[#4f8d70]" style={{width:`${progress}%`}}/></div></>:<p className="mt-2">{journey.status==='generated'?'Ainda não iniciada':expiry(journey.expires_at)}</p>}</div>
+  return <div className="mt-3 rounded-lg border border-[#d9e6df] bg-[#f4faf6] p-2.5 text-[8px] text-[#355a88]"><div className="flex items-center justify-between gap-2"><strong className="text-[#244a7c]">Jornada do Empreendedor</strong><span>{labels[journey.status]}</span></div>{progress!==null&&progress!==undefined?<><div className="mt-2 flex justify-between"><span>Jornada {progress}%</span><span>{expiry(journey.expires_at)}</span></div><div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#d8e8df]"><i className="block h-full bg-[#00a78b]" style={{width:`${progress}%`}}/></div></>:<p className="mt-2">{journey.status==='generated'?'Ainda não iniciada':expiry(journey.expires_at)}</p>}</div>
 }
 
 export function JourneyDetails({journey,opportunityId}:{journey:JourneyInstanceRecord;opportunityId:string}){
