@@ -1,20 +1,21 @@
 import { createFileRoute, Link, redirect } from '@tanstack/react-router'
 import { AreaBadge } from '../components/AreaBadge'
 import { CrmShell } from '../components/CrmShell'
-import { JourneyDetails } from '../components/JourneyInfo'
+import { JourneyAttentionSummary, JourneyDetails } from '../components/JourneyInfo'
 import { getOpportunity } from '../lib/commercial.functions'
 import { activePipelineStage, activePipelineStages, type OpportunityStage } from '../lib/domain.types'
+import { listPortfolioServices } from '../lib/process-portfolio.functions'
 
 export const Route = createFileRoute('/crm_/$opportunityId')({
   beforeLoad: ({ context }) => { if (!context.user) throw redirect({ to: '/login' }) },
-  loader: ({ params }) => getOpportunity({ data: { id: params.opportunityId } }),
+  loader: async ({ params }) => { const [workspace,services]=await Promise.all([getOpportunity({ data: { id: params.opportunityId } }),listPortfolioServices()]); return {...workspace,services} },
   component: OpportunityWorkspace,
 })
 
 const journey=activePipelineStages.map(({id,name})=>({id,label:name}))
 
 function OpportunityWorkspace() {
-  const { opportunity, proposal } = Route.useLoaderData()
+  const { opportunity, proposal, services } = Route.useLoaderData()
   const currentIndex = journey.findIndex((step) => step.id === activePipelineStage(opportunity.stage))
 
   return <CrmShell title={opportunity.company} eyebrow="CRM · FICHA DA OPORTUNIDADE" action={<div className="flex flex-wrap gap-2"><Link to="/crm" className="rounded-[10px] border border-[#d5deea] bg-white px-4 py-2.5 text-[10px] font-bold text-[#4d6380] no-underline">← Pipeline</Link><Link to="/crm/propostas/$opportunityId" params={{ opportunityId: opportunity.id }} className="rounded-[10px] border-0 bg-[#042558] px-4 py-2.5 text-[10px] font-bold text-white no-underline">{proposal ? 'Abrir proposta' : 'Criar proposta'} →</Link></div>}>
@@ -27,7 +28,7 @@ function OpportunityWorkspace() {
     <section className="mt-5 grid gap-5 xl:grid-cols-[1fr_330px]">
       <div className="grid content-start gap-5">
         <WorkspaceSection eyebrow="CONTEXTO" title="Resumo da oportunidade" description="Informações iniciais registradas na criação do cartão.">
-          {opportunity.notes ? <p className="m-0 text-[12px] leading-6 text-[#52645c]">{opportunity.notes}</p> : <Placeholder text="Nenhuma observação inicial registrada." />}
+          {opportunity.journey&&<JourneyAttentionSummary journey={opportunity.journey} services={services}/>}<div className={opportunity.journey?'mt-5 border-t border-[#edf0f5] pt-5':''}><p className="mb-3 text-[8px] font-extrabold tracking-[1.1px] text-[#758399]">OBSERVAÇÕES COMERCIAIS</p>{opportunity.notes ? <p className="m-0 text-[12px] leading-6 text-[#52657e]">{opportunity.notes}</p> : <Placeholder text="Nenhuma observação inicial registrada." />}</div>
         </WorkspaceSection>
 
         <div className="grid gap-5 md:grid-cols-2">
