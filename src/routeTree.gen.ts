@@ -38,6 +38,7 @@ import { Route as ProcessosServicosServiceIdRouteImport } from './routes/process
 import { Route as ProdutosProductIdEditarRouteImport } from './routes/produtos/$productId/editar'
 import { Route as ApiInternalJourneyEventsRouteImport } from './routes/api/internal/journey/events'
 import { Route as ApiInternalSsoJourneyExchangeRouteImport } from './routes/api/internal/sso/journey/exchange'
+import { Route as ProcessosServicosServiceIdProdutosProductIdRouteImport } from './routes/processos/servicos/$serviceId_.produtos.$productId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -188,6 +189,12 @@ const ApiInternalSsoJourneyExchangeRoute =
     path: '/api/internal/sso/journey/exchange',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProcessosServicosServiceIdProdutosProductIdRoute =
+  ProcessosServicosServiceIdProdutosProductIdRouteImport.update({
+    id: '/processos/servicos/$serviceId_/produtos/$productId',
+    path: '/processos/servicos/$serviceId/produtos/$productId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -219,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/processos/servicos/': typeof ProcessosServicosIndexRoute
   '/api/internal/journey/events': typeof ApiInternalJourneyEventsRoute
   '/api/internal/sso/journey/exchange': typeof ApiInternalSsoJourneyExchangeRoute
+  '/processos/servicos/$serviceId/produtos/$productId': typeof ProcessosServicosServiceIdProdutosProductIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -250,6 +258,7 @@ export interface FileRoutesByTo {
   '/processos/servicos': typeof ProcessosServicosIndexRoute
   '/api/internal/journey/events': typeof ApiInternalJourneyEventsRoute
   '/api/internal/sso/journey/exchange': typeof ApiInternalSsoJourneyExchangeRoute
+  '/processos/servicos/$serviceId/produtos/$productId': typeof ProcessosServicosServiceIdProdutosProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -282,6 +291,7 @@ export interface FileRoutesById {
   '/processos/servicos/': typeof ProcessosServicosIndexRoute
   '/api/internal/journey/events': typeof ApiInternalJourneyEventsRoute
   '/api/internal/sso/journey/exchange': typeof ApiInternalSsoJourneyExchangeRoute
+  '/processos/servicos/$serviceId_/produtos/$productId': typeof ProcessosServicosServiceIdProdutosProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -315,6 +325,7 @@ export interface FileRouteTypes {
     | '/processos/servicos/'
     | '/api/internal/journey/events'
     | '/api/internal/sso/journey/exchange'
+    | '/processos/servicos/$serviceId/produtos/$productId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -346,6 +357,7 @@ export interface FileRouteTypes {
     | '/processos/servicos'
     | '/api/internal/journey/events'
     | '/api/internal/sso/journey/exchange'
+    | '/processos/servicos/$serviceId/produtos/$productId'
   id:
     | '__root__'
     | '/'
@@ -377,6 +389,7 @@ export interface FileRouteTypes {
     | '/processos/servicos/'
     | '/api/internal/journey/events'
     | '/api/internal/sso/journey/exchange'
+    | '/processos/servicos/$serviceId_/produtos/$productId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -407,6 +420,7 @@ export interface RootRouteChildren {
   ProcessosServicosIndexRoute: typeof ProcessosServicosIndexRoute
   ApiInternalJourneyEventsRoute: typeof ApiInternalJourneyEventsRoute
   ApiInternalSsoJourneyExchangeRoute: typeof ApiInternalSsoJourneyExchangeRoute
+  ProcessosServicosServiceIdProdutosProductIdRoute: typeof ProcessosServicosServiceIdProdutosProductIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -614,6 +628,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiInternalSsoJourneyExchangeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/processos/servicos/$serviceId_/produtos/$productId': {
+      id: '/processos/servicos/$serviceId_/produtos/$productId'
+      path: '/processos/servicos/$serviceId/produtos/$productId'
+      fullPath: '/processos/servicos/$serviceId/produtos/$productId'
+      preLoaderRoute: typeof ProcessosServicosServiceIdProdutosProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -667,6 +688,8 @@ const rootRouteChildren: RootRouteChildren = {
   ProcessosServicosIndexRoute: ProcessosServicosIndexRoute,
   ApiInternalJourneyEventsRoute: ApiInternalJourneyEventsRoute,
   ApiInternalSsoJourneyExchangeRoute: ApiInternalSsoJourneyExchangeRoute,
+  ProcessosServicosServiceIdProdutosProductIdRoute:
+    ProcessosServicosServiceIdProdutosProductIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

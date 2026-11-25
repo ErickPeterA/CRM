@@ -79,7 +79,7 @@ function NewProductForm({ services, onClose }: { services: PortfolioServiceRecor
     const form = new FormData(event.currentTarget)
     const serviceId = value(form, 'serviceId')
     try {
-      await save({ data: { serviceId, code: value(form, 'code').toUpperCase(), name: value(form, 'name'), relation: value(form, 'relation'), dependency: value(form, 'dependency'), description: value(form, 'description') } })
+      await save({ data: { serviceId, code: value(form, 'code').toUpperCase(), name: value(form, 'name'), relation: value(form, 'relation'), dependency: value(form, 'dependency'), description: value(form, 'description'), standaloneSale: 'Não informado', scope: [], deliverables: [], conclusionCriteria: '', prospectingQuestions: [] } })
       await router.invalidate()
       await navigate({ to: '/processos/servicos/$serviceId', params: { serviceId } })
     } catch (caught) {

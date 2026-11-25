@@ -1,0 +1,2742 @@
+{
+  "version": "0.1",
+  "services": [
+    {
+      "code": "PES-01",
+      "name": "Estrutura Organizacional e Carreira",
+      "vertical": "GESTÃO DE PESSOAS",
+      "role": "Estruturação",
+      "description": "Organiza a estrutura formal da empresa, cargos, caminhos de evolução profissional e ações de desenvolvimento vinculadas à carreira, criando base para remuneração, liderança e desempenho.",
+      "notes": "Plano de Carreira é obrigatório quando a contratação comercial corresponder ao Plano de Carreira completo. Pesquisa salarial externa é opcional e pode gerar custo direto adicional.",
+      "products": [
+        {
+          "code": "PES-01-P01",
+          "name": "Estrutura e Organograma",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Estruturação e representação da organização, áreas, relações de reporte e níveis de responsabilidade.",
+          "scope": [
+            "Levantar a estrutura atual e desejada",
+            "Identificar áreas, cargos e relações de reporte",
+            "Propor ajustes estruturais quando necessários",
+            "Construir e validar o organograma"
+          ],
+          "deliverables": [
+            "Organograma validado",
+            "Relação de áreas, cargos e linhas de reporte",
+            "Registro dos ajustes estruturais aprovados"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas unidades/empresas fazem parte do escopo?",
+            "Quantas áreas/departamentos existem?",
+            "Quantos cargos/funções existem hoje?",
+            "Existe organograma atual? Está atualizado?",
+            "Há previsão de criação, fusão ou extinção de áreas/cargos?",
+            "Quantos gestores precisam participar da validação?",
+            "A estrutura é única ou varia por unidade?"
+          ]
+        },
+        {
+          "code": "PES-01-P02",
+          "name": "Descrição de Cargos",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "P01 desejável",
+          "description": "Estruturação ou revisão das responsabilidades, requisitos e atribuições dos cargos da organização.",
+          "scope": [
+            "Levantar informações com gestores e ocupantes",
+            "Analisar responsabilidades, interfaces e requisitos",
+            "Redigir ou revisar as descrições",
+            "Validar o conteúdo com os responsáveis"
+          ],
+          "deliverables": [
+            "Descrições de cargos padronizadas e editáveis",
+            "Registro dos requisitos e responsabilidades de cada cargo",
+            "Base validada para carreira e desempenho"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos cargos distintos serão descritos?",
+            "Quantos colaboradores ocupam esses cargos?",
+            "Quantas unidades possuem variações do mesmo cargo?",
+            "Já existem descrições? Em que nível de atualização?",
+            "Quantos gestores/setores participarão das entrevistas e validações?",
+            "Há cargos administrativos, operacionais e de liderança?"
+          ]
+        },
+        {
+          "code": "PES-01-P03",
+          "name": "Plano de Carreira",
+          "relation": "Condicional / obrigatório no plano completo",
+          "standalone_sale": "Condicional",
+          "dependency": "P01 + P02",
+          "description": "Estruturação dos níveis, trilhas e critérios de evolução profissional a partir da estrutura e das descrições de cargos validadas.",
+          "scope": [
+            "Analisar cargos e responsabilidades validados",
+            "Definir critérios de nivelamento e progressão",
+            "Organizar cargos em níveis e famílias quando aplicável",
+            "Construir trilhas de carreira verticais e/ou horizontais",
+            "Definir critérios de movimentação, crescimento e requisitos por nível",
+            "Validar o modelo de carreira com a gestão"
+          ],
+          "deliverables": [
+            "Arquitetura de cargos e níveis",
+            "Trilhas de carreira",
+            "Critérios de progressão e movimentação",
+            "Requisitos de crescimento por cargo/nível",
+            "Mapa consolidado do Plano de Carreira"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos cargos participarão do Plano de Carreira?",
+            "Quantas famílias de cargos existem?",
+            "A empresa já utiliza níveis? Quantos?",
+            "A empresa deseja carreira vertical, horizontal ou ambas?",
+            "Existem critérios atuais de promoção?",
+            "Há exigências técnicas, certificações ou tempo mínimo por função?",
+            "Há diferenças relevantes entre unidades?"
+          ]
+        },
+        {
+          "code": "PES-01-P04",
+          "name": "Plano de Cargos e Salários",
+          "relation": "Opcional / condicional",
+          "standalone_sale": "Condicional",
+          "dependency": "P02 + P03",
+          "description": "Estruturação interna das faixas salariais e critérios de enquadramento associados aos cargos e níveis definidos no Plano de Carreira.",
+          "scope": [
+            "Consolidar cargos e níveis validados",
+            "Definir critérios de enquadramento salarial",
+            "Construir faixas/tabelas salariais",
+            "Analisar distorções internas",
+            "Incorporar pesquisa salarial externa quando contratada"
+          ],
+          "deliverables": [
+            "Matriz comparativa de cargos e salários",
+            "Tabela/faixas salariais",
+            "Critérios de enquadramento e evolução remuneratória",
+            "Análise de distorções",
+            "Pesquisa salarial externa, quando contratada"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos cargos e níveis serão incluídos?",
+            "Quantos colaboradores serão analisados para enquadramento?",
+            "Será necessária pesquisa salarial externa?",
+            "Quais mercados/regiões devem ser comparados?",
+            "Existem políticas atuais de remuneração?",
+            "Benefícios ou remuneração variável entram na análise?"
+          ]
+        },
+        {
+          "code": "PES-01-P05",
+          "name": "Desenvolvimento de Lideranças",
+          "relation": "Opcional / independente",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Programa estruturado para desenvolver competências de gestão e liderança, combinando capacitação, reflexão e aplicação prática.",
+          "scope": [
+            "Diagnosticar necessidades das lideranças",
+            "Definir trilha de desenvolvimento",
+            "Realizar encontros, workshops e/ou sessões individuais",
+            "Aplicar atividades práticas",
+            "Acompanhar evolução e compromissos"
+          ],
+          "deliverables": [
+            "Plano/trilha de desenvolvimento",
+            "Materiais e encontros de capacitação",
+            "Planos de ação individuais ou coletivos",
+            "Relatório de acompanhamento do programa"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas lideranças participarão?",
+            "Quantos níveis de liderança existem?",
+            "Quais competências são prioritárias?",
+            "Formato individual, grupo ou híbrido?",
+            "Quantos encontros desejados?",
+            "Duração média por encontro?",
+            "Presencial, online ou híbrido?",
+            "Será necessária avaliação inicial/final?"
+          ]
+        },
+        {
+          "code": "PES-01-P06",
+          "name": "Treinamentos Corporativos",
+          "relation": "Opcional / independente",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Capacitações customizadas para desenvolver conhecimentos, comportamentos ou práticas necessárias às equipes.",
+          "scope": [
+            "Diagnosticar necessidade e público",
+            "Definir conteúdo e abordagem",
+            "Preparar materiais",
+            "Realizar treinamento",
+            "Aplicar atividade ou avaliação quando previsto"
+          ],
+          "deliverables": [
+            "Plano de treinamento",
+            "Material didático",
+            "Execução do treinamento",
+            "Registro de presença e avaliação, quando aplicável"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Qual tema/competência será trabalhado?",
+            "Quantos participantes?",
+            "Quantas turmas?",
+            "Duração desejada por turma?",
+            "Presencial, online ou híbrido?",
+            "Será necessária personalização com casos da empresa?",
+            "Haverá dinâmica, avaliação ou material de apoio?",
+            "Local e necessidade de deslocamento?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PES-02",
+      "name": "Clima e Cultura",
+      "vertical": "GESTÃO DE PESSOAS",
+      "role": "Diagnóstico",
+      "description": "Diagnostica percepções, práticas e padrões relacionados ao clima e à cultura organizacional, gerando evidências e prioridades para decisões de gestão.",
+      "notes": "",
+      "products": [
+        {
+          "code": "PES-02-P01",
+          "name": "Diagnóstico de Clima Organizacional",
+          "relation": "Independente",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Avaliação padronizada da percepção dos colaboradores por ferramenta e entrevistas, gerando informações quantitativas e qualitativas.",
+          "scope": [
+            "Aplicar a metodologia padrão de clima da VG",
+            "Conduzir ferramenta e entrevistas previstas",
+            "Consolidar dados quantitativos e qualitativos",
+            "Analisar resultados por dimensões e recortes acordados",
+            "Identificar pontos fortes, críticos e prioridades"
+          ],
+          "deliverables": [
+            "Relatório de Diagnóstico de Clima",
+            "Resultados por dimensão e recortes acordados",
+            "Principais pontos fortes e críticos",
+            "Plano de ação recomendado"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos colaboradores participarão?",
+            "Quantas unidades/áreas devem ser analisadas separadamente?",
+            "Quais recortes precisam aparecer no relatório?",
+            "Já existe pesquisa anterior para comparação?",
+            "Existe necessidade de aplicação presencial ou apoio de mobilização?"
+          ]
+        },
+        {
+          "code": "PES-02-P02",
+          "name": "Diagnóstico de Cultura Organizacional",
+          "relation": "Independente",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Diagnóstico padronizado por entrevistas semiestruturadas para compreender valores, comportamentos e práticas predominantes.",
+          "scope": [
+            "Alinhar cultura e comportamentos desejados",
+            "Aplicar entrevistas semiestruturadas com foco em cultura",
+            "Identificar práticas e padrões atuais",
+            "Comparar cultura atual e desejada",
+            "Definir prioridades de evolução"
+          ],
+          "deliverables": [
+            "Relatório de Diagnóstico de Cultura",
+            "Comparativo cultura atual x desejada",
+            "Comportamentos prioritários",
+            "Plano de ação recomendado"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos sócios/líderes participarão do alinhamento?",
+            "Quantos colaboradores serão entrevistados?",
+            "Quantas unidades/culturas locais existem?",
+            "Missão, visão e valores já estão definidos?",
+            "Existem comportamentos desejados formalizados?",
+            "Há histórico de mudanças culturais recentes?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PES-03",
+      "name": "Desempenho",
+      "vertical": "GESTÃO DE PESSOAS",
+      "role": "Implantação / Desenvolvimento",
+      "description": "Estrutura e implanta os instrumentos de avaliação e acompanhamento de desempenho e experiência, incluindo a camada tecnológica quando aplicável.",
+      "notes": "",
+      "products": [
+        {
+          "code": "PES-03-P01",
+          "name": "Avaliação de Desempenho",
+          "relation": "Condicional",
+          "standalone_sale": "Sim",
+          "dependency": "Estrutura Organizacional implantada",
+          "description": "Estruturação e execução do ciclo de avaliação de desempenho com base nos cargos, competências e requisitos de crescimento já definidos.",
+          "scope": [
+            "Configurar instrumentos e critérios de avaliação",
+            "Orientar avaliadores e avaliados",
+            "Acompanhar a aplicação e o preenchimento",
+            "Compilar resultados",
+            "Treinar lideranças para condução dos feedbacks",
+            "Estruturar PDIs decorrentes dos resultados"
+          ],
+          "deliverables": [
+            "Instrumentos/fichas de avaliação",
+            "Resultados consolidados",
+            "Relatórios individuais e/ou gerenciais",
+            "Orientações e treinamento para feedback",
+            "Planos de Desenvolvimento Individual"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos colaboradores serão avaliados?",
+            "Quantos gestores/avaliadores participarão?",
+            "Qual modelo: gestor, autoavaliação, 180° ou 360°?",
+            "Quantos critérios/competências serão avaliados?",
+            "A avaliação será por aplicativo, planilha ou formulário?",
+            "Quantos ciclos por ano?"
+          ]
+        },
+        {
+          "code": "PES-03-P02",
+          "name": "Avaliação de Experiência",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "Critérios do cargo definidos",
+          "description": "Avaliação estruturada do desempenho e adaptação do colaborador durante o período de experiência.",
+          "scope": [
+            "Configurar ou aplicar instrumento existente",
+            "Orientar gestor responsável",
+            "Consolidar avaliação do período",
+            "Registrar decisão e pontos de desenvolvimento"
+          ],
+          "deliverables": [
+            "Ficha/registro de avaliação de experiência",
+            "Resultado consolidado",
+            "Recomendação de efetivação/desenvolvimento conforme critérios definidos"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas admissões médias por mês?",
+            "A avaliação será em 45, 90 dias ou outro marco?",
+            "Quantos gestores participam?",
+            "Existe instrumento atual?",
+            "A VG aplica/coleta ou apenas disponibiliza e consolida?",
+            "O fluxo precisa integrar RH/DP ou sistema do cliente?"
+          ]
+        },
+        {
+          "code": "PES-03-P03",
+          "name": "Implantação do Aplicativo",
+          "relation": "Condicional",
+          "standalone_sale": "Condicional",
+          "dependency": "Aplicativo selecionado / necessidade tecnológica",
+          "description": "Configuração e implantação do aplicativo utilizado para suportar os ciclos de avaliação de desempenho e/ou experiência.",
+          "scope": [
+            "Definir parâmetros e estrutura do aplicativo",
+            "Configurar usuários, perfis, formulários e ciclos",
+            "Cadastrar ou importar as bases necessárias",
+            "Realizar testes e ajustes de configuração",
+            "Apoiar a entrada em operação"
+          ],
+          "deliverables": [
+            "Aplicativo configurado",
+            "Usuários e perfis cadastrados",
+            "Instrumentos/ciclos parametrizados",
+            "Registro dos testes e ajustes",
+            "Ambiente liberado para uso"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Qual aplicativo será utilizado?",
+            "Quantos usuários serão cadastrados?",
+            "Quantos perfis de acesso existem?",
+            "Quantos formulários/ciclos precisam ser configurados?",
+            "Existem dados a importar?",
+            "Há integrações ou customizações necessárias?"
+          ]
+        },
+        {
+          "code": "PES-03-P04",
+          "name": "Treinamento do Aplicativo",
+          "relation": "Condicional",
+          "standalone_sale": "Condicional",
+          "dependency": "P03",
+          "description": "Capacitação dos usuários e lideranças para utilização adequada do aplicativo de avaliação.",
+          "scope": [
+            "Definir público e necessidades de treinamento",
+            "Preparar material de apoio",
+            "Realizar treinamento de uso",
+            "Orientar fluxos, responsabilidades e boas práticas",
+            "Esclarecer dúvidas iniciais"
+          ],
+          "deliverables": [
+            "Treinamento realizado",
+            "Material de apoio/manual rápido",
+            "Registro de participantes",
+            "Orientações de uso"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos usuários precisam ser treinados?",
+            "Quantos perfis de usuário existem?",
+            "Quantas turmas serão necessárias?",
+            "Qual duração prevista por turma?",
+            "Treinamento presencial, online ou híbrido?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PES-04",
+      "name": "Assessoria em Gestão de Pessoas",
+      "vertical": "GESTÃO DE PESSOAS",
+      "role": "Recorrência",
+      "description": "Serviço contínuo de apoio técnico à gestão de pessoas. A VG orienta, monitora e evolui subsistemas e práticas, enquanto a execução principal permanece com o cliente.",
+      "notes": "Contrato contínuo. Dimensionamento comercial por turnos. Prazo mínimo de referência: 6 meses.",
+      "products": [
+        {
+          "code": "PES-04-P01",
+          "name": "Política de Gestão de Pessoas",
+          "relation": "Condicional",
+          "standalone_sale": "Não presumida",
+          "dependency": "Política já existente no cliente",
+          "description": "Acompanhamento da aplicação e evolução de uma Política de Gestão de Pessoas já existente no cliente.",
+          "scope": [
+            "Revisar a aplicação da política existente",
+            "Orientar interpretações e ajustes de uso",
+            "Atualizar pontos necessários conforme evolução da empresa",
+            "Apoiar comunicação e aderência interna"
+          ],
+          "deliverables": [
+            "Política atualizada quando necessário",
+            "Registro de orientações e ajustes",
+            "Recomendações de aplicação"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Existe Política de Gestão de Pessoas formalizada?",
+            "Quais temas ela abrange?",
+            "Quais pontos geram dúvidas ou baixa aderência?",
+            "Quantas unidades/CNPJs utilizam a política?",
+            "Há apoio jurídico/contábil externo quando necessário?"
+          ]
+        },
+        {
+          "code": "PES-04-P02",
+          "name": "Monitoramento e Evolução dos Processos de Gestão de Pessoas (Subsistemas)",
+          "relation": "Opcional",
+          "standalone_sale": "Condicional",
+          "dependency": "Subsistemas/processos existentes",
+          "description": "Monitoramento contínuo e evolução dos processos e subsistemas de Gestão de Pessoas existentes ao longo da assessoria.",
+          "scope": [
+            "Revisar demandas recorrentes dos subsistemas",
+            "Monitorar execução e aderência dos processos",
+            "Atualizar documentos, instrumentos e controles",
+            "Ajustar estruturas conforme mudanças do negócio",
+            "Sinalizar reestruturações de maior porte"
+          ],
+          "deliverables": [
+            "Processos e documentos atualizados",
+            "Registro das alterações realizadas",
+            "Recomendações de evolução",
+            "Status periódico dos subsistemas monitorados"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quais subsistemas/processos já existem?",
+            "Quantos documentos/rotinas tendem a sofrer atualização por mês?",
+            "Quantas unidades estão no escopo?",
+            "Quais mudanças organizacionais estão previstas?",
+            "Qual frequência de acompanhamento desejada?"
+          ]
+        },
+        {
+          "code": "PES-04-P03",
+          "name": "Seleção",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "Candidatos captados pelo cliente ou parceiro",
+          "description": "Apoio técnico nas etapas de seleção de candidatos, sem execução do recrutamento/captação.",
+          "scope": [
+            "Apoiar definição de perfil e critérios",
+            "Revisar etapas de seleção",
+            "Conduzir ou apoiar entrevistas conforme contratação",
+            "Aplicar critérios/testes quando previstos",
+            "Emitir parecer ou recomendação"
+          ],
+          "deliverables": [
+            "Perfil/critérios de seleção estruturados",
+            "Entrevistas e avaliações realizadas conforme escopo",
+            "Pareceres/recomendações",
+            "Registro do processo seletivo"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas vagas médias por mês?",
+            "Quais tipos de vaga: operacional, técnica ou liderança?",
+            "Quem fará a captação e triagem inicial?",
+            "Em quais etapas a VG participará?",
+            "Quantos candidatos médios por vaga chegam para seleção?",
+            "Há testes ou ferramentas específicas?",
+            "As vagas estão em uma ou várias cidades?"
+          ]
+        },
+        {
+          "code": "PES-04-P04",
+          "name": "Onboarding e Integração",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Suporte à preparação, atualização e aplicação do processo de integração de novos colaboradores.",
+          "scope": [
+            "Revisar jornada de integração",
+            "Atualizar materiais",
+            "Orientar responsáveis",
+            "Apoiar aplicações quando previsto",
+            "Acompanhar melhorias do processo"
+          ],
+          "deliverables": [
+            "Roteiro/checklist de onboarding atualizado",
+            "Materiais de integração",
+            "Orientações para aplicação",
+            "Registro de melhorias"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas admissões médias por mês?",
+            "Quantas unidades/cargos possuem jornadas diferentes?",
+            "Existe material atual?",
+            "A VG apenas atualiza ou também participa das integrações?",
+            "Qual duração atual da integração?",
+            "Há conteúdos obrigatórios de áreas específicas?"
+          ]
+        },
+        {
+          "code": "PES-04-P05",
+          "name": "Escuta Ativa",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Rotina estruturada de escuta de colaboradores para identificar percepções, conflitos, riscos e oportunidades de melhoria no ambiente de trabalho.",
+          "scope": [
+            "Definir metodologia e frequência",
+            "Realizar escutas individuais ou em grupos",
+            "Registrar temas e recorrências",
+            "Classificar pontos críticos",
+            "Consolidar recomendações para gestão"
+          ],
+          "deliverables": [
+            "Registros consolidados das escutas",
+            "Relatório periódico de temas e tendências",
+            "Sinalização de pontos críticos",
+            "Recomendações e encaminhamentos"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos colaboradores serão abrangidos?",
+            "Qual frequência mensal de escuta por colaborador ou grupo?",
+            "Quantas unidades/prédios existem?",
+            "Atendimento individual, grupo ou ambos?",
+            "É necessário relatório por unidade?",
+            "Quem receberá e tratará os encaminhamentos internos?"
+          ]
+        },
+        {
+          "code": "PES-04-P06",
+          "name": "Apoio a Endomarketing e Comunicação Interna",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Apoio ao planejamento e organização de ações internas de comunicação, reconhecimento e engajamento.",
+          "scope": [
+            "Planejar calendário de ações",
+            "Apoiar definição de campanhas e conteúdos",
+            "Organizar responsabilidades e cronogramas",
+            "Acompanhar execução e resultados"
+          ],
+          "deliverables": [
+            "Calendário/plano de ações",
+            "Briefings e orientações de campanhas",
+            "Relatório de acompanhamento"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas ações/campanhas por mês ou trimestre?",
+            "Quantas unidades e públicos internos?",
+            "A VG cria conteúdo ou apenas planeja/orienta?",
+            "Existe equipe/design interno?",
+            "Há orçamento de mídia, brindes ou eventos?",
+            "Quais canais internos são utilizados?"
+          ]
+        },
+        {
+          "code": "PES-04-P07",
+          "name": "Apoio a Lideranças e Gestão de Conflitos",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Acompanhamento consultivo de gestores em situações de liderança, comunicação, desempenho e conflitos de equipe.",
+          "scope": [
+            "Realizar reuniões de orientação",
+            "Analisar situações e alternativas",
+            "Definir planos de ação",
+            "Acompanhar encaminhamentos e evolução"
+          ],
+          "deliverables": [
+            "Orientações e planos de ação",
+            "Registros de acompanhamento",
+            "Recomendações para a gestão"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas lideranças serão atendidas?",
+            "Qual frequência de encontros?",
+            "Atendimento individual, grupo ou ambos?",
+            "Existem conflitos/situações já mapeadas?",
+            "Será necessária mediação com colaboradores?",
+            "Qual duração contratual?"
+          ]
+        },
+        {
+          "code": "PES-04-P08",
+          "name": "Entrevistas de Desligamento",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Condução ou apoio às entrevistas de desligamento para captar causas, percepções e oportunidades de melhoria.",
+          "scope": [
+            "Aplicar roteiro de entrevista",
+            "Registrar motivos e percepções",
+            "Classificar temas recorrentes",
+            "Consolidar recomendações"
+          ],
+          "deliverables": [
+            "Registro das entrevistas",
+            "Relatório periódico de desligamentos",
+            "Análise de causas e recomendações"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos desligamentos médios por mês?",
+            "A entrevista será realizada pela VG ou pela equipe interna?",
+            "Formato online/presencial?",
+            "É necessário relatório individual e consolidado?",
+            "Quantas unidades devem ser separadas na análise?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PES-05",
+      "name": "Terceirização de Gestão de Pessoas",
+      "vertical": "GESTÃO DE PESSOAS",
+      "role": "Operação / Recorrência",
+      "description": "A VG assume a execução recorrente dos processos de Gestão de Pessoas contratados como extensão especializada da empresa.",
+      "notes": "Modelo híbrido validado: Produtos + volumes estimados determinam internamente a capacidade; a proposta apresenta escopo e turnos necessários.",
+      "products": [
+        {
+          "code": "PES-05-P01",
+          "name": "Gestão e Planejamento das Rotinas de GP",
+          "relation": "Obrigatório",
+          "standalone_sale": "Não",
+          "dependency": "—",
+          "description": "Núcleo operacional da terceirização de Gestão de Pessoas, responsável por organizar a agenda, prioridades, demandas e rotinas da área.",
+          "scope": [
+            "Construir calendário recorrente",
+            "Organizar prioridades e demandas",
+            "Executar e acompanhar rotinas contratadas",
+            "Gerir pendências e responsáveis",
+            "Realizar reuniões de governança"
+          ],
+          "deliverables": [
+            "Plano/calendário de rotinas",
+            "Controle de demandas e pendências",
+            "Relatório de execução e governança"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos colaboradores e unidades?",
+            "Quantas horas/turnos semanais de atuação são esperados?",
+            "Presencial, remoto ou híbrido?",
+            "Quais rotinas serão terceirizadas?",
+            "Quantos responsáveis internos interagem com a VG?",
+            "Qual tempo mínimo contratual?",
+            "Há sazonalidades relevantes ao longo do ano?"
+          ]
+        },
+        {
+          "code": "PES-05-P02",
+          "name": "Operação de Seleção",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "Candidatos captados pelo cliente ou parceiro",
+          "description": "Execução recorrente das etapas de seleção previstas no contrato, sem captação/recrutamento de candidatos.",
+          "scope": [
+            "Receber candidatos captados pelo cliente ou parceiro",
+            "Executar triagem técnica quando aplicável",
+            "Conduzir entrevistas e etapas contratadas",
+            "Aplicar critérios/testes previstos",
+            "Apresentar pareceres e acompanhar decisão"
+          ],
+          "deliverables": [
+            "Processos de seleção executados",
+            "Pareceres/shortlists de candidatos",
+            "Controle de vagas e status"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas vagas médias por mês?",
+            "Quais perfis e níveis de cargo?",
+            "Quem fará a captação dos candidatos?",
+            "Quantos candidatos médios por vaga chegam para seleção?",
+            "Existem testes obrigatórios?",
+            "Quantas cidades/unidades?",
+            "Qual SLA desejado para conclusão da seleção?"
+          ]
+        },
+        {
+          "code": "PES-05-P03",
+          "name": "Onboarding e Integração",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Execução recorrente do processo de integração de novos colaboradores conforme padrão definido.",
+          "scope": [
+            "Preparar agenda e materiais",
+            "Conduzir etapas contratadas",
+            "Coordenar participantes internos",
+            "Registrar conclusão e pendências"
+          ],
+          "deliverables": [
+            "Integrações realizadas",
+            "Checklist de onboarding por colaborador",
+            "Materiais atualizados",
+            "Registro de conclusão"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas admissões médias por mês?",
+            "Quantas jornadas de onboarding diferentes?",
+            "Quem participa internamente?",
+            "Quanto tempo dura cada integração?",
+            "A VG executará presencialmente?",
+            "Há múltiplas unidades?"
+          ]
+        },
+        {
+          "code": "PES-05-P04",
+          "name": "Gestão de Descrições de Cargos e Carreira",
+          "relation": "Opcional / condicional",
+          "standalone_sale": "Condicional",
+          "dependency": "Estrutura mínima ou projeto prévio",
+          "description": "Manutenção recorrente das descrições, níveis e trilhas de carreira já implantados.",
+          "scope": [
+            "Atualizar cargos conforme mudanças",
+            "Revisar requisitos e responsabilidades",
+            "Ajustar níveis/trilhas quando necessário",
+            "Registrar histórico de alterações"
+          ],
+          "deliverables": [
+            "Descrições e estruturas de carreira atualizadas",
+            "Registro de revisões",
+            "Recomendações de ajustes"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos cargos existentes?",
+            "Quantas alterações médias por trimestre?",
+            "Há expansão/reorganização prevista?",
+            "Quantas unidades utilizam estruturas diferentes?",
+            "Qual frequência de revisão formal desejada?"
+          ]
+        },
+        {
+          "code": "PES-05-P05",
+          "name": "Avaliação de Experiência",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "Critérios do cargo definidos",
+          "description": "Operação recorrente das avaliações do período de experiência dos novos colaboradores.",
+          "scope": [
+            "Controlar datas de avaliação",
+            "Disponibilizar instrumentos",
+            "Cobrar e acompanhar preenchimentos",
+            "Consolidar resultados",
+            "Registrar recomendações"
+          ],
+          "deliverables": [
+            "Avaliações executadas no prazo",
+            "Registros consolidados",
+            "Controle de colaboradores avaliados"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas admissões médias por mês?",
+            "Quais marcos de avaliação?",
+            "Quantos gestores avaliadores?",
+            "A VG faz cobrança e consolidação?",
+            "Existe sistema ou instrumento atual?"
+          ]
+        },
+        {
+          "code": "PES-05-P06",
+          "name": "Gestão do Ciclo de Desempenho",
+          "relation": "Opcional / condicional",
+          "standalone_sale": "Condicional",
+          "dependency": "Base de cargos e ferramenta de avaliação",
+          "description": "Operação recorrente dos ciclos de avaliação de desempenho já estruturados.",
+          "scope": [
+            "Planejar ciclo",
+            "Atualizar base e instrumentos",
+            "Acompanhar aplicação",
+            "Consolidar resultados",
+            "Apoiar feedbacks e PDIs",
+            "Controlar plano pós-avaliação"
+          ],
+          "deliverables": [
+            "Ciclos executados",
+            "Resultados consolidados",
+            "Relatórios e PDIs",
+            "Controle de pendências"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos colaboradores?",
+            "Quantos ciclos anuais?",
+            "Quantos avaliadores?",
+            "Qual modelo de avaliação?",
+            "Quantos instrumentos diferentes?",
+            "A VG conduz feedback?",
+            "Qual ferramenta/sistema é utilizado?"
+          ]
+        },
+        {
+          "code": "PES-05-P07",
+          "name": "Clima e Escuta Contínua",
+          "relation": "Opcional / condicional",
+          "standalone_sale": "Condicional",
+          "dependency": "Periodicidade e metodologia definidas",
+          "description": "Rotina recorrente de monitoramento do clima e percepção dos colaboradores, combinando escuta ativa e diagnósticos periódicos quando contratados.",
+          "scope": [
+            "Executar escutas conforme frequência",
+            "Consolidar temas",
+            "Aplicar diagnóstico periódico quando previsto",
+            "Apresentar tendências e ações recomendadas"
+          ],
+          "deliverables": [
+            "Relatórios periódicos de escuta",
+            "Diagnóstico periódico quando contratado",
+            "Mapa de temas recorrentes",
+            "Recomendações de ação"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos colaboradores/unidades?",
+            "Qual frequência de escuta?",
+            "Quantos turnos por unidade?",
+            "Haverá diagnóstico de clima anual?",
+            "Qual formato de relatório?",
+            "Quem recebe e trata encaminhamentos?"
+          ]
+        },
+        {
+          "code": "PES-05-P08",
+          "name": "Entrevistas de Desligamento",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Execução recorrente das entrevistas de desligamento e consolidação dos motivos de saída.",
+          "scope": [
+            "Agendar e realizar entrevistas",
+            "Registrar informações",
+            "Classificar causas",
+            "Consolidar tendências"
+          ],
+          "deliverables": [
+            "Entrevistas realizadas",
+            "Relatórios individuais quando previstos",
+            "Relatório consolidado de causas"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos desligamentos médios por mês?",
+            "Quantas unidades?",
+            "Formato presencial/online?",
+            "Relatório individual é necessário?",
+            "Periodicidade do relatório consolidado?"
+          ]
+        },
+        {
+          "code": "PES-05-P09",
+          "name": "Endomarketing e Comunicação Interna",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Planejamento e execução recorrente das ações de endomarketing e comunicação interna previstas no contrato.",
+          "scope": [
+            "Planejar calendário",
+            "Criar/organizar ações e campanhas conforme escopo",
+            "Coordenar aprovações e fornecedores",
+            "Acompanhar execução"
+          ],
+          "deliverables": [
+            "Calendário de ações",
+            "Campanhas/ações executadas dentro do escopo",
+            "Relatório de execução"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas ações por mês?",
+            "Quantas unidades/públicos?",
+            "A VG cria peças ou coordena terceiro/equipe interna?",
+            "Existe orçamento por ação?",
+            "Há eventos presenciais?",
+            "Quais canais são utilizados?"
+          ]
+        },
+        {
+          "code": "PES-05-P10",
+          "name": "Governança, Relatórios e Indicadores de GP",
+          "relation": "Obrigatório",
+          "standalone_sale": "Não",
+          "dependency": "P01",
+          "description": "Camada obrigatória de controle da terceirização, consolidando execução, pendências e indicadores de Gestão de Pessoas.",
+          "scope": [
+            "Definir indicadores e rotina de reporte",
+            "Consolidar dados dos produtos contratados",
+            "Realizar reunião de governança",
+            "Registrar decisões e planos de ação"
+          ],
+          "deliverables": [
+            "Painel/relatório periódico de GP",
+            "Status das rotinas contratadas",
+            "Indicadores e pontos de atenção",
+            "Plano de ação e decisões"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Qual frequência de reporte?",
+            "Quais indicadores são prioritários?",
+            "Quantas unidades precisam de visão separada?",
+            "Quem participa da reunião de governança?",
+            "Existem dados/sistemas para alimentar os indicadores?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EST-01",
+      "name": "Diagnóstico Empresarial",
+      "vertical": "ESTRATÉGIA",
+      "role": "Entrada",
+      "description": "Diagnóstico integrado que identifica maturidade, problemas, riscos e prioridades nas dimensões Estratégia, Cliente/Comercial, Pessoas, Processos e Financeiro.",
+      "notes": "",
+      "products": [
+        {
+          "code": "EST-01-P01",
+          "name": "Diagnóstico Empresarial Integrado",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Diagnóstico amplo da empresa para identificar nível de maturidade, principais problemas, riscos e prioridades de atuação nas frentes de Estratégia, Pessoas, Processos e Financeiro.",
+          "scope": [
+            "Realizar levantamento com sócios e gestores",
+            "Analisar informações, documentos e indicadores disponíveis",
+            "Avaliar as principais dimensões de gestão",
+            "Priorizar problemas e oportunidades",
+            "Construir direcionamento inicial de atuação"
+          ],
+          "deliverables": [
+            "Relatório de Diagnóstico Empresarial",
+            "Mapa de prioridades e riscos",
+            "Recomendações por vertical",
+            "Plano macro de ação e próximos projetos recomendados"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas empresas/CNPJs e unidades serão analisadas?",
+            "Quantos sócios e gestores participarão?",
+            "Quantas áreas/departamentos existem?",
+            "Qual número de colaboradores?",
+            "Quais informações e indicadores já estão disponíveis?",
+            "Haverá visitas presenciais? Quantas unidades?",
+            "Existe alguma frente prioritária a ser aprofundada?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EST-02",
+      "name": "Planejamento e Direcionamento Estratégico",
+      "vertical": "ESTRATÉGIA",
+      "role": "Estruturação",
+      "description": "Transforma diagnóstico e direcionadores em objetivos, prioridades, ações e modelo de acompanhamento estratégico.",
+      "notes": "",
+      "products": [
+        {
+          "code": "EST-02-P01",
+          "name": "Diagnóstico Estratégico e Análise de Cenários",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Análise da situação estratégica atual da empresa, considerando contexto interno, ambiente externo, desafios, oportunidades e riscos relevantes.",
+          "scope": [
+            "Levantar visão da liderança",
+            "Analisar cenário interno e externo",
+            "Mapear forças, fragilidades, oportunidades e ameaças",
+            "Identificar temas estratégicos prioritários"
+          ],
+          "deliverables": [
+            "Diagnóstico estratégico",
+            "Análises de cenário",
+            "Mapa de temas prioritários",
+            "Síntese de riscos e oportunidades"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos sócios/gestores participarão?",
+            "Quantas unidades/negócios compõem a empresa?",
+            "Quantos mercados/segmentos são atendidos?",
+            "Existe planejamento anterior?",
+            "Quais dados de mercado e desempenho estão disponíveis?",
+            "Será necessária pesquisa externa complementar?"
+          ]
+        },
+        {
+          "code": "EST-02-P02",
+          "name": "Diretrizes Estratégicas",
+          "relation": "Obrigatório",
+          "standalone_sale": "Condicional",
+          "dependency": "P01",
+          "description": "Definição ou revisão dos elementos que orientam as decisões de longo prazo da organização, como propósito, missão, visão, valores e direcionadores.",
+          "scope": [
+            "Revisar elementos existentes",
+            "Conduzir alinhamento com lideranças",
+            "Definir ou atualizar diretrizes",
+            "Validar linguagem e aplicação prática"
+          ],
+          "deliverables": [
+            "Missão, visão, valores e/ou propósito validados",
+            "Direcionadores estratégicos formalizados",
+            "Documento síntese das diretrizes"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quais diretrizes já existem?",
+            "Quantos decisores participarão?",
+            "Há divergências relevantes entre sócios?",
+            "Quantas unidades/marcas precisam ser contempladas?",
+            "Será necessário envolver colaboradores na construção?"
+          ]
+        },
+        {
+          "code": "EST-02-P03",
+          "name": "Objetivos, Prioridades e Mapa Estratégico",
+          "relation": "Obrigatório",
+          "standalone_sale": "Condicional",
+          "dependency": "P01 + P02",
+          "description": "Transformação das diretrizes em objetivos estratégicos organizados por prioridades e relações de causa e efeito.",
+          "scope": [
+            "Definir objetivos estratégicos",
+            "Priorizar temas",
+            "Organizar objetivos por perspectiva/eixo",
+            "Construir mapa estratégico",
+            "Validar coerência e foco"
+          ],
+          "deliverables": [
+            "Mapa estratégico",
+            "Objetivos e prioridades definidos",
+            "Relações entre objetivos e direcionadores"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos objetivos a empresa pretende trabalhar?",
+            "Quantas áreas precisam estar representadas?",
+            "Existe metodologia preferida, como BSC ou outra?",
+            "Quantos decisores participarão dos workshops?",
+            "Há planejamento vigente a ser aproveitado?"
+          ]
+        },
+        {
+          "code": "EST-02-P04",
+          "name": "Plano de Ação Estratégico",
+          "relation": "Obrigatório",
+          "standalone_sale": "Condicional",
+          "dependency": "P03",
+          "description": "Desdobramento dos objetivos estratégicos em iniciativas, responsáveis, prazos e ações executáveis.",
+          "scope": [
+            "Definir iniciativas prioritárias",
+            "Desdobrar ações",
+            "Definir responsáveis e prazos",
+            "Estabelecer marcos de acompanhamento"
+          ],
+          "deliverables": [
+            "Plano de ação estratégico",
+            "Matriz de responsáveis e prazos",
+            "Cronograma macro de execução"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos objetivos estratégicos serão desdobrados?",
+            "Quantas áreas/responsáveis estarão envolvidos?",
+            "Qual horizonte do plano: anual, semestral, outro?",
+            "A empresa já possui iniciativas em andamento?",
+            "Qual nível de detalhamento esperado das ações?"
+          ]
+        },
+        {
+          "code": "EST-02-P05",
+          "name": "OKRs e KPIs Estratégicos",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "P03 desejável",
+          "description": "Estruturação de indicadores, metas e resultados-chave para acompanhar o desempenho da estratégia.",
+          "scope": [
+            "Definir indicadores e resultados-chave",
+            "Estabelecer fórmulas, metas, fontes e responsáveis",
+            "Construir rotina de apuração",
+            "Validar capacidade de mensuração"
+          ],
+          "deliverables": [
+            "Matriz de OKRs/KPIs",
+            "Ficha técnica dos indicadores",
+            "Metas e responsáveis",
+            "Modelo de acompanhamento"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos objetivos/áreas serão monitorados?",
+            "Quantos indicadores já existem?",
+            "Quais sistemas/fontes fornecem os dados?",
+            "Qual frequência de apuração?",
+            "Existem metas históricas?",
+            "Quantas pessoas participarão da definição?"
+          ]
+        },
+        {
+          "code": "EST-02-P06",
+          "name": "Modelo de Acompanhamento da Estratégia",
+          "relation": "Opcional",
+          "standalone_sale": "Condicional",
+          "dependency": "P03 + P04",
+          "description": "Definição dos rituais, responsabilidades e instrumentos para garantir acompanhamento contínuo da estratégia após sua formulação.",
+          "scope": [
+            "Definir agenda de acompanhamento",
+            "Estruturar pauta e relatórios",
+            "Definir responsáveis e fluxo de atualização",
+            "Estabelecer tratamento de desvios"
+          ],
+          "deliverables": [
+            "Calendário de governança estratégica",
+            "Modelo de reunião e pauta",
+            "Painel/relatório de acompanhamento",
+            "Fluxo de decisões e planos de ação"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Qual frequência de acompanhamento desejada?",
+            "Quantos participantes do ritual?",
+            "Existe conselho/comitê atual?",
+            "Quais indicadores serão acompanhados?",
+            "Qual ferramenta será usada para registrar ações e decisões?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EST-03",
+      "name": "Governança e Gestão por Resultados",
+      "vertical": "ESTRATÉGIA",
+      "role": "Governança / Recorrência",
+      "description": "Estrutura e acompanha indicadores, conselho e rituais de gestão voltados à tomada de decisão e execução dos planos de ação.",
+      "notes": "",
+      "products": [
+        {
+          "code": "EST-03-P01",
+          "name": "Estruturação de OKRs e KPIs",
+          "relation": "Condicional",
+          "standalone_sale": "Sim",
+          "dependency": "obrigatório quando o cliente não possui indicadores adequados",
+          "description": "Criação ou revisão de um sistema de indicadores e metas para suportar a governança e a gestão por resultados.",
+          "scope": [
+            "Mapear objetivos de gestão",
+            "Definir indicadores e metas",
+            "Estruturar fontes, fórmulas e responsáveis",
+            "Criar rotina de coleta e atualização"
+          ],
+          "deliverables": [
+            "Matriz de indicadores e metas",
+            "Fichas técnicas",
+            "Modelo de painel",
+            "Rotina de apuração"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas áreas serão monitoradas?",
+            "Quantos indicadores existem hoje?",
+            "Quais sistemas armazenam os dados?",
+            "Qual frequência de atualização?",
+            "Há metas atuais?",
+            "Qual nível de automação desejado?"
+          ]
+        },
+        {
+          "code": "EST-03-P02",
+          "name": "Estruturação do Conselho de Gestão",
+          "relation": "Produto principal",
+          "standalone_sale": "Sim",
+          "dependency": "indicadores adequados já existentes ou contratação de EST-03-P01",
+          "description": "Criação da estrutura de governança para reuniões periódicas de análise de resultados, decisões e acompanhamento de ações.",
+          "scope": [
+            "Definir objetivo e escopo do conselho",
+            "Definir participantes e responsabilidades",
+            "Estruturar calendário, pauta e informações necessárias",
+            "Definir fluxo de decisões e acompanhamento"
+          ],
+          "deliverables": [
+            "Regimento/modelo de funcionamento do conselho",
+            "Calendário e pauta padrão",
+            "Papéis e responsabilidades",
+            "Modelo de ata e plano de ação"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos participantes terão assento?",
+            "Qual frequência desejada?",
+            "Já existem indicadores adequados?",
+            "Quais áreas deverão reportar resultados?",
+            "Existe conselho/comitê atual?",
+            "Qual duração média esperada das reuniões?"
+          ]
+        },
+        {
+          "code": "EST-03-P03",
+          "name": "Acompanhamento do Conselho de Gestão",
+          "relation": "Condicional",
+          "standalone_sale": "Condicional",
+          "dependency": "P02 ou conselho já existente",
+          "description": "Participação recorrente da VG na preparação, condução e acompanhamento das reuniões do Conselho de Gestão.",
+          "scope": [
+            "Preparar informações e pauta",
+            "Conduzir ou apoiar reuniões",
+            "Analisar resultados e desvios",
+            "Registrar decisões",
+            "Acompanhar planos de ação"
+          ],
+          "deliverables": [
+            "Reuniões de conselho realizadas",
+            "Atas e decisões",
+            "Status dos indicadores",
+            "Planos de ação acompanhados"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Qual frequência das reuniões?",
+            "Qual duração média?",
+            "Quantos participantes?",
+            "Quantos indicadores serão analisados?",
+            "A VG fará preparação de dados ou apenas análise?",
+            "Qual duração contratual do acompanhamento?"
+          ]
+        },
+        {
+          "code": "EST-03-P04",
+          "name": "Rituais de Gestão e Planos de Ação",
+          "relation": "Opcional",
+          "standalone_sale": "Condicional",
+          "dependency": "P01 e/ou P02",
+          "description": "Estruturação e acompanhamento de rotinas gerenciais para transformar indicadores e decisões em ações monitoradas.",
+          "scope": [
+            "Definir rituais e cadências",
+            "Estruturar modelo de plano de ação",
+            "Definir responsáveis",
+            "Acompanhar prazos e bloqueios"
+          ],
+          "deliverables": [
+            "Calendário de rituais",
+            "Modelo de plano de ação",
+            "Controle de ações e pendências",
+            "Relatório de acompanhamento"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas áreas participarão?",
+            "Quantos rituais diferentes serão criados?",
+            "Qual frequência?",
+            "Quantos gestores participam?",
+            "Existe ferramenta para gestão de ações?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EST-04",
+      "name": "Gestão Comercial",
+      "vertical": "ESTRATÉGIA",
+      "role": "Estruturação / Implantação",
+      "description": "Organiza direcionamento, operação, regras, metas e acompanhamento da gestão comercial.",
+      "notes": "",
+      "products": [
+        {
+          "code": "EST-04-P01",
+          "name": "Direcionamento Estratégico Comercial",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Definição das prioridades, objetivos e diretrizes que orientarão a atuação comercial da empresa.",
+          "scope": [
+            "Analisar cenário comercial atual",
+            "Definir prioridades e objetivos",
+            "Revisar segmentos, canais e proposta de atuação",
+            "Estabelecer direcionadores comerciais"
+          ],
+          "deliverables": [
+            "Diagnóstico/direcionamento comercial",
+            "Objetivos e prioridades comerciais",
+            "Recomendações de canais/segmentos"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos produtos/serviços a empresa comercializa?",
+            "Quantos canais de venda?",
+            "Quantos segmentos/clientes-alvo?",
+            "Quantos vendedores/unidades comerciais?",
+            "Existem metas e dados históricos?",
+            "Há estratégia comercial documentada?"
+          ]
+        },
+        {
+          "code": "EST-04-P02",
+          "name": "Estruturação da Operação Comercial",
+          "relation": "Obrigatório",
+          "standalone_sale": "Condicional",
+          "dependency": "P01",
+          "description": "Organização dos processos, papéis, ferramentas e etapas necessárias para executar a estratégia comercial.",
+          "scope": [
+            "Mapear jornada e funil comercial",
+            "Definir etapas, papéis e responsabilidades",
+            "Revisar ferramentas e registros",
+            "Padronizar rotina de gestão comercial"
+          ],
+          "deliverables": [
+            "Fluxo/processo comercial",
+            "Papéis e responsabilidades",
+            "Funil e etapas padronizadas",
+            "Rotinas e controles comerciais"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos vendedores/equipes?",
+            "Quantos canais e tipos de venda?",
+            "Existe CRM? Qual?",
+            "Quantas etapas possui o funil atual?",
+            "Há equipes em diferentes unidades?",
+            "Existem pré-venda, venda e pós-venda separados?"
+          ]
+        },
+        {
+          "code": "EST-04-P03",
+          "name": "Política Comercial",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "P02 desejável",
+          "description": "Formalização das regras que orientam preços, descontos, negociação, metas, comissionamento, responsabilidades e condições comerciais.",
+          "scope": [
+            "Levantar regras atuais",
+            "Definir alçadas e critérios",
+            "Estruturar regras de negociação e exceção",
+            "Validar e formalizar política"
+          ],
+          "deliverables": [
+            "Política Comercial editável",
+            "Matriz de alçadas e regras",
+            "Critérios de desconto, negociação e comissionamento quando incluídos"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos canais/equipes comerciais?",
+            "Quantas categorias de produto/serviço têm regras diferentes?",
+            "Existem descontos e alçadas atuais?",
+            "Há comissão/premiação?",
+            "Quantos níveis de aprovação?",
+            "A política precisa contemplar representantes/franquias/unidades?"
+          ]
+        },
+        {
+          "code": "EST-04-P04",
+          "name": "Metas e Indicadores Comerciais",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "P01 + P02 desejáveis",
+          "description": "Definição de metas e indicadores para acompanhar produtividade, conversão, receita e eficiência do processo comercial.",
+          "scope": [
+            "Selecionar KPIs",
+            "Definir metas",
+            "Estruturar fórmula e fonte",
+            "Criar rotina de acompanhamento"
+          ],
+          "deliverables": [
+            "Matriz de indicadores comerciais",
+            "Metas e responsáveis",
+            "Modelo de painel/relatório"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos vendedores/equipes?",
+            "Quais dados históricos existem?",
+            "Quantos canais?",
+            "Qual frequência de acompanhamento?",
+            "Há CRM estruturado?",
+            "As metas serão individuais, por equipe ou ambos?"
+          ]
+        },
+        {
+          "code": "EST-04-P05",
+          "name": "Implantação e Acompanhamento da Gestão Comercial",
+          "relation": "Opcional",
+          "standalone_sale": "Condicional",
+          "dependency": "P02 + P04",
+          "description": "Acompanhamento da aplicação prática da estrutura comercial definida, apoiando equipe e liderança na adoção dos novos processos e controles.",
+          "scope": [
+            "Planejar implantação",
+            "Orientar equipe",
+            "Acompanhar execução",
+            "Monitorar indicadores e adesão",
+            "Ajustar rotinas"
+          ],
+          "deliverables": [
+            "Plano de implantação",
+            "Acompanhamento de execução",
+            "Registro de ajustes",
+            "Relatório de evolução"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos vendedores/gestores serão acompanhados?",
+            "Qual duração desejada do acompanhamento?",
+            "Qual frequência de reuniões?",
+            "Quantas unidades?",
+            "A implantação será presencial, remota ou híbrida?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EST-05",
+      "name": "Desenvolvimento de Negócios",
+      "vertical": "ESTRATÉGIA",
+      "role": "Diagnóstico / Estruturação",
+      "description": "Apoia decisões de expansão, novos negócios e mercado por meio de pesquisa e estruturação do Plano de Negócios.",
+      "notes": "",
+      "products": [
+        {
+          "code": "EST-05-P01",
+          "name": "Pesquisa de Mercado",
+          "relation": "Alternativo (mín. 1)",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Levantamento e análise de informações de mercado, concorrentes, clientes e oportunidades para apoiar decisões de posicionamento ou expansão.",
+          "scope": [
+            "Definir problema e escopo da pesquisa",
+            "Selecionar fontes e metodologia",
+            "Levantar dados",
+            "Analisar concorrência e mercado",
+            "Consolidar recomendações"
+          ],
+          "deliverables": [
+            "Relatório de pesquisa de mercado",
+            "Análise concorrencial",
+            "Principais oportunidades e riscos",
+            "Recomendações"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Qual mercado/segmento será pesquisado?",
+            "Qual região geográfica?",
+            "Quantos concorrentes devem ser analisados?",
+            "Será necessária pesquisa primária com clientes? Quantos?",
+            "Quais temas precisam ser investigados?",
+            "Existem bases pagas/terceiros necessários?"
+          ]
+        },
+        {
+          "code": "EST-05-P02",
+          "name": "Plano de Negócios",
+          "relation": "Alternativo (mín. 1)",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Estruturação integrada do modelo de negócio, operação, mercado, projeções e viabilidade para orientar implantação, expansão ou investimento.",
+          "scope": [
+            "Definir modelo e proposta de valor",
+            "Analisar mercado",
+            "Estruturar operação e recursos",
+            "Projetar receitas, custos e investimentos",
+            "Simular cenários e riscos"
+          ],
+          "deliverables": [
+            "Plano de Negócios",
+            "Modelo operacional",
+            "Projeções econômico-financeiras",
+            "Cenários e análise de viabilidade quando contratada"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Negócio novo ou expansão?",
+            "Quantos produtos/serviços?",
+            "Quantas unidades previstas?",
+            "Qual horizonte de projeção?",
+            "Existem dados históricos?",
+            "Será necessária Pesquisa de Mercado?",
+            "Quais investimentos iniciais são previstos?",
+            "A análise de viabilidade/cenários será incluída?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EST-06",
+      "name": "Mentoria Estratégica",
+      "vertical": "ESTRATÉGIA",
+      "role": "Recorrência",
+      "description": "Acompanhamento recorrente de sócios e gestores para análise de decisões, cenários e prioridades.",
+      "notes": "",
+      "products": [
+        {
+          "code": "EST-06-P01",
+          "name": "Ciclo de Mentoria Estratégica",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Acompanhamento recorrente de sócios ou gestores para análise de decisões, cenários, prioridades e desafios de gestão.",
+          "scope": [
+            "Realizar encontros periódicos",
+            "Analisar temas e dados trazidos pela gestão",
+            "Construir alternativas e recomendações",
+            "Definir e acompanhar ações"
+          ],
+          "deliverables": [
+            "Encontros de mentoria",
+            "Direcionamentos e recomendações",
+            "Planos de ação e registros de decisões"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas pessoas participarão?",
+            "Quantas horas/encontros por mês?",
+            "Qual duração de cada encontro?",
+            "Qual período contratual?",
+            "Presencial, online ou híbrido?",
+            "Há temas prioritários já conhecidos?",
+            "Será necessário trabalho analítico entre encontros?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PRO-01",
+      "name": "Arquitetura de Processos",
+      "vertical": "PROCESSOS",
+      "role": "Estruturação",
+      "description": "Estrutura a lógica operacional de uma operação nova ou ainda não definida, da cadeia de valor à implantação inicial.",
+      "notes": "",
+      "products": [
+        {
+          "code": "PRO-01-P01",
+          "name": "Arquitetura do Negócio e Cadeia de Valor",
+          "relation": "Obrigatório",
+          "standalone_sale": "Condicional",
+          "dependency": "Diretrizes do negócio definidas",
+          "description": "Estruturação da lógica operacional do negócio, definindo como valor é criado, entregue e suportado e quais macroprocessos sustentam a operação.",
+          "scope": [
+            "Alinhar diretrizes do negócio",
+            "Construir cadeia de valor",
+            "Identificar macroprocessos",
+            "Definir interfaces entre áreas"
+          ],
+          "deliverables": [
+            "Cadeia de valor",
+            "Mapa de macroprocessos",
+            "Diretrizes de integração entre áreas"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas unidades/negócios serão incluídos?",
+            "Quantas áreas existem ou existirão?",
+            "Negócio já opera ou está em implantação?",
+            "Quantos produtos/serviços são entregues?",
+            "Quantos sócios/gestores participarão dos workshops?",
+            "Há modelo operacional atual a aproveitar?"
+          ]
+        },
+        {
+          "code": "PRO-01-P02",
+          "name": "Estrutura Funcional e Matriz de Responsabilidades",
+          "relation": "Obrigatório",
+          "standalone_sale": "Condicional",
+          "dependency": "P01",
+          "description": "Definição da estrutura funcional necessária para operar os processos e da distribuição de responsabilidades entre funções e áreas.",
+          "scope": [
+            "Definir papéis e funções",
+            "Estruturar organograma funcional",
+            "Mapear responsabilidades por processo",
+            "Validar sobreposições e lacunas"
+          ],
+          "deliverables": [
+            "Organograma funcional",
+            "Matriz de responsabilidades",
+            "Definição de papéis por macroprocesso"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas áreas e funções?",
+            "Quantos cargos-chave?",
+            "Quantos processos devem entrar na matriz?",
+            "Já existe organograma?",
+            "Há terceirizados/fornecedores envolvidos?",
+            "Existem múltiplas unidades com papéis diferentes?"
+          ]
+        },
+        {
+          "code": "PRO-01-P03",
+          "name": "Modelagem e Documentação de Processos",
+          "relation": "Obrigatório",
+          "standalone_sale": "Condicional",
+          "dependency": "P01 + P02",
+          "description": "Desenho detalhado dos processos necessários à operação, incluindo etapas, regras, responsáveis, sistemas e documentos.",
+          "scope": [
+            "Modelar fluxos",
+            "Definir regras de negócio",
+            "Identificar sistemas e documentos",
+            "Criar checklists e controles",
+            "Validar com responsáveis"
+          ],
+          "deliverables": [
+            "Fluxogramas",
+            "Manual de Processos",
+            "Regras de negócio",
+            "Matriz de responsabilidades/checklists quando aplicável"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos processos serão modelados?",
+            "Quantas áreas participam?",
+            "Quantos sistemas/ferramentas se integram?",
+            "Qual nível de detalhamento esperado?",
+            "Há subprocessos relevantes?",
+            "Quantos responsáveis precisam ser entrevistados/validar?",
+            "Será necessária observação presencial?"
+          ]
+        },
+        {
+          "code": "PRO-01-P04",
+          "name": "Homologação e Implantação Inicial",
+          "relation": "Obrigatório",
+          "standalone_sale": "Condicional",
+          "dependency": "P03",
+          "description": "Validação e aplicação inicial dos processos definidos, garantindo que a estrutura desenhada seja compreendida e passe a operar na prática.",
+          "scope": [
+            "Homologar processos com decisores",
+            "Planejar entrada em operação",
+            "Apoiar implantação inicial",
+            "Monitorar dificuldades",
+            "Realizar ajustes finos"
+          ],
+          "deliverables": [
+            "Processos homologados",
+            "Plano de implantação",
+            "Registro de ajustes",
+            "Status inicial de aderência"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos processos serão implantados?",
+            "Quantas áreas/unidades serão afetadas?",
+            "Qual data de entrada em operação?",
+            "Quantos responsáveis participarão?",
+            "Será necessária presença em campo?",
+            "Quantos ciclos de ajuste/validação são esperados?"
+          ]
+        },
+        {
+          "code": "PRO-01-P05",
+          "name": "Treinamento Operacional",
+          "relation": "Opcional",
+          "standalone_sale": "Condicional",
+          "dependency": "P03/P04",
+          "description": "Capacitação das equipes para executar os processos, regras e controles definidos no projeto.",
+          "scope": [
+            "Preparar conteúdo",
+            "Organizar turmas",
+            "Realizar treinamento",
+            "Esclarecer dúvidas",
+            "Aplicar avaliação/prática quando prevista"
+          ],
+          "deliverables": [
+            "Treinamentos realizados",
+            "Materiais de apoio",
+            "Registro de participantes",
+            "Avaliação de aprendizagem quando aplicável"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos colaboradores?",
+            "Quantas turmas?",
+            "Quantos processos serão treinados?",
+            "Duração por turma?",
+            "Presencial/online?",
+            "Quantas unidades?",
+            "Há necessidade de material específico por função?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PRO-02",
+      "name": "Otimização e Redesenho de Processos",
+      "vertical": "PROCESSOS",
+      "role": "Diagnóstico / Redesenho",
+      "description": "Mapeia a operação existente, redesenha processos e implanta melhorias estruturadas.",
+      "notes": "",
+      "products": [
+        {
+          "code": "PRO-02-P01",
+          "name": "Diagnóstico e Mapeamento As-Is",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "Processo em operação",
+          "description": "Levantamento detalhado de como os processos existentes são executados atualmente, identificando etapas, responsáveis, sistemas, documentos, gargalos e riscos.",
+          "scope": [
+            "Observar e entrevistar responsáveis",
+            "Mapear fluxo atual",
+            "Registrar regras e exceções",
+            "Identificar gargalos, retrabalho e riscos"
+          ],
+          "deliverables": [
+            "Mapas As-Is",
+            "Diagnóstico de problemas e riscos",
+            "Registro de responsabilidades e sistemas atuais"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos processos serão analisados?",
+            "Quantas áreas/unidades participam?",
+            "Quantas pessoas precisam ser entrevistadas?",
+            "É necessária observação in loco?",
+            "Quantos sistemas/documentos estão envolvidos?",
+            "Há processos com grande volume de exceções?"
+          ]
+        },
+        {
+          "code": "PRO-02-P02",
+          "name": "Redesenho To-Be",
+          "relation": "Obrigatório",
+          "standalone_sale": "Condicional",
+          "dependency": "P01",
+          "description": "Redesenho dos processos atuais para eliminar gargalos, reduzir riscos e melhorar integração, controle e eficiência.",
+          "scope": [
+            "Analisar causas dos problemas",
+            "Definir melhorias",
+            "Redesenhar fluxos",
+            "Revisar responsabilidades, controles e integrações",
+            "Validar cenário futuro"
+          ],
+          "deliverables": [
+            "Mapas To-Be",
+            "Lista de melhorias aprovadas",
+            "Regras e controles revisados",
+            "Plano de transição"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos processos serão redesenhados?",
+            "Qual nível de mudança esperado?",
+            "Haverá mudança de sistema/ferramenta?",
+            "Quantas áreas serão impactadas?",
+            "Existem restrições legais/operacionais?",
+            "Quantos ciclos de validação serão necessários?"
+          ]
+        },
+        {
+          "code": "PRO-02-P03",
+          "name": "Modelagem e Documentação de Processos",
+          "relation": "Obrigatório",
+          "standalone_sale": "Condicional",
+          "dependency": "P02",
+          "description": "Formalização dos processos redesenhados em fluxos, manuais, regras e instrumentos de operação.",
+          "scope": [
+            "Documentar processos aprovados",
+            "Detalhar regras e responsabilidades",
+            "Criar checklists/controles",
+            "Organizar materiais editáveis"
+          ],
+          "deliverables": [
+            "Fluxogramas finais",
+            "Manual de Processos",
+            "Checklists e controles",
+            "Matriz de responsabilidades quando aplicável"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos processos/documentos?",
+            "Qual nível de detalhamento?",
+            "Quantos checklists/controles serão necessários?",
+            "Existe padrão documental do cliente?",
+            "Quantas revisões/validações previstas?"
+          ]
+        },
+        {
+          "code": "PRO-02-P04",
+          "name": "Homologação e Implantação Inicial",
+          "relation": "Obrigatório",
+          "standalone_sale": "Condicional",
+          "dependency": "P03",
+          "description": "Validação e implantação dos processos redesenhados na rotina existente.",
+          "scope": [
+            "Homologar desenho final",
+            "Planejar implantação",
+            "Acompanhar aplicação",
+            "Corrigir desvios iniciais",
+            "Validar funcionamento"
+          ],
+          "deliverables": [
+            "Processos homologados",
+            "Plano de implantação",
+            "Registro de ajustes",
+            "Relatório inicial de implantação"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos processos e áreas?",
+            "Qual prazo de implantação?",
+            "Quantas unidades?",
+            "Quantos acompanhamentos presenciais/remotos?",
+            "Há necessidade de piloto antes da expansão?"
+          ]
+        },
+        {
+          "code": "PRO-02-P05",
+          "name": "Treinamento Operacional",
+          "relation": "Opcional",
+          "standalone_sale": "Condicional",
+          "dependency": "P03/P04",
+          "description": "Capacitação das equipes para executar os processos redesenhados.",
+          "scope": [
+            "Preparar treinamento",
+            "Realizar turmas",
+            "Orientar uso de materiais e controles",
+            "Avaliar entendimento"
+          ],
+          "deliverables": [
+            "Treinamentos realizados",
+            "Materiais de apoio",
+            "Registros de participação"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos colaboradores?",
+            "Quantas turmas/unidades?",
+            "Quantos processos entram no treinamento?",
+            "Qual duração?",
+            "Presencial ou online?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PRO-03",
+      "name": "Governança e Melhoria Contínua de Processos",
+      "vertical": "PROCESSOS",
+      "role": "Monitoramento",
+      "description": "Audita aderência, monitora correções e acompanha planos de ação de processos já estruturados.",
+      "notes": "",
+      "products": [
+        {
+          "code": "PRO-03-P01",
+          "name": "Auditoria de Processos",
+          "relation": "Opcional",
+          "standalone_sale": "Condicional",
+          "dependency": "projeto anterior ou processos previamente estruturados",
+          "description": "Avaliação da aderência entre os processos definidos e a execução real, identificando desvios, riscos e oportunidades de melhoria.",
+          "scope": [
+            "Revisar padrões definidos",
+            "Observar execução",
+            "Coletar evidências",
+            "Identificar não conformidades",
+            "Analisar causas e recomendações"
+          ],
+          "deliverables": [
+            "Relatório de Auditoria de Processos",
+            "Registro de desvios e evidências",
+            "Mapa de riscos",
+            "Plano de ação corretivo"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos processos serão auditados?",
+            "Quantas unidades?",
+            "Quantos pontos/amostras por processo?",
+            "Qual frequência da auditoria?",
+            "Será necessário trabalho presencial?",
+            "Existem checklists/padrões formalizados?"
+          ]
+        },
+        {
+          "code": "PRO-03-P02",
+          "name": "Reauditoria e Monitoramento de Aderência",
+          "relation": "Opcional",
+          "standalone_sale": "Condicional",
+          "dependency": "P01",
+          "description": "Ciclo posterior à auditoria para verificar correções, reincidências e evolução da aderência aos processos.",
+          "scope": [
+            "Revisar plano de ação anterior",
+            "Verificar evidências de correção",
+            "Reavaliar pontos críticos",
+            "Atualizar status de aderência"
+          ],
+          "deliverables": [
+            "Relatório de reauditoria",
+            "Status das não conformidades",
+            "Registro de reincidências",
+            "Recomendações adicionais"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos itens/não conformidades serão reavaliados?",
+            "Quantos processos/unidades?",
+            "Qual intervalo entre auditoria e reauditoria?",
+            "Quantos ciclos de monitoramento serão contratados?"
+          ]
+        },
+        {
+          "code": "PRO-03-P03",
+          "name": "Acompanhamento de Planos de Ação",
+          "relation": "Opcional",
+          "standalone_sale": "Condicional",
+          "dependency": "plano de ação definido",
+          "description": "Governança da execução dos planos de ação originados de auditorias, melhorias ou projetos de processos.",
+          "scope": [
+            "Organizar ações e responsáveis",
+            "Acompanhar prazos",
+            "Cobrar evidências",
+            "Tratar bloqueios",
+            "Reportar evolução"
+          ],
+          "deliverables": [
+            "Plano de ação atualizado",
+            "Relatório de status",
+            "Registro de bloqueios e decisões"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas ações serão acompanhadas?",
+            "Quantos responsáveis?",
+            "Qual frequência de acompanhamento?",
+            "Qual duração do ciclo?",
+            "Haverá reuniões por área ou consolidadas?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FIN-01",
+      "name": "Consultoria Financeira",
+      "vertical": "FINANCEIRO",
+      "role": "Estruturação",
+      "description": "Estrutura ou reorganiza a gestão financeira, criando bases gerenciais, modelos e indicadores para apoiar decisões.",
+      "notes": "",
+      "products": [
+        {
+          "code": "FIN-01-P01",
+          "name": "Diagnóstico Financeiro",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Avaliação estruturada da gestão financeira atual para identificar nível de organização, qualidade dos controles, riscos, lacunas e prioridades de melhoria.",
+          "scope": [
+            "Levantar rotinas, sistemas e responsáveis",
+            "Revisar controles e informações financeiras",
+            "Analisar qualidade das bases e classificações",
+            "Identificar riscos, gargalos e oportunidades",
+            "Priorizar ações de melhoria"
+          ],
+          "deliverables": [
+            "Relatório de Diagnóstico Financeiro",
+            "Mapa de riscos e pontos de atenção",
+            "Recomendações priorizadas",
+            "Plano macro de ação"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas empresas/CNPJs e unidades?",
+            "Quantas contas bancárias/cartões/caixas?",
+            "Quantos sistemas financeiros são utilizados?",
+            "Qual volume médio mensal de lançamentos?",
+            "Existem controles de contas a pagar/receber?",
+            "Existe DRE/Fluxo de Caixa atual?",
+            "Quantos meses de histórico estão disponíveis?",
+            "Será necessário acesso presencial ou remoto aos processos?"
+          ]
+        },
+        {
+          "code": "FIN-01-P02",
+          "name": "Plano de Contas Gerencial",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "P01 desejável",
+          "description": "Estruturação ou revisão da lógica de classificação das receitas, custos, despesas e demais movimentações financeiras para suportar análises gerenciais consistentes.",
+          "scope": [
+            "Analisar categorias atuais",
+            "Definir estrutura de grupos e contas",
+            "Mapear regras de classificação",
+            "Validar com a gestão",
+            "Preparar orientação de uso"
+          ],
+          "deliverables": [
+            "Plano de Contas Gerencial validado",
+            "Regras de categorização",
+            "Mapa de correspondência quando houver estrutura anterior"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas categorias/contas existem hoje?",
+            "Existe Plano de Contas atual?",
+            "Quantas unidades/centros de custo precisam ser considerados?",
+            "Existem diferentes linhas de negócio?",
+            "Há necessidade de integração com contabilidade/ERP?",
+            "Quantos meses de lançamentos serão usados para validar a estrutura?"
+          ]
+        },
+        {
+          "code": "FIN-01-P03",
+          "name": "Modelo de Fluxo de Caixa",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "P02",
+          "description": "Construção de um modelo gerencial replicável para registrar, projetar e acompanhar entradas, saídas e disponibilidade financeira.",
+          "scope": [
+            "Definir estrutura do modelo",
+            "Organizar fontes de entrada e saída",
+            "Definir periodicidade e horizonte",
+            "Configurar visão realizada/projetada conforme escopo",
+            "Validar utilização com a gestão"
+          ],
+          "deliverables": [
+            "Modelo de Fluxo de Caixa replicável",
+            "Regras de alimentação e atualização",
+            "Estrutura de acompanhamento gerencial"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas contas bancárias/caixas serão consolidadas?",
+            "Quantas unidades/centros de custo?",
+            "Qual horizonte de projeção desejado?",
+            "Qual periodicidade de atualização?",
+            "Existem contas a pagar/receber estruturadas?",
+            "O modelo precisa separar realizado e projetado?",
+            "Qual ferramenta será utilizada?"
+          ]
+        },
+        {
+          "code": "FIN-01-P04",
+          "name": "DRE Gerencial Histórica",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "P02 + base histórica disponível",
+          "description": "Reconstrução do resultado gerencial de períodos anteriores mediante recategorização dos lançamentos conforme o Plano de Contas validado.",
+          "scope": [
+            "Receber e organizar base histórica",
+            "Revisar e recategorizar movimentações",
+            "Tratar inconsistências",
+            "Consolidar DRE por período e centros de custo quando aplicável"
+          ],
+          "deliverables": [
+            "DRE Gerencial histórica do período contratado",
+            "Base recategorizada",
+            "Registro de ajustes e premissas relevantes"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos blocos de 6 meses serão reconstruídos?",
+            "Qual volume médio de lançamentos por mês?",
+            "Quantas contas bancárias/cartões/caixas?",
+            "Quantos centros de custo/unidades?",
+            "Qual qualidade das bases históricas?",
+            "Existem documentos/extratos para conferência?",
+            "Há necessidade de rateios entre unidades?"
+          ]
+        },
+        {
+          "code": "FIN-01-P05",
+          "name": "Modelo de DRE Gerencial",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "P02",
+          "description": "Estruturação do modelo de Demonstração do Resultado Gerencial que será replicado nos períodos seguintes.",
+          "scope": [
+            "Definir estrutura de receitas, custos e despesas",
+            "Relacionar Plano de Contas à DRE",
+            "Definir centros de custo/visões",
+            "Construir modelo e validar leitura gerencial"
+          ],
+          "deliverables": [
+            "Modelo de DRE Gerencial",
+            "Regras de composição",
+            "Visões por unidade/centro de custo quando contratadas"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas unidades/centros de custo?",
+            "Quantas linhas de negócio?",
+            "Existe DRE atual?",
+            "Qual nível de detalhamento desejado?",
+            "Há necessidade de consolidado + DRE por unidade?",
+            "Existem rateios gerenciais necessários?"
+          ]
+        },
+        {
+          "code": "FIN-01-P06",
+          "name": "Indicadores Financeiros",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "P03/P05 e dados disponíveis",
+          "description": "Definição dos indicadores financeiros prioritários para acompanhar desempenho, liquidez, margem, estrutura de custos e demais resultados relevantes.",
+          "scope": [
+            "Selecionar indicadores",
+            "Definir fórmulas e fontes",
+            "Estabelecer frequência e responsáveis",
+            "Definir metas/referências quando disponíveis",
+            "Construir matriz de acompanhamento"
+          ],
+          "deliverables": [
+            "Matriz de Indicadores Financeiros",
+            "Fichas de cálculo e fontes",
+            "Modelo de acompanhamento"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quais objetivos financeiros são prioritários?",
+            "Quantas unidades/linhas de negócio?",
+            "Quais dados estão disponíveis?",
+            "Qual frequência de acompanhamento?",
+            "Existem metas ou referências históricas?",
+            "Quantos indicadores a gestão deseja acompanhar?"
+          ]
+        },
+        {
+          "code": "FIN-01-P07",
+          "name": "Plano de Ação Financeiro",
+          "relation": "Obrigatório",
+          "standalone_sale": "Não",
+          "dependency": "P01",
+          "description": "Consolidação das ações necessárias para corrigir fragilidades e desenvolver a gestão financeira após o diagnóstico e demais entregas.",
+          "scope": [
+            "Priorizar problemas e oportunidades",
+            "Definir ações, responsáveis e prazos",
+            "Relacionar ações aos riscos e resultados",
+            "Validar prioridades com a gestão"
+          ],
+          "deliverables": [
+            "Plano de Ação Financeiro priorizado",
+            "Responsáveis, prazos e marcos",
+            "Registro de prioridades"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos pontos críticos foram identificados?",
+            "Quantas áreas/responsáveis estarão envolvidos?",
+            "Qual horizonte de implementação?",
+            "Há ações dependentes de sistemas ou terceiros?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FIN-02",
+      "name": "Acompanhamento Financeiro Gerencial",
+      "vertical": "FINANCEIRO",
+      "role": "Recorrência",
+      "description": "Acompanha tecnicamente uma estrutura financeira já implantada, com análises periódicas, revisão de controles e evolução do plano de ação.",
+      "notes": "Serviço dependente de estrutura financeira previamente implantada. Prazo mínimo de referência: 6 meses.",
+      "products": [
+        {
+          "code": "FIN-02-P01",
+          "name": "Análise Periódica de DRE e Fluxo de Caixa",
+          "relation": "Obrigatório",
+          "standalone_sale": "Não",
+          "dependency": "Diagnóstico/Consultoria Financeira concluída e dados periódicos disponíveis",
+          "description": "Acompanhamento recorrente dos demonstrativos financeiros já estruturados para apoiar interpretação dos resultados e tomada de decisão.",
+          "scope": [
+            "Revisar DRE e Fluxo de Caixa do período",
+            "Analisar variações e tendências",
+            "Identificar pontos de atenção",
+            "Preparar e realizar reunião de análise"
+          ],
+          "deliverables": [
+            "Análise periódica de resultados",
+            "Relatório/pauta gerencial",
+            "Recomendações e pontos de atenção"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Qual frequência: mensal, quinzenal ou outra?",
+            "Quantas empresas/unidades?",
+            "Quantas DREs/visões serão analisadas?",
+            "Quem prepara os dados antes da análise?",
+            "Qual volume/complexidade das informações?",
+            "Quantos participantes da reunião?",
+            "Qual período contratual? (referência mínima: 6 meses)"
+          ]
+        },
+        {
+          "code": "FIN-02-P02",
+          "name": "Indicadores e Análise Gerencial",
+          "relation": "Obrigatório",
+          "standalone_sale": "Não",
+          "dependency": "dados confiáveis",
+          "description": "Acompanhamento recorrente dos indicadores financeiros e apoio à gestão na interpretação dos resultados.",
+          "scope": [
+            "Atualizar/analisar indicadores",
+            "Comparar metas e histórico",
+            "Investigar desvios relevantes",
+            "Recomendar ações"
+          ],
+          "deliverables": [
+            "Painel/relatório de indicadores",
+            "Análise de desvios",
+            "Recomendações gerenciais"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos indicadores?",
+            "Qual frequência de apuração?",
+            "Quantas unidades/centros de custo?",
+            "Os dados chegam prontos ou precisam ser consolidados?",
+            "Existem metas definidas?"
+          ]
+        },
+        {
+          "code": "FIN-02-P03",
+          "name": "Acompanhamento do Plano de Ação Financeiro",
+          "relation": "Obrigatório",
+          "standalone_sale": "Não",
+          "dependency": "Plano de Ação definido no Diagnóstico/Consultoria",
+          "description": "Governança recorrente das ações de melhoria definidas no Diagnóstico/Consultoria Financeira.",
+          "scope": [
+            "Atualizar status das ações",
+            "Cobrar responsáveis e evidências",
+            "Tratar bloqueios",
+            "Repriorizar quando necessário",
+            "Reportar evolução"
+          ],
+          "deliverables": [
+            "Plano de ação atualizado",
+            "Relatório de status",
+            "Registro de bloqueios e decisões"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas ações serão acompanhadas?",
+            "Quantos responsáveis?",
+            "Qual frequência das reuniões?",
+            "Qual duração estimada do acompanhamento?",
+            "Existem ações dependentes de terceiros/sistemas?"
+          ]
+        },
+        {
+          "code": "FIN-02-P04",
+          "name": "Revisão Técnica de Classificações e Controles",
+          "relation": "Obrigatório",
+          "standalone_sale": "Não",
+          "dependency": "rotinas e registros financeiros do cliente",
+          "description": "Revisão periódica da aplicação do Plano de Contas, controles e rotinas executadas pela equipe do cliente.",
+          "scope": [
+            "Amostralmente revisar lançamentos e classificações",
+            "Revisar controles e rotinas",
+            "Orientar correções",
+            "Identificar reincidências"
+          ],
+          "deliverables": [
+            "Relatório de revisão técnica",
+            "Lista de ajustes",
+            "Orientações para a equipe"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Qual volume mensal de lançamentos?",
+            "Qual tamanho da amostra ou período a revisar?",
+            "Quantas pessoas executam o financeiro?",
+            "Quantas contas/unidades?",
+            "Qual frequência da revisão?"
+          ]
+        },
+        {
+          "code": "FIN-02-P05",
+          "name": "Auditoria de Conciliação",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "controles e conciliações disponíveis",
+          "description": "Verificação independente da aderência entre extratos/saldos e registros financeiros, identificando diferenças e pendências de conciliação.",
+          "scope": [
+            "Selecionar período e contas",
+            "Conferir saldos e movimentações",
+            "Identificar divergências",
+            "Classificar causas e pendências",
+            "Apresentar recomendações"
+          ],
+          "deliverables": [
+            "Relatório de Auditoria de Conciliação",
+            "Lista de divergências e pendências",
+            "Recomendações corretivas"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas contas bancárias/cartões/caixas?",
+            "Quantos meses serão auditados?",
+            "Qual volume médio de transações?",
+            "Existem investimentos/aplicações?",
+            "Qual sistema é utilizado?",
+            "Há conciliação atual ou será reconstruída?"
+          ]
+        },
+        {
+          "code": "FIN-02-P06",
+          "name": "Auditoria de Lançamentos",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "Plano de Contas e lançamentos disponíveis",
+          "description": "Revisão integral dos lançamentos financeiros do período para verificar aderência às regras de categorização, consistência das informações e qualidade da base gerencial.",
+          "scope": [
+            "Definir período de revisão",
+            "Revisar integralmente os lançamentos do período",
+            "Verificar categorias, centros de custo e demais classificações",
+            "Identificar inconsistências e padrões de erro",
+            "Consolidar correções e recomendações"
+          ],
+          "deliverables": [
+            "Relatório de Auditoria de Lançamentos",
+            "Lista de divergências/inconsistências",
+            "Recomendações de ajuste e padronização"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos lançamentos existem no período?",
+            "Quantos meses serão auditados?",
+            "Quantas categorias/centros de custo existem?",
+            "Existe Plano de Contas validado?",
+            "Há múltiplos responsáveis pelos lançamentos?",
+            "Quais sistemas/bases serão utilizados?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FIN-03",
+      "name": "BPO Financeiro",
+      "vertical": "FINANCEIRO",
+      "role": "Operação / Recorrência",
+      "description": "Executa rotinas financeiras contratadas, da organização e conciliação aos módulos adicionais de pagamentos, recebimentos, faturamento, cobrança e análise.",
+      "notes": "Composição livre por cliente. Núcleo mínimo: Plano de Contas e Categorização + Conciliação Bancária + Fechamento Financeiro e DRE. A VG agenda pagamentos; a autorização/liquidação final permanece com o cliente.",
+      "products": [
+        {
+          "code": "FIN-03-P01",
+          "name": "Plano de Contas e Categorização",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "—",
+          "description": "Núcleo do BPO responsável por manter a estrutura de classificação e categorizar as movimentações financeiras conforme regras gerenciais validadas.",
+          "scope": [
+            "Implantar/revisar Plano de Contas",
+            "Categorizar movimentações",
+            "Manter regras de classificação",
+            "Tratar exceções e ajustes"
+          ],
+          "deliverables": [
+            "Plano de Contas mantido",
+            "Movimentações categorizadas",
+            "Base gerencial organizada"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos lançamentos médios por mês?",
+            "Quantas contas bancárias/cartões/caixas?",
+            "Quantas unidades/centros de custo?",
+            "Quantas categorias existem?",
+            "Existem rateios?",
+            "Qual sistema será utilizado?",
+            "Quantos documentos chegam sem classificação clara?"
+          ]
+        },
+        {
+          "code": "FIN-03-P02",
+          "name": "Conciliação Bancária",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "Acessos/extratos",
+          "description": "Conferência recorrente das movimentações registradas contra extratos e saldos das instituições financeiras.",
+          "scope": [
+            "Importar/consultar extratos",
+            "Conferir movimentações",
+            "Identificar pendências",
+            "Ajustar/encaminhar divergências",
+            "Fechar saldos do período"
+          ],
+          "deliverables": [
+            "Conciliações atualizadas",
+            "Lista de pendências",
+            "Saldos conferidos"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas contas bancárias?",
+            "Quantos cartões/maquininhas/carteiras?",
+            "Volume médio mensal de transações?",
+            "Qual frequência de conciliação?",
+            "Existe integração bancária?",
+            "Há aplicações/investimentos?"
+          ]
+        },
+        {
+          "code": "FIN-03-P03",
+          "name": "Fechamento Financeiro e DRE",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "P01 + P02",
+          "description": "Fechamento periódico das informações financeiras e apuração do DRE Gerencial com base nas movimentações categorizadas e conciliadas.",
+          "scope": [
+            "Conferir fechamento do período",
+            "Validar classificações e competências",
+            "Apurar DRE",
+            "Revisar consistência",
+            "Preparar apresentação"
+          ],
+          "deliverables": [
+            "DRE Gerencial periódico",
+            "Fechamento financeiro concluído",
+            "Relatório/reunião de resultados conforme contratação"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas unidades/centros de custo?",
+            "Qual frequência de fechamento?",
+            "Qual volume mensal de lançamentos?",
+            "Existem rateios?",
+            "Qual prazo desejado após o fechamento do mês?",
+            "É necessária reunião de apresentação?"
+          ]
+        },
+        {
+          "code": "FIN-03-P04",
+          "name": "Fluxo de Caixa Projetado",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "dados financeiros atualizados",
+          "description": "Manutenção recorrente da projeção de entradas, saídas e saldos futuros para apoiar decisões de liquidez.",
+          "scope": [
+            "Consolidar compromissos e recebimentos previstos",
+            "Projetar saldos",
+            "Atualizar horizonte",
+            "Sinalizar déficits/sobras",
+            "Apoiar decisões de curto prazo"
+          ],
+          "deliverables": [
+            "Fluxo de Caixa Projetado atualizado",
+            "Projeção de saldos",
+            "Alertas de liquidez"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Qual horizonte de projeção: 4, 8, 12 semanas ou outro?",
+            "Quantas contas/unidades?",
+            "Qual frequência de atualização?",
+            "Contas a pagar/receber estão estruturadas?",
+            "Existem receitas/despesas sazonais?"
+          ]
+        },
+        {
+          "code": "FIN-03-P05",
+          "name": "Fechamento de Caixa",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "Controle de caixa existente",
+          "description": "Conferência recorrente dos caixas físicos ou pontos de venda, comparando registros, recebimentos e saldos.",
+          "scope": [
+            "Receber fechamentos",
+            "Conferir valores e meios de pagamento",
+            "Identificar diferenças",
+            "Registrar pendências",
+            "Consolidar resultado"
+          ],
+          "deliverables": [
+            "Fechamentos conferidos",
+            "Registro de diferenças",
+            "Relatório de pendências"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos caixas/PDVs/unidades?",
+            "Qual frequência de fechamento?",
+            "Qual volume médio de operações por caixa?",
+            "Quantos meios de pagamento?",
+            "Existe sistema de PDV integrado?"
+          ]
+        },
+        {
+          "code": "FIN-03-P06",
+          "name": "Provisão de Contas a Pagar",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "Fluxo de documentos e aprovações definido",
+          "description": "Gestão operacional da provisão dos compromissos a pagar, desde o recebimento e conferência dos documentos até o lançamento e organização dos vencimentos.",
+          "scope": [
+            "Receber documentos/solicitações",
+            "Conferir informações e aprovações",
+            "Criar e lançar/provisionar contas no sistema",
+            "Organizar vencimentos",
+            "Preparar a base para pagamento/agendamento quando contratado"
+          ],
+          "deliverables": [
+            "Contas a pagar provisionadas e atualizadas",
+            "Agenda de vencimentos",
+            "Controle de pendências/documentos",
+            "Base preparada para agendamento quando aplicável"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos pagamentos médios por mês?",
+            "Quantos fornecedores/colaboradores solicitantes?",
+            "Quantas unidades/CNPJs?",
+            "Qual fluxo de aprovação?",
+            "Qual antecedência mínima para pagamento?",
+            "Quantos sistemas/bancos?",
+            "Existem pagamentos recorrentes/fixos?"
+          ]
+        },
+        {
+          "code": "FIN-03-P07",
+          "name": "Agendamento de Pagamentos",
+          "relation": "Condicional",
+          "standalone_sale": "Condicional",
+          "dependency": "P06 + autorização/acesso bancário",
+          "description": "Agendamento bancário das contas previamente conferidas e aprovadas, mantendo a liquidação/autorização final sob responsabilidade do cliente.",
+          "scope": [
+            "Receber contas aprovadas",
+            "Acessar banco conforme permissões",
+            "Agendar pagamentos",
+            "Registrar comprovante/status do agendamento",
+            "Sinalizar pendências"
+          ],
+          "deliverables": [
+            "Pagamentos agendados",
+            "Controle de agendamentos",
+            "Pendências de autorização sinalizadas"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos pagamentos médios por mês?",
+            "Quantos bancos/CNPJs?",
+            "Qual frequência dos lotes de pagamento?",
+            "Há múltiplos aprovadores?",
+            "Quais tipos de pagamento são utilizados?",
+            "Existe token/permissão adequada para perfil de agendamento?"
+          ]
+        },
+        {
+          "code": "FIN-03-P08",
+          "name": "Provisão de Contas a Receber",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "Base de faturamento/recebimentos",
+          "description": "Criação e gestão dos lançamentos/títulos a receber, com controle de vencimentos, recebimentos e baixas.",
+          "scope": [
+            "Criar/lançar títulos no sistema",
+            "Controlar vencimentos",
+            "Identificar recebimentos",
+            "Realizar baixas e conferências",
+            "Sinalizar atrasos para cobrança quando contratada"
+          ],
+          "deliverables": [
+            "Contas a receber provisionadas e atualizadas",
+            "Controle de vencimentos e recebimentos",
+            "Lista de inadimplências para cobrança quando aplicável"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos títulos/clientes por mês?",
+            "Quantas formas de recebimento?",
+            "Quantas unidades/CNPJs?",
+            "Existe sistema de cobrança/ERP?",
+            "Qual frequência de atualização?",
+            "Há parcelamentos/recorrências?"
+          ]
+        },
+        {
+          "code": "FIN-03-P09",
+          "name": "Faturamento / Emissão de NF e Boletos",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "P08 desejável",
+          "description": "Emissão recorrente dos documentos de faturamento definidos no contrato, como notas fiscais e boletos.",
+          "scope": [
+            "Receber gatilho/informação de faturamento",
+            "Conferir dados",
+            "Emitir NF/boleto",
+            "Enviar ou disponibilizar conforme fluxo",
+            "Registrar emissão"
+          ],
+          "deliverables": [
+            "Documentos de faturamento emitidos",
+            "Controle de emissões e pendências"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantas notas/boletos por mês?",
+            "Quantos tipos de serviço/produto?",
+            "Quantos municípios/regras fiscais envolvidos?",
+            "Qual sistema de NF e banco?",
+            "Quem fornece os dados para emissão?",
+            "Existe faturamento recorrente ou variável?"
+          ]
+        },
+        {
+          "code": "FIN-03-P10",
+          "name": "Cobrança e Inadimplência",
+          "relation": "Condicional",
+          "standalone_sale": "Condicional",
+          "dependency": "P08",
+          "description": "Execução da régua de cobrança definida com o cliente para títulos vencidos ou próximos do vencimento.",
+          "scope": [
+            "Definir/aplicar régua",
+            "Identificar títulos em atraso",
+            "Realizar contatos pelos canais contratados",
+            "Registrar retornos e promessas",
+            "Escalonar situações"
+          ],
+          "deliverables": [
+            "Régua de cobrança executada",
+            "Registro de contatos",
+            "Relatório de inadimplência e tratativas"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos clientes/títulos vencidos em média?",
+            "Qual frequência da cobrança?",
+            "Quais canais: WhatsApp, e-mail, telefone?",
+            "Quantas etapas possui a régua?",
+            "Qual política de negociação?",
+            "Quem aprova descontos/renegociações?"
+          ]
+        },
+        {
+          "code": "FIN-03-P11",
+          "name": "Cálculo de Comissionamento",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "Regra de comissão validada",
+          "description": "Apuração periódica das comissões conforme regras comerciais previamente validadas.",
+          "scope": [
+            "Receber base de vendas/recebimentos",
+            "Aplicar regras de comissão",
+            "Tratar exceções",
+            "Conferir valores",
+            "Disponibilizar memória de cálculo"
+          ],
+          "deliverables": [
+            "Cálculo de comissões",
+            "Memória de cálculo",
+            "Relatório de divergências/exceções"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos comissionados?",
+            "Quantas regras diferentes?",
+            "Qual base: venda, faturamento ou recebimento?",
+            "Qual frequência do cálculo?",
+            "Existem metas/faixas/aceleradores?",
+            "Quais sistemas fornecem os dados?"
+          ]
+        },
+        {
+          "code": "FIN-03-P12",
+          "name": "Indicadores e Análise Gerencial",
+          "relation": "Opcional",
+          "standalone_sale": "Sim",
+          "dependency": "DRE/Fluxo confiáveis",
+          "description": "Camada opcional de análise dos resultados produzidos pelo BPO para apoiar decisões da gestão.",
+          "scope": [
+            "Atualizar indicadores",
+            "Analisar tendências",
+            "Preparar reunião gerencial",
+            "Recomendar ações"
+          ],
+          "deliverables": [
+            "Painel/relatório de indicadores",
+            "Reunião de análise quando contratada",
+            "Recomendações gerenciais"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos indicadores?",
+            "Qual frequência?",
+            "Quantas unidades/centros de custo?",
+            "Quem participa da reunião?",
+            "Existem metas definidas?"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FIN-04",
+      "name": "Precificação e Rentabilidade",
+      "vertical": "FINANCEIRO",
+      "role": "Estruturação",
+      "description": "Analisa custos, margens e rentabilidade e constrói critérios/modelos de formação de preços.",
+      "notes": "",
+      "products": [
+        {
+          "code": "FIN-04-P01",
+          "name": "Precificação e Rentabilidade",
+          "relation": "Obrigatório",
+          "standalone_sale": "Sim",
+          "dependency": "dados de custos, despesas, produtos/serviços e receitas",
+          "description": "Projeto completo para entender estrutura de custos, margens e rentabilidade e construir critérios/modelos de formação de preços.",
+          "scope": [
+            "Levantar custos, despesas, volumes e preços atuais",
+            "Classificar custos diretos/indiretos e variáveis/fixos",
+            "Calcular margens e rentabilidade",
+            "Definir critérios de rateio quando necessários",
+            "Simular cenários",
+            "Construir recomendação/modelo de preços"
+          ],
+          "deliverables": [
+            "Diagnóstico de custos e rentabilidade",
+            "Modelo de formação de preços",
+            "Simulações de cenários",
+            "Recomendação de preços/margens",
+            "Ferramenta ou planilha editável conforme escopo"
+          ],
+          "conclusion_criteria": "Escopo contratado executado e entregáveis/evidências aplicáveis validados pelo responsável do cliente.",
+          "questions": [
+            "Quantos produtos/serviços serão analisados?",
+            "Quantas unidades/centros de custo?",
+            "Existem fichas técnicas/estrutura de custos?",
+            "Qual volume de SKUs/itens?",
+            "Há rateios entre unidades/produtos?",
+            "Qual histórico de vendas/custos disponível?",
+            "Quantos cenários/tabelas de preço são necessários?",
+            "Existem canais com margens diferentes?",
+            "Será necessário levantamento de mercado/concorrência?"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,11 @@ const productSchema = z.object({
   relation: z.string().trim().min(1).max(120),
   dependency: z.string().trim().max(500),
   description: z.string().trim().max(4000),
+  standaloneSale: z.string().trim().max(120).default('Não informado'),
+  scope: z.array(z.string().trim().min(1).max(1000)).max(100).default([]),
+  deliverables: z.array(z.string().trim().min(1).max(1000)).max(100).default([]),
+  conclusionCriteria: z.string().trim().max(4000).default(''),
+  prospectingQuestions: z.array(z.string().trim().min(1).max(1000)).max(100).default([]),
 })
 const serviceSchema = z.object({
   code,
@@ -31,6 +36,8 @@ export const listPortfolioServices = createServerFn({ method: 'GET' }).handler(a
     select s.id,s.code,s.name,s.vertical,s.role,s.description,s.notes,s.status,
       coalesce(json_agg(json_build_object(
         'id',p.id,'code',p.code,'name',p.name,'description',p.description,'status',p.status,
+        'standalone_sale',p.standalone_sale,'scope',p.scope,'deliverables',p.deliverables,
+        'conclusion_criteria',p.conclusion_criteria,'prospecting_questions',p.prospecting_questions,
         'relation',sp.relation,'dependency_rule',sp.dependency_rule,'sequence',sp.sequence
       ) order by sp.sequence) filter (where p.id is not null),'[]'::json) as products
     from portfolio_services s
@@ -50,6 +57,8 @@ export const getPortfolioService = createServerFn({ method: 'GET' })
       select s.id,s.code,s.name,s.vertical,s.role,s.description,s.notes,s.status,
         coalesce(json_agg(json_build_object(
           'id',p.id,'code',p.code,'name',p.name,'description',p.description,'status',p.status,
+          'standalone_sale',p.standalone_sale,'scope',p.scope,'deliverables',p.deliverables,
+          'conclusion_criteria',p.conclusion_criteria,'prospecting_questions',p.prospecting_questions,
           'relation',sp.relation,'dependency_rule',sp.dependency_rule,'sequence',sp.sequence
         ) order by sp.sequence) filter (where p.id is not null),'[]'::json) as products
       from portfolio_services s
@@ -60,6 +69,28 @@ export const getPortfolioService = createServerFn({ method: 'GET' })
     `, [data.id])).rows
     if (!services[0]) throw new Error('NOT_FOUND')
     return services[0]
+  })
+
+export const getPortfolioProduct = createServerFn({ method: 'GET' })
+  .validator(z.object({ serviceId: z.string().uuid(), productId: z.string().uuid() }))
+  .handler(async ({ data }) => {
+    await requirePermission('catalog.read')
+    const result = await query<{
+      id:string; code:string; name:string; description:string; status:'draft'|'active'|'inactive'
+      standalone_sale:string; scope:string[]; deliverables:string[]; conclusion_criteria:string
+      prospecting_questions:string[]; relation:string; dependency_rule:string|null; sequence:number
+      service_id:string; service_code:string; service_name:string; vertical:string
+    }>(`
+      select p.id,p.code,p.name,p.description,p.status,p.standalone_sale,p.scope,p.deliverables,
+        p.conclusion_criteria,p.prospecting_questions,sp.relation,sp.dependency_rule,sp.sequence,
+        s.id as service_id,s.code as service_code,s.name as service_name,s.vertical
+      from portfolio_service_products sp
+      join portfolio_services s on s.id=sp.service_id and s.archived_at is null
+      join portfolio_products p on p.id=sp.product_id and p.archived_at is null
+      where s.id=$1 and p.id=$2
+    `, [data.serviceId, data.productId])
+    if (!result.rows[0]) throw new Error('NOT_FOUND')
+    return result.rows[0]
   })
 
 export const importPortfolio = createServerFn({ method: 'POST' })
@@ -81,12 +112,13 @@ export const importPortfolio = createServerFn({ method: 'POST' })
 
         for (const [index, product] of service.products.entries()) {
           const savedProduct = await client.query<{ id: string }>(`
-            insert into portfolio_products(code,name,description,status,created_by)
-            values($1,$2,$3,'active',$4)
-            on conflict(code) do update set name=excluded.name,description=excluded.description,
+            insert into portfolio_products(code,name,description,standalone_sale,scope,deliverables,conclusion_criteria,prospecting_questions,status,created_by)
+            values($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8::jsonb,'active',$9)
+            on conflict(code) do update set name=excluded.name,description=excluded.description,standalone_sale=excluded.standalone_sale,
+              scope=excluded.scope,deliverables=excluded.deliverables,conclusion_criteria=excluded.conclusion_criteria,prospecting_questions=excluded.prospecting_questions,
               status='active',archived_at=null,updated_at=now()
             returning id
-          `, [product.code, product.name, product.description, actor.id])
+          `, [product.code, product.name, product.description, product.standaloneSale, JSON.stringify(product.scope), JSON.stringify(product.deliverables), product.conclusionCriteria, JSON.stringify(product.prospectingQuestions), actor.id])
           await client.query(`
             insert into portfolio_service_products(service_id,product_id,relation,dependency_rule,sequence)
             values($1,$2,$3,$4,$5)
@@ -118,10 +150,13 @@ export const savePortfolioProduct = createServerFn({ method: 'POST' }).validator
     const service = await client.query('select 1 from portfolio_services where id=$1 and archived_at is null', [data.serviceId])
     if (!service.rowCount) throw new Error('NOT_FOUND')
     const product = await client.query<{ id: string }>(`
-      insert into portfolio_products(code,name,description,status,created_by) values($1,$2,$3,'active',$4)
-      on conflict(code) do update set name=excluded.name,description=excluded.description,status='active',archived_at=null,updated_at=now()
+      insert into portfolio_products(code,name,description,standalone_sale,scope,deliverables,conclusion_criteria,prospecting_questions,status,created_by)
+      values($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8::jsonb,'active',$9)
+      on conflict(code) do update set name=excluded.name,description=excluded.description,standalone_sale=excluded.standalone_sale,
+        scope=excluded.scope,deliverables=excluded.deliverables,conclusion_criteria=excluded.conclusion_criteria,prospecting_questions=excluded.prospecting_questions,
+        status='active',archived_at=null,updated_at=now()
       returning id
-    `, [data.code, data.name, data.description, actor.id])
+    `, [data.code, data.name, data.description, data.standaloneSale, JSON.stringify(data.scope), JSON.stringify(data.deliverables), data.conclusionCriteria, JSON.stringify(data.prospectingQuestions), actor.id])
     const sequence = (await client.query<{ sequence: number }>('select coalesce(max(sequence),0)+1 as sequence from portfolio_service_products where service_id=$1', [data.serviceId])).rows[0].sequence
     await client.query(`
       insert into portfolio_service_products(service_id,product_id,relation,dependency_rule,sequence)

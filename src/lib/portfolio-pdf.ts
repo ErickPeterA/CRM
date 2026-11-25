@@ -11,6 +11,11 @@ export type PortfolioProduct = {
   relation: string
   dependency: string
   description: string
+  standaloneSale: string
+  scope: string[]
+  deliverables: string[]
+  conclusionCriteria: string
+  prospectingQuestions: string[]
 }
 
 export type PortfolioService = {
@@ -106,6 +111,11 @@ function parsePortfolioItems(pages: PdfTextItem[][], pageCount: number): Portfol
         relation: joinColumn(row, 250, 350),
         dependency: joinColumn(row, 350, 520),
         description: joinColumn(row, 520, Number.POSITIVE_INFINITY),
+        standaloneSale: 'Não informado',
+        scope: [],
+        deliverables: [],
+        conclusionCriteria: '',
+        prospectingQuestions: [],
       })
     }
   }
