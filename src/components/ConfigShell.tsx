@@ -1,0 +1,21 @@
+import { Link, useNavigate, useRouteContext, useRouter } from '@tanstack/react-router'
+import { useServerFn } from '@tanstack/react-start'
+import type { ReactNode } from 'react'
+import { logout } from '../lib/auth.functions'
+
+export function ConfigShell({children,title,description,action}:{children:ReactNode;title:string;description:string;action?:ReactNode}){
+  const {user}=useRouteContext({from:'__root__'});const logoutFn=useServerFn(logout);const navigate=useNavigate();const router=useRouter()
+  return <div className="min-h-screen bg-[#f4f6fa] text-[#172033] lg:grid lg:grid-cols-[264px_1fr]">
+    <aside className="fixed inset-y-0 left-0 z-20 flex w-[264px] flex-col bg-[#031b42] px-4 py-5 text-white max-lg:w-[76px] max-lg:px-3">
+      <Link to="/" className="flex h-12 items-center gap-3 px-2 text-white no-underline"><img src="/Logopp.png?v=20261015-2" alt="Resulta" className="size-16 object-contain"/><div className="grid max-lg:hidden"><strong className="text-[17px] leading-none">Resulta</strong><small className="mt-1 text-[8px] tracking-[1.8px] text-[#8198b8]">WORKSPACE</small></div></Link>
+      <Link to="/" className="group mx-1 mt-7 rounded-[14px] border border-white/10 bg-white/[.055] p-4 text-white no-underline transition hover:bg-white/[.09] max-lg:grid max-lg:place-items-center max-lg:p-3"><div className="flex items-center justify-between max-lg:hidden"><span className="text-[8px] font-bold tracking-[1.6px] text-[#8198b8]">MÓDULO ATUAL</span><span className="text-[8px] text-[#758ead]">TROCAR</span></div><div className="mt-3 flex items-center justify-between max-lg:mt-0"><div className="grid gap-1 max-lg:hidden"><strong className="text-[15px]">Configurações</strong><small className="text-[8px] text-[#8198b8]">Acessos e segurança</small></div><GridIcon/></div></Link>
+      <section className="mt-8"><p className="mb-2 px-3 text-[8px] font-bold tracking-[1.5px] text-[#758ead] max-lg:hidden">CONFIGURAÇÕES</p><nav><Link to="/admin/usuarios" className="flex items-center gap-3 rounded-lg bg-white/10 px-3 py-2.5 text-[12px] text-white no-underline max-lg:justify-center max-lg:px-0"><UsersIcon/><span className="max-lg:hidden">Gerenciar usuários</span></Link></nav></section>
+      <div className="mt-auto"><div className="flex items-center gap-2.5 rounded-xl bg-black/10 p-2.5 max-lg:justify-center max-lg:bg-transparent max-lg:p-0"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#d9ae61] text-[10px] font-extrabold text-[#062a63]">{initials(user?.name??'')}</span><div className="grid min-w-0 max-lg:hidden"><strong className="truncate text-[10px]">{user?.name}</strong><small className="truncate text-[8px] text-[#8198b8]">Administrador</small></div><button className="ml-auto border-0 bg-transparent text-[10px] text-[#8198b8] max-lg:hidden" onClick={async()=>{await logoutFn();await router.invalidate();await navigate({to:'/login'})}}>Sair</button></div></div>
+    </aside>
+    <main className="min-w-0 lg:col-start-2 max-lg:ml-[76px]"><header className="flex min-h-[112px] items-center justify-between border-b border-[#dfe4ec] bg-white/80 px-[clamp(24px,4vw,58px)] py-6 backdrop-blur"><div><p className="mb-2 text-[9px] font-extrabold tracking-[1.6px] text-[#748399]">CONFIGURAÇÕES · ACESSOS</p><h1 className="m-0 text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-[-1px] text-[#062a63]">{title}</h1><p className="mt-2 text-[11px] text-[#7b899e]">{description}</p></div>{action}</header><div className="mx-auto max-w-[1380px] p-[clamp(22px,4vw,56px)]">{children}</div></main>
+  </div>
+}
+const icon='size-4 fill-none stroke-current stroke-[1.7]'
+function UsersIcon(){return <svg viewBox="0 0 24 24" className={icon}><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 1a3 3 0 0 0 0-6m2 9a4 4 0 0 1 4 4v2"/></svg>}
+function GridIcon(){return <svg viewBox="0 0 24 24" className="size-[18px] fill-none stroke-[#a6bad3] stroke-[1.6]"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7m-3-3 3 3-3 3"/></svg>}
+function initials(name:string){return name.split(' ').filter(Boolean).slice(0,2).map(part=>part[0]).join('').toUpperCase()}

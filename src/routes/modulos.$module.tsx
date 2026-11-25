@@ -16,9 +16,12 @@ const deliveryTabs: Record<DeliveryTab, ModuleInfo> = {
 }
 
 export const Route = createFileRoute('/modulos/$module')({
-  beforeLoad: ({ context }) => {
+  beforeLoad: ({ context, params }) => {
     const { user } = context
     if (!user) throw redirect({ to: '/login' })
+    const permissionByModule: Record<string, string> = { processos: 'module.processos', contratos: 'module.contratos', 'projetos-execucao': 'module.projetos', projetos: 'module.projetos', execucao: 'module.projetos' }
+    const permission = permissionByModule[params.module]
+    if (permission && !user.permissions.includes(permission) && !user.permissions.includes('admin.manage')) throw redirect({ to: '/' })
     return { user }
   },
   component: ModulePage,

@@ -53,9 +53,11 @@ export async function currentUser(): Promise<SessionUser | null> {
        s.id as session_id
      from sessions s
      join users u on u.id = s.user_id
-     left join user_roles ur on ur.user_id = u.id
-     left join role_permissions rp on rp.role_id = ur.role_id
-     left join permissions p on p.id = rp.permission_id
+     left join lateral (
+       select p.code from user_roles ur join role_permissions rp on rp.role_id = ur.role_id join permissions p on p.id = rp.permission_id where ur.user_id = u.id
+       union
+       select p.code from user_permissions up join permissions p on p.id = up.permission_id where up.user_id = u.id
+     ) p on true
      where s.token_hash = $1 and s.revoked_at is null and s.expires_at > now()
        and u.status = 'active' and u.deactivated_at is null
      group by u.id, s.id`,

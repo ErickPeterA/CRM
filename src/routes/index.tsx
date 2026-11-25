@@ -12,10 +12,11 @@ export const Route = createFileRoute('/')({
 })
 
 const modules = [
-  { name: 'Processos', slug: 'processos', number: '01', description: 'Padronize rotinas, responsabilidades e fluxos da operação.', detail: 'Mapeamento e governança', iconClass: 'bg-[#edf2f9] text-[#50852f]', glowClass: 'bg-[#c5ec9a]', icon: <FlowIcon /> },
-  { name: 'CRM', slug: 'crm', number: '02', description: 'Centralize clientes, contatos e oportunidades comerciais.', detail: 'Relacionamento e vendas', iconClass: 'bg-[#2a5b50] text-[#aee7ce]', glowClass: 'bg-[#83d65a]', icon: <PeopleIcon />, featured: true },
-  { name: 'Contratos', slug: 'contratos', number: '03', description: 'Acompanhe documentos, vigências, valores e compromissos.', detail: 'Controle e conformidade', iconClass: 'bg-[#fff3db] text-[#9a6b20]', glowClass: 'bg-[#ebb750]', icon: <DocumentIcon /> },
-  { name: 'Projetos e Execução', slug: 'projetos-execucao', number: '04', description: 'Planeje iniciativas e acompanhe atividades, entregas e resultados em um só fluxo.', detail: 'Planejamento e operação', iconClass: 'bg-[#f1edfa] text-[#7857a5]', glowClass: 'bg-[#a383d9]', icon: <DeliveryIcon /> },
+  { name: 'Processos', slug: 'processos', permission: 'module.processos', number: '01', description: 'Padronize rotinas, responsabilidades e fluxos da operação.', detail: 'Mapeamento e governança', iconClass: 'bg-[#edf2f9] text-[#50852f]', glowClass: 'bg-[#c5ec9a]', icon: <FlowIcon /> },
+  { name: 'CRM', slug: 'crm', permission: 'module.crm', number: '02', description: 'Centralize clientes, contatos e oportunidades comerciais.', detail: 'Relacionamento e vendas', iconClass: 'bg-[#2a5b50] text-[#aee7ce]', glowClass: 'bg-[#83d65a]', icon: <PeopleIcon />, featured: true },
+  { name: 'Contratos', slug: 'contratos', permission: 'module.contratos', number: '03', description: 'Acompanhe documentos, vigências, valores e compromissos.', detail: 'Controle e conformidade', iconClass: 'bg-[#fff3db] text-[#9a6b20]', glowClass: 'bg-[#ebb750]', icon: <DocumentIcon /> },
+  { name: 'Projetos e Execução', slug: 'projetos-execucao', permission: 'module.projetos', number: '04', description: 'Planeje iniciativas e acompanhe atividades, entregas e resultados em um só fluxo.', detail: 'Planejamento e operação', iconClass: 'bg-[#f1edfa] text-[#7857a5]', glowClass: 'bg-[#a383d9]', icon: <DeliveryIcon /> },
+  { name: 'Configurações', slug: 'configuracoes', permission: 'admin.manage', number: '05', description: 'Crie logins, altere senhas e defina quais módulos cada pessoa pode acessar.', detail: 'Usuários e permissões', iconClass: 'bg-[#e8edf5] text-[#375b88]', glowClass: 'bg-[#6e94c4]', icon: <SettingsIcon /> },
 ] as const
 
 function ModuleHub() {
@@ -24,6 +25,7 @@ function ModuleHub() {
   const router = useRouter()
   const logoutFn = useServerFn(logout)
   const firstName = user.name.split(' ')[0]
+  const availableModules = modules.filter((module) => user.permissions.includes(module.permission) || user.permissions.includes('admin.manage'))
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#f4f6fa] text-[#14231e]">
@@ -65,10 +67,10 @@ function ModuleHub() {
       <section className="relative z-[2] px-[clamp(24px,5vw,76px)] pb-[60px] max-md:pb-9" aria-labelledby="module-title">
         <div className="mb-5 flex items-end justify-between border-b border-[#173b2e22] pb-5">
           <div><span className="text-[9px] font-extrabold tracking-[1.7px] text-[#7b899e]">SEUS ESPAÇOS</span><h2 className="mt-1.5 text-[25px] font-semibold tracking-[-.7px]">Módulos disponíveis</h2></div>
-          <p className="m-0 text-[11px] text-[#7b899e]">04 áreas conectadas</p>
+          <p className="m-0 text-[11px] text-[#7b899e]">{String(availableModules.length).padStart(2, '0')} áreas disponíveis</p>
         </div>
         <div className="grid auto-rows-[300px] grid-cols-6 gap-3.5 max-lg:auto-rows-[285px] max-lg:grid-cols-2 max-md:auto-rows-[270px] max-md:grid-cols-1">
-          {modules.map((module) => {
+          {availableModules.map((module) => {
             const featured = 'featured' in module && module.featured
             const cardClass = `col-span-3 group relative flex flex-col overflow-hidden rounded-[18px] border p-6 no-underline transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_45px_#213c2d18] max-lg:col-span-1 max-md:col-span-1 ${featured ? 'border-[#042558] bg-[#042558] text-white' : 'border-[#dde3de] bg-white text-[#18251f] hover:border-[#b9c9bf]'}`
             const content = <>
@@ -80,6 +82,7 @@ function ModuleHub() {
             if (module.slug === 'crm') return <Link key={module.slug} className={cardClass} to="/crm">{content}</Link>
             if (module.slug === 'processos') return <Link key={module.slug} className={cardClass} to="/processos">{content}</Link>
             if (module.slug === 'contratos') return <Link key={module.slug} className={cardClass} to="/contratos">{content}</Link>
+            if (module.slug === 'configuracoes') return <Link key={module.slug} className={cardClass} to="/admin/usuarios">{content}</Link>
             return <Link key={module.slug} className={cardClass} to="/modulos/$module" params={{ module: module.slug }}>{content}</Link>
           })}
         </div>
@@ -95,3 +98,4 @@ function FlowIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d
 function PeopleIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19c0-2.2-1.8-4-4-4H7c-2.2 0-4 1.8-4 4v1h13v-1ZM9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7-1a3 3 0 0 0 0-6m1.5 9c1.7.3 3 1.8 3 3.6V18h-2" /></svg> }
 function DocumentIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6V2Zm8 0v5h4M9 12h6M9 16h6" /></svg> }
 function DeliveryIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M15 17h6m-3-3 3 3-3 3" /></svg> }
+function SettingsIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.95 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.58 15 1.7 1.7 0 0 0 3 14H3v-4h.08A1.7 1.7 0 0 0 4.6 8.95a1.7 1.7 0 0 0-.34-1.88L4.2 7l2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.58 1.7 1.7 0 0 0 10 3h4a1.7 1.7 0 0 0 1 1.58 1.7 1.7 0 0 0 1.88-.34l.06-.06L19.77 7l-.06.06A1.7 1.7 0 0 0 19.4 9 1.7 1.7 0 0 0 21 10v4a1.7 1.7 0 0 0-1.6 1Z"/></svg> }
