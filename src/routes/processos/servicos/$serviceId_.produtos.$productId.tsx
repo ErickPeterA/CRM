@@ -1,5 +1,7 @@
 import { createFileRoute, Link, redirect } from '@tanstack/react-router'
+import { useState } from 'react'
 import { ProcessShell } from '../../../components/ProcessShell'
+import { ExecutionTemplateView } from '../../../components/ExecutionTemplateView'
 import { getPortfolioProduct } from '../../../lib/process-portfolio.functions'
 import { verticalTheme } from '../../../lib/vertical-theme'
 
@@ -12,13 +14,18 @@ export const Route = createFileRoute('/processos/servicos/$serviceId_/produtos/$
 function ProductDetail() {
   const product = Route.useLoaderData()
   const theme = verticalTheme(product.vertical)
+  const [view, setView] = useState<'commercial'|'execution'>('commercial')
   return <ProcessShell
     title={product.name}
     eyebrow={`PRODUTOS · ${product.code}`}
     action={<Link to="/processos/servicos/$serviceId" params={{ serviceId: product.service_id }} className="rounded-[10px] border border-[#cbd5e1] bg-white px-4 py-2.5 text-[10px] font-bold text-[#27466f] no-underline shadow-sm hover:bg-[#f4f7fb]">← Voltar ao Serviço</Link>}
   >
     <div className="mx-auto max-w-[1180px]">
-      <section className="overflow-hidden rounded-[24px] border border-[#d5deea] bg-[#f7f9fc] shadow-[0_18px_48px_#15345b12]">
+      <div role="tablist" aria-label="Templates do produto" className="mb-5 grid max-w-[560px] grid-cols-2 rounded-2xl border border-[#d5deea] bg-white p-1.5 shadow-[0_8px_24px_#15345b0b]">
+        <button role="tab" aria-selected={view==='commercial'} onClick={()=>setView('commercial')} className={`rounded-xl border-0 px-4 py-3 text-left transition ${view==='commercial'?'bg-[#082d5f] text-white shadow-[0_7px_18px_#082d5f2b]':'bg-transparent text-[#62758c] hover:bg-[#f3f6fa]'}`}><strong className="block text-[11px]">Template comercial</strong><small className={`mt-1 block text-[8px] ${view==='commercial'?'text-[#abc0d5]':'text-[#8b98a8]'}`}>O que é apresentado ao cliente</small></button>
+        <button role="tab" aria-selected={view==='execution'} onClick={()=>setView('execution')} className={`rounded-xl border-0 px-4 py-3 text-left transition ${view==='execution'?'bg-[#082d5f] text-white shadow-[0_7px_18px_#082d5f2b]':'bg-transparent text-[#62758c] hover:bg-[#f3f6fa]'}`}><strong className="block text-[11px]">Template de execução</strong><small className={`mt-1 block text-[8px] ${view==='execution'?'text-[#abc0d5]':'text-[#8b98a8]'}`}>Como o time interno executa</small></button>
+      </div>
+      {view==='commercial'?<section className="overflow-hidden rounded-[24px] border border-[#d5deea] bg-[#f7f9fc] shadow-[0_18px_48px_#15345b12]">
         <header style={{ background: `linear-gradient(125deg, ${theme.color} 0%, ${theme.color}e8 58%, #173c68 100%)`, color: theme.foreground }} className="relative overflow-hidden p-[clamp(28px,5vw,54px)]">
           <div className="relative z-[1] max-w-[820px]">
             <div className="flex flex-wrap items-center gap-2">
@@ -56,7 +63,7 @@ function ProductDetail() {
             </ol>
           </section>
         </div>
-      </section>
+      </section>:<ExecutionTemplateView template={product.execution_template}/>} 
     </div>
   </ProcessShell>
 }

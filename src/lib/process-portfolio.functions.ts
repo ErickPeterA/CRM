@@ -80,13 +80,15 @@ export const getPortfolioProduct = createServerFn({ method: 'GET' })
       standalone_sale:string; scope:string[]; deliverables:string[]; conclusion_criteria:string
       prospecting_questions:string[]; relation:string; dependency_rule:string|null; sequence:number
       service_id:string; service_code:string; service_name:string; vertical:string
+      execution_template:{version:string;status:string;sourcePages:number[];overview:Record<string,string>;phases:{code:string;name:string;fields:Record<string,string>}[];tasks:{code:string;name:string;fields:Record<string,string>}[]}|null
     }>(`
       select p.id,p.code,p.name,p.description,p.status,p.standalone_sale,p.scope,p.deliverables,
         p.conclusion_criteria,p.prospecting_questions,sp.relation,sp.dependency_rule,sp.sequence,
-        s.id as service_id,s.code as service_code,s.name as service_name,s.vertical
+        s.id as service_id,s.code as service_code,s.name as service_name,s.vertical,et.content as execution_template
       from portfolio_service_products sp
       join portfolio_services s on s.id=sp.service_id and s.archived_at is null
       join portfolio_products p on p.id=sp.product_id and p.archived_at is null
+      left join lateral (select content from portfolio_product_execution_templates where product_id=p.id and status<>'inactive' order by updated_at desc limit 1) et on true
       where s.id=$1 and p.id=$2
     `, [data.serviceId, data.productId])
     if (!result.rows[0]) throw new Error('NOT_FOUND')
