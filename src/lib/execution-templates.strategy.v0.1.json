@@ -1347,7 +1347,7 @@
           "name": "Revisar contexto, material existente e lacunas",
           "fields": {
             "Código da tarefa": "EST-02-P01-01.01",
-            "Fase à qual pertence": "1 - Preparação e levantamento",
+            "Fase à qual pertence": "01 - Preparação e levantamento",
             "Objetivo da tarefa": "Matriz de fontes e lacunas, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Revisar contexto, material existente e lacunas, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Conferir escopo e horizonte | 2) examinar diagnóstico anterior, estratégia e indicadores | 3) identificar lacunas | 4) definir quais entrevistas e fontes serão necessárias..",
@@ -1379,7 +1379,7 @@
           "name": "Entrevistar direção e stakeholders",
           "fields": {
             "Código da tarefa": "EST-02-P01-01.02",
-            "Fase à qual pertence": "1 - Preparação e levantamento",
+            "Fase à qual pertence": "01 - Preparação e levantamento",
             "Objetivo da tarefa": "Registros de entrevistas, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Entrevistar direção e stakeholders, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Preparar roteiro sobre ambições, posicionamento, riscos e concorrência | 2) ouvir direção e líderes | 3) separar fatos e percepções | 4) consolidar divergências para validação..",
@@ -1411,7 +1411,7 @@
           "name": "Analisar mercado e cenários externos",
           "fields": {
             "Código da tarefa": "EST-02-P01-02.03",
-            "Fase à qual pertence": "2 - Análise de cenários",
+            "Fase à qual pertence": "02 - Análise de cenários",
             "Objetivo da tarefa": "Matriz de cenários externos, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Analisar mercado e cenários externos, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Definir segmento e território | 2) consultar dados atuais de setor, clientes, concorrência, tecnologia e regulação | 3) registrar origem, data, impacto e grau de confiança..",
@@ -1443,7 +1443,7 @@
           "name": "Analisar capacidades internas e construir SWOT",
           "fields": {
             "Código da tarefa": "EST-02-P01-02.04",
-            "Fase à qual pertence": "2 - Análise de cenários",
+            "Fase à qual pertence": "02 - Análise de cenários",
             "Objetivo da tarefa": "SWOT rastreável, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Analisar capacidades internas e construir SWOT, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Examinar capacidades, recursos, gestão e indicadores | 2) separar fatores internos dos externos | 3) classificar forças, fraquezas, oportunidades e ameaças | 4) codificar e vincular às evidências..",
@@ -1475,7 +1475,7 @@
           "name": "Qualificar problemas e hipóteses estratégicas",
           "fields": {
             "Código da tarefa": "EST-02-P01-03.05",
-            "Fase à qual pertence": "3 - Síntese e validação",
+            "Fase à qual pertence": "03 - Síntese e validação",
             "Objetivo da tarefa": "Síntese de desafios e hipóteses, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Qualificar problemas e hipóteses estratégicas, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Agrupar achados repetidos | 2) examinar relações causais | 3) descrever impacto, riscos e oportunidade | 4) distinguir hipóteses não verificadas | 5) preparar questões para decisão..",
@@ -1507,7 +1507,7 @@
           "name": "Validar cenários e consolidar entrega",
           "fields": {
             "Código da tarefa": "EST-02-P01-03.06",
-            "Fase à qual pertence": "3 - Síntese e validação",
+            "Fase à qual pertence": "03 - Síntese e validação",
             "Objetivo da tarefa": "Diagnóstico estratégico validado, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Validar cenários e consolidar entrega, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Apresentar síntese à direção | 2) registrar divergências | 3) corrigir afirmações sem evidências | 4) fechar versão do relatório com ressalvas e fontes..",
@@ -1620,7 +1620,7 @@
           "name": "Revisar identidade atual e direcionadores",
           "fields": {
             "Código da tarefa": "EST-02-P02-01.01",
-            "Fase à qual pertence": "1 - Preparação",
+            "Fase à qual pertence": "01 - Preparação",
             "Objetivo da tarefa": "Roteiro de alinhamento, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Revisar identidade atual e direcionadores, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Coletar missão, visão e valores existentes | 2) identificar estratégia, públicos e diferenciais | 3) confrontar linguagem e prática | 4) elaborar roteiro de oficina..",
@@ -1652,7 +1652,7 @@
           "name": "Facilitar oficina de propósito e posicionamento",
           "fields": {
             "Código da tarefa": "EST-02-P02-02.02",
-            "Fase à qual pertence": "2 - Construção colaborativa",
+            "Fase à qual pertence": "02 - Construção colaborativa",
             "Objetivo da tarefa": "Proposta de missão e posicionamento, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Facilitar oficina de propósito e posicionamento, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Explorar razão de existir, clientes atendidos, proposta de valor e diferenciais | 2) registrar convergências e tensões | 3) formular opções preliminares de missão..",
@@ -1684,7 +1684,7 @@
           "name": "Definir visão e horizonte futuro",
           "fields": {
             "Código da tarefa": "EST-02-P02-02.03",
-            "Fase à qual pertence": "2 - Construção colaborativa",
+            "Fase à qual pertence": "02 - Construção colaborativa",
             "Objetivo da tarefa": "Proposta de visão, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Definir visão e horizonte futuro, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Escolher horizonte temporal | 2) descrever estado futuro desejado | 3) testar ambição, clareza e coerência com capacidades | 4) obter concordância das lideranças..",
@@ -1716,7 +1716,7 @@
           "name": "Definir valores e comportamentos observáveis",
           "fields": {
             "Código da tarefa": "EST-02-P02-02.04",
-            "Fase à qual pertence": "2 - Construção colaborativa",
+            "Fase à qual pertence": "02 - Construção colaborativa",
             "Objetivo da tarefa": "Matriz de valores e comportamentos, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Definir valores e comportamentos observáveis, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Levantar comportamentos valorizados e não aceitáveis | 2) selecionar poucos valores distintivos | 3) descrever exemplos práticos | 4) confrontar com rotinas reais..",
@@ -1748,7 +1748,7 @@
           "name": "Consolidar e validar diretrizes",
           "fields": {
             "Código da tarefa": "EST-02-P02-03.05",
-            "Fase à qual pertence": "3 - Refino e aceite",
+            "Fase à qual pertence": "03 - Refino e aceite",
             "Objetivo da tarefa": "Diretrizes estratégicas aprovadas, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Consolidar e validar diretrizes, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Redigir versão enxuta e inteligível | 2) confrontar coerência entre missão, visão e valores | 3) submeter à direção | 4) registrar ajustes e aceite formal..",
@@ -1861,7 +1861,7 @@
           "name": "Reunir desafios, diretrizes e decisões",
           "fields": {
             "Código da tarefa": "EST-02-P03-01.01",
-            "Fase à qual pertence": "1 - Seleção e qualificação de prioridades",
+            "Fase à qual pertence": "01 - Seleção e qualificação de prioridades",
             "Objetivo da tarefa": "Lista de desafios elegíveis, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Reunir desafios, diretrizes e decisões, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Conferir cenário e visão | 2) reunir problemas e oportunidades | 3) eliminar redundâncias | 4) formular enunciados verificáveis | 5) preparar pauta de priorização..",
@@ -1893,7 +1893,7 @@
           "name": "Aplicar matriz GUT e validar prioridades",
           "fields": {
             "Código da tarefa": "EST-02-P03-01.02",
-            "Fase à qual pertence": "1 - Seleção e qualificação de prioridades",
+            "Fase à qual pertence": "01 - Seleção e qualificação de prioridades",
             "Objetivo da tarefa": "Matriz GUT e prioridades aprovadas, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Aplicar matriz GUT e validar prioridades, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Definir escalas de gravidade, urgência e tendência | 2) explicar critérios aos participantes | 3) coletar avaliações individuais | 4) calcular pontuação segundo método escolhido | 5) discutir divergências | 6) registrar decisão final, justificativa e responsáveis..",
@@ -1925,7 +1925,7 @@
           "name": "Converter desafios em objetivos estratégicos",
           "fields": {
             "Código da tarefa": "EST-02-P03-02.03",
-            "Fase à qual pertence": "2 - Arquitetura estratégica",
+            "Fase à qual pertence": "02 - Arquitetura estratégica",
             "Objetivo da tarefa": "Catálogo de objetivos, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Converter desafios em objetivos estratégicos, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Reformular problemas como resultados futuros | 2) agrupar por Pessoas, Processos, Clientes, Gestão e Finanças ou perspectivas acordadas | 3) eliminar sobreposições | 4) testar clareza e governabilidade..",
@@ -1957,7 +1957,7 @@
           "name": "Desenhar mapa estratégico e relações",
           "fields": {
             "Código da tarefa": "EST-02-P03-02.04",
-            "Fase à qual pertence": "2 - Arquitetura estratégica",
+            "Fase à qual pertence": "02 - Arquitetura estratégica",
             "Objetivo da tarefa": "Mapa estratégico preliminar, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Desenhar mapa estratégico e relações, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Organizar objetivos por perspectivas e horizonte | 2) identificar relações plausíveis de causa e efeito | 3) estabelecer poucas prioridades centrais | 4) gerar mapa visual | 5) documentar hipóteses..",
@@ -1989,7 +1989,7 @@
           "name": "Realizar oficina de validação do mapa",
           "fields": {
             "Código da tarefa": "EST-02-P03-03.05",
-            "Fase à qual pertence": "3 - Validação",
+            "Fase à qual pertence": "03 - Validação",
             "Objetivo da tarefa": "Ata de decisões estratégicas, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Realizar oficina de validação do mapa, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Apresentar mapa e escolhas | 2) confrontar capacidade de execução | 3) negociar conflitos | 4) registrar objetivos mantidos, alterados e excluídos..",
@@ -2021,7 +2021,7 @@
           "name": "Finalizar e aprovar mapa estratégico",
           "fields": {
             "Código da tarefa": "EST-02-P03-03.06",
-            "Fase à qual pertence": "3 - Validação",
+            "Fase à qual pertence": "03 - Validação",
             "Objetivo da tarefa": "Mapa estratégico aprovado, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Finalizar e aprovar mapa estratégico, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Atualizar mapa | 2) revisar códigos, perspectiva e horizonte de cada objetivo | 3) obter validação da direção | 4) arquivar versão-base para plano e indicadores..",
@@ -2134,7 +2134,7 @@
           "name": "Validar objetivos e identificar iniciativas",
           "fields": {
             "Código da tarefa": "EST-02-P04-01.01",
-            "Fase à qual pertence": "1 - Preparar iniciativas",
+            "Fase à qual pertence": "01 - Preparar iniciativas",
             "Objetivo da tarefa": "Backlog de iniciativas, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Validar objetivos e identificar iniciativas, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Examinar objetivos aprovados | 2) propor iniciativas capazes de produzir os resultados | 3) separar projetos de tarefas simples | 4) evitar ações sem vínculo claro | 5) registrar benefícios esperados..",
@@ -2166,7 +2166,7 @@
           "name": "Examinar esforço, recursos e precedências",
           "fields": {
             "Código da tarefa": "EST-02-P04-01.02",
-            "Fase à qual pertence": "1 - Preparar iniciativas",
+            "Fase à qual pertence": "01 - Preparar iniciativas",
             "Objetivo da tarefa": "Matriz de viabilidade, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Examinar esforço, recursos e precedências, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Estimar complexidade e recursos aproximados | 2) registrar restrições de orçamento e pessoas | 3) localizar pré-requisitos e ações de risco | 4) selecionar iniciativas viáveis..",
@@ -2198,7 +2198,7 @@
           "name": "Construir 5W2H de cada ação",
           "fields": {
             "Código da tarefa": "EST-02-P04-02.03",
-            "Fase à qual pertence": "2 - Desdobrar plano",
+            "Fase à qual pertence": "02 - Desdobrar plano",
             "Objetivo da tarefa": "Planilha 5W2H completa, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Construir 5W2H de cada ação, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Definir o quê, por quê, quem, quando, onde, como e quanto estimado | 2) acrescentar resultado verificável e vínculo ao objetivo | 3) não inventar orçamento | 4) identificar dono da entrega..",
@@ -2230,7 +2230,7 @@
           "name": "Sequenciar roadmap e validar capacidade",
           "fields": {
             "Código da tarefa": "EST-02-P04-02.04",
-            "Fase à qual pertence": "2 - Desdobrar plano",
+            "Fase à qual pertence": "02 - Desdobrar plano",
             "Objetivo da tarefa": "Roadmap acordado, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Sequenciar roadmap e validar capacidade, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Distribuir ações no tempo | 2) organizar dependências | 3) identificar entregas rápidas e estruturantes | 4) conferir disponibilidade de responsáveis | 5) ajustar prazos e esforço com líderes..",
@@ -2262,7 +2262,7 @@
           "name": "Validar plano com direção e gestores",
           "fields": {
             "Código da tarefa": "EST-02-P04-03.05",
-            "Fase à qual pertence": "3 - Revisar e entregar",
+            "Fase à qual pertence": "03 - Revisar e entregar",
             "Objetivo da tarefa": "Plano comentado/validado, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Validar plano com direção e gestores, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Realizar oficina | 2) revisar prioridades, responsáveis, prazos e recursos | 3) registrar compromissos e pedidos de alteração | 4) encaminhar lacunas..",
@@ -2294,7 +2294,7 @@
           "name": "Consolidar plano e formalizar aceite",
           "fields": {
             "Código da tarefa": "EST-02-P04-03.06",
-            "Fase à qual pertence": "3 - Revisar e entregar",
+            "Fase à qual pertence": "03 - Revisar e entregar",
             "Objetivo da tarefa": "Plano de ação aprovado, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Consolidar plano e formalizar aceite, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Executar correções | 2) revisar linhas sem dono ou prazo | 3) identificar ações dependentes de nova contratação | 4) disponibilizar versão controlada e registrar aceite..",
@@ -2407,7 +2407,7 @@
           "name": "Conferir objetivos, dados e indicadores existentes",
           "fields": {
             "Código da tarefa": "EST-02-P05-01.01",
-            "Fase à qual pertence": "1 - Desenhar arquitetura de medição",
+            "Fase à qual pertence": "01 - Desenhar arquitetura de medição",
             "Objetivo da tarefa": "Inventário de dados e indicadores, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Conferir objetivos, dados e indicadores existentes, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Revisar objetivos aprovados | 2) inventariar métricas disponíveis | 3) identificar indicadores já acompanhados, fontes e gestores | 4) classificar lacunas e viabilidade de mensuração..",
@@ -2439,7 +2439,7 @@
           "name": "Definir OKRs e resultados-chave verificáveis",
           "fields": {
             "Código da tarefa": "EST-02-P05-01.02",
-            "Fase à qual pertence": "1 - Desenhar arquitetura de medição",
+            "Fase à qual pertence": "01 - Desenhar arquitetura de medição",
             "Objetivo da tarefa": "Matriz preliminar de OKRs, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Definir OKRs e resultados-chave verificáveis, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Redigir objetivos qualitativos | 2) propor resultados-chave específicos e mensuráveis | 3) diferenciar atividade de resultado | 4) atribuir responsáveis e horizonte | 5) revisar quantidade e foco..",
@@ -2471,7 +2471,7 @@
           "name": "Selecionar KPIs e elaborar fichas técnicas",
           "fields": {
             "Código da tarefa": "EST-02-P05-02.03",
-            "Fase à qual pertence": "2 - Definir KPIs e metas",
+            "Fase à qual pertence": "02 - Definir KPIs e metas",
             "Objetivo da tarefa": "Dicionário de KPIs com fichas técnicas, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Selecionar KPIs e elaborar fichas técnicas, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Vincular KPI ao objetivo | 2) descrever fórmula, numerador, denominador, unidade, direção desejada, periodicidade, fonte exata e como extrair | 3) identificar responsável pela coleta e pela decisão | 4) testar cálculo com amostra..",
@@ -2503,7 +2503,7 @@
           "name": "Construir linha de base e metas",
           "fields": {
             "Código da tarefa": "EST-02-P05-02.04",
-            "Fase à qual pertence": "2 - Definir KPIs e metas",
+            "Fase à qual pertence": "02 - Definir KPIs e metas",
             "Objetivo da tarefa": "Matriz de metas e linhas de base, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Construir linha de base e metas, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Extrair histórico quando confiável | 2) checar consistência | 3) calcular referência | 4) negociar metas realistas e desafiadoras | 5) marcar meta provisória se dados insuficientes | 6) registrar premissas..",
@@ -2535,7 +2535,7 @@
           "name": "Definir papéis e calendário de medição",
           "fields": {
             "Código da tarefa": "EST-02-P05-02.05",
-            "Fase à qual pertence": "2 - Definir KPIs e metas",
+            "Fase à qual pertence": "02 - Definir KPIs e metas",
             "Objetivo da tarefa": "Protocolo de apuração, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Definir papéis e calendário de medição, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Estabelecer quem registra, quem verifica, quem analisa e quem decide | 2) definir cadência de coleta e avaliação | 3) documentar alertas e tratamento de ausência de dados..",
@@ -2567,7 +2567,7 @@
           "name": "Testar cálculos com responsáveis",
           "fields": {
             "Código da tarefa": "EST-02-P05-03.06",
-            "Fase à qual pertence": "3 - Validar modelo",
+            "Fase à qual pertence": "03 - Validar modelo",
             "Objetivo da tarefa": "Teste de indicadores, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Testar cálculos com responsáveis, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Executar coleta-piloto | 2) confrontar dados com fonte | 3) corrigir fórmulas e conceitos | 4) revisar disponibilidade de acesso | 5) registrar erros e limitações..",
@@ -2599,7 +2599,7 @@
           "name": "Validar OKRs, KPIs e metas",
           "fields": {
             "Código da tarefa": "EST-02-P05-03.07",
-            "Fase à qual pertence": "3 - Validar modelo",
+            "Fase à qual pertence": "03 - Validar modelo",
             "Objetivo da tarefa": "Catálogo de indicadores aprovado, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Validar OKRs, KPIs e metas, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Apresentar dicionário e metas à direção | 2) registrar responsáveis, ajustes e aceite | 3) liberar versão-base para monitoramento..",
@@ -2712,7 +2712,7 @@
           "name": "Revisar plano, indicadores e responsáveis",
           "fields": {
             "Código da tarefa": "EST-02-P06-01.01",
-            "Fase à qual pertence": "1 - Definir governança",
+            "Fase à qual pertence": "01 - Definir governança",
             "Objetivo da tarefa": "Inventário de acompanhamento, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Revisar plano, indicadores e responsáveis, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Verificar plano de ação, OKRs, KPIs, fontes e metas | 2) identificar lacunas e responsáveis | 3) selecionar o que será acompanhado | 4) combinar periodicidade proporcional ao porte..",
@@ -2744,7 +2744,7 @@
           "name": "Desenhar cadência e regras de gestão",
           "fields": {
             "Código da tarefa": "EST-02-P06-01.02",
-            "Fase à qual pertence": "1 - Definir governança",
+            "Fase à qual pertence": "01 - Definir governança",
             "Objetivo da tarefa": "Ritual e calendário de governança, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Desenhar cadência e regras de gestão, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Definir periodicidade de registro e reuniões | 2) atribuir responsáveis pela coleta, conferência e decisão | 3) estabelecer prazos de atualização, semáforos e critérios de escalonamento | 4) preparar agenda..",
@@ -2776,7 +2776,7 @@
           "name": "Configurar matriz ou painel de monitoramento",
           "fields": {
             "Código da tarefa": "EST-02-P06-02.03",
-            "Fase à qual pertence": "2 - Construir instrumento",
+            "Fase à qual pertence": "02 - Construir instrumento",
             "Objetivo da tarefa": "Painel/matriz operacional, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Configurar matriz ou painel de monitoramento, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Criar linhas para objetivos, indicadores e ações | 2) vincular fórmula, fonte, responsável, meta, realizado, desvio, status e justificativa | 3) configurar validações e permissões | 4) sinalizar ausência de dados, evitando números inventados..",
@@ -2808,7 +2808,7 @@
           "name": "Criar pauta e registro de decisões",
           "fields": {
             "Código da tarefa": "EST-02-P06-02.04",
-            "Fase à qual pertence": "2 - Construir instrumento",
+            "Fase à qual pertence": "02 - Construir instrumento",
             "Objetivo da tarefa": "Modelos de reunião e decisões, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Criar pauta e registro de decisões, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Definir ordem da reunião: resultados, desvios, causas, decisões e novas ações | 2) criar ata e quadro de compromissos | 3) vincular responsáveis e prazos | 4) especificar guarda das evidências..",
@@ -2840,7 +2840,7 @@
           "name": "Simular ciclo de acompanhamento",
           "fields": {
             "Código da tarefa": "EST-02-P06-03.05",
-            "Fase à qual pertence": "3 - Testar e transferir",
+            "Fase à qual pertence": "03 - Testar e transferir",
             "Objetivo da tarefa": "Teste documentado, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Simular ciclo de acompanhamento, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Preencher amostra com dados reais autorizados ou dados claramente fictícios | 2) revisar indicadores e alertas | 3) simular reunião | 4) corrigir barreiras operacionais | 5) registrar melhorias..",
@@ -2872,7 +2872,7 @@
           "name": "Capacitar responsáveis e entregar modelo",
           "fields": {
             "Código da tarefa": "EST-02-P06-03.06",
-            "Fase à qual pertence": "3 - Testar e transferir",
+            "Fase à qual pertence": "03 - Testar e transferir",
             "Objetivo da tarefa": "Modelo de acompanhamento validado, atendendo ao escopo do produto.",
             "Descrição da tarefa": "Capacitar responsáveis e entregar modelo, com decisão, premissa e resultado registrados.",
             "Como fazer - passo a passo": "1) Demonstrar alimentação e verificação do painel | 2) orientar reunião e atualização das ações | 3) entregar manual e calendário | 4) registrar aceite e quem mantém o processo após encerramento..",

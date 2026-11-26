@@ -46,7 +46,10 @@ const templates = starts.map((start,index) => {
   const taskMatches = [...taskText.matchAll(/Tarefa\s+(EST-\d{2}-P\d{2}-\d{2}\.\d{2})\s+-\s+Nome\s*:\s*([^:]+?)(?=\s+Código da tarefa\s*:|$)/g)]
   const tasks = taskMatches.map((match,taskIndex) => {
     const block = taskText.slice(match.index,taskMatches[taskIndex+1]?.index ?? taskText.length)
-    return { code: match[1], name: match[2].trim(), fields: fields(block,taskLabels) }
+    const taskFields = fields(block,taskLabels)
+    const taskPhase = taskFields['Fase à qual pertence']
+    if (taskPhase) taskFields['Fase à qual pertence'] = taskPhase.replace(/^\s*(\d{1,2})/,(_,number)=>String(Number(number)).padStart(2,'0'))
+    return { code: match[1], name: match[2].trim(), fields: taskFields }
   })
   // A fonte chama a preparação de "Fase 00" no mapa, mas identifica suas tarefas como Fase 01.
   // Normalizamos somente esse caso documentado para manter a navegação fase -> tarefas consistente.
