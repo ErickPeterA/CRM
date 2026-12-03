@@ -65,6 +65,7 @@ function ProductCard({ serviceId, product }: { serviceId: string; product: Portf
   return <Link
     to="/processos/servicos/$serviceId/produtos/$productId"
     params={{ serviceId, productId: product.id }}
+    search={{ view: 'commercial' }}
     className="group block rounded-2xl border border-[#cfd9e6] bg-white p-5 text-[#17231e] no-underline shadow-[0_5px_16px_#16345808] transition hover:-translate-y-0.5 hover:border-[#85a7ca] hover:shadow-[0_14px_30px_#16345816]"
   >
     <div className="flex flex-wrap items-start gap-4">

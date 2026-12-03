@@ -27,9 +27,19 @@ import { Route as CrmArquivadosRouteImport } from './routes/crm_.arquivados'
 import { Route as ModulosModuleRouteImport } from './routes/modulos.$module'
 import { Route as ProcessosIndexRouteImport } from './routes/processos/index'
 import { Route as ProcessosCadastroRouteImport } from './routes/processos/cadastro'
+import { Route as ProcessosTemplatesComerciaisRouteImport } from './routes/processos/templates-comerciais'
+import { Route as ProcessosTemplatesExecucaoRouteImport } from './routes/processos/templates-execucao'
 import { Route as ProdutosIndexRouteImport } from './routes/produtos/index'
 import { Route as ProdutosProductIdRouteImport } from './routes/produtos/$productId'
 import { Route as ProdutosNovoRouteImport } from './routes/produtos/novo'
+import { Route as ProjetosIndexRouteImport } from './routes/projetos/index'
+import { Route as ProjetosProjectIdRouteImport } from './routes/projetos/$projectId'
+import { Route as ProjetosApontamentosRouteImport } from './routes/projetos/apontamentos'
+import { Route as ProjetosCalendarioRouteImport } from './routes/projetos/calendario'
+import { Route as ProjetosEquipeRouteImport } from './routes/projetos/equipe'
+import { Route as ProjetosNotificacoesRouteImport } from './routes/projetos/notificacoes'
+import { Route as ProjetosProblemasRouteImport } from './routes/projetos/problemas'
+import { Route as ProjetosRelatoriosRouteImport } from './routes/projetos/relatorios'
 import { Route as ClientesClientIdEditarRouteImport } from './routes/clientes/$clientId/editar'
 import { Route as CrmPropostasIndexRouteImport } from './routes/crm_.propostas.index'
 import { Route as CrmPropostasOpportunityIdRouteImport } from './routes/crm_.propostas.$opportunityId'
@@ -130,6 +140,18 @@ const ProcessosCadastroRoute = ProcessosCadastroRouteImport.update({
   path: '/processos/cadastro',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProcessosTemplatesComerciaisRoute =
+  ProcessosTemplatesComerciaisRouteImport.update({
+    id: '/processos/templates-comerciais',
+    path: '/processos/templates-comerciais',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProcessosTemplatesExecucaoRoute =
+  ProcessosTemplatesExecucaoRouteImport.update({
+    id: '/processos/templates-execucao',
+    path: '/processos/templates-execucao',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProdutosIndexRoute = ProdutosIndexRouteImport.update({
   id: '/produtos/',
   path: '/produtos/',
@@ -143,6 +165,46 @@ const ProdutosProductIdRoute = ProdutosProductIdRouteImport.update({
 const ProdutosNovoRoute = ProdutosNovoRouteImport.update({
   id: '/produtos/novo',
   path: '/produtos/novo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosIndexRoute = ProjetosIndexRouteImport.update({
+  id: '/projetos/',
+  path: '/projetos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosProjectIdRoute = ProjetosProjectIdRouteImport.update({
+  id: '/projetos/$projectId',
+  path: '/projetos/$projectId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosApontamentosRoute = ProjetosApontamentosRouteImport.update({
+  id: '/projetos/apontamentos',
+  path: '/projetos/apontamentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosCalendarioRoute = ProjetosCalendarioRouteImport.update({
+  id: '/projetos/calendario',
+  path: '/projetos/calendario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosEquipeRoute = ProjetosEquipeRouteImport.update({
+  id: '/projetos/equipe',
+  path: '/projetos/equipe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosNotificacoesRoute = ProjetosNotificacoesRouteImport.update({
+  id: '/projetos/notificacoes',
+  path: '/projetos/notificacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosProblemasRoute = ProjetosProblemasRouteImport.update({
+  id: '/projetos/problemas',
+  path: '/projetos/problemas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosRelatoriosRoute = ProjetosRelatoriosRouteImport.update({
+  id: '/projetos/relatorios',
+  path: '/projetos/relatorios',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClientesClientIdEditarRoute = ClientesClientIdEditarRouteImport.update({
@@ -212,12 +274,22 @@ export interface FileRoutesByFullPath {
   '/crm/arquivados': typeof CrmArquivadosRoute
   '/modulos/$module': typeof ModulosModuleRoute
   '/processos/cadastro': typeof ProcessosCadastroRoute
+  '/processos/templates-comerciais': typeof ProcessosTemplatesComerciaisRoute
+  '/processos/templates-execucao': typeof ProcessosTemplatesExecucaoRoute
   '/produtos/$productId': typeof ProdutosProductIdRouteWithChildren
   '/produtos/novo': typeof ProdutosNovoRoute
+  '/projetos/$projectId': typeof ProjetosProjectIdRoute
+  '/projetos/apontamentos': typeof ProjetosApontamentosRoute
+  '/projetos/calendario': typeof ProjetosCalendarioRoute
+  '/projetos/equipe': typeof ProjetosEquipeRoute
+  '/projetos/notificacoes': typeof ProjetosNotificacoesRoute
+  '/projetos/problemas': typeof ProjetosProblemasRoute
+  '/projetos/relatorios': typeof ProjetosRelatoriosRoute
   '/clientes/': typeof ClientesIndexRoute
   '/contratos/': typeof ContratosIndexRoute
   '/processos/': typeof ProcessosIndexRoute
   '/produtos/': typeof ProdutosIndexRoute
+  '/projetos/': typeof ProjetosIndexRoute
   '/clientes/$clientId/editar': typeof ClientesClientIdEditarRoute
   '/crm/propostas/$opportunityId': typeof CrmPropostasOpportunityIdRoute
   '/processos/servicos/$serviceId': typeof ProcessosServicosServiceIdRoute
@@ -244,12 +316,22 @@ export interface FileRoutesByTo {
   '/crm/arquivados': typeof CrmArquivadosRoute
   '/modulos/$module': typeof ModulosModuleRoute
   '/processos/cadastro': typeof ProcessosCadastroRoute
+  '/processos/templates-comerciais': typeof ProcessosTemplatesComerciaisRoute
+  '/processos/templates-execucao': typeof ProcessosTemplatesExecucaoRoute
   '/produtos/$productId': typeof ProdutosProductIdRouteWithChildren
   '/produtos/novo': typeof ProdutosNovoRoute
+  '/projetos/$projectId': typeof ProjetosProjectIdRoute
+  '/projetos/apontamentos': typeof ProjetosApontamentosRoute
+  '/projetos/calendario': typeof ProjetosCalendarioRoute
+  '/projetos/equipe': typeof ProjetosEquipeRoute
+  '/projetos/notificacoes': typeof ProjetosNotificacoesRoute
+  '/projetos/problemas': typeof ProjetosProblemasRoute
+  '/projetos/relatorios': typeof ProjetosRelatoriosRoute
   '/clientes': typeof ClientesIndexRoute
   '/contratos': typeof ContratosIndexRoute
   '/processos': typeof ProcessosIndexRoute
   '/produtos': typeof ProdutosIndexRoute
+  '/projetos': typeof ProjetosIndexRoute
   '/clientes/$clientId/editar': typeof ClientesClientIdEditarRoute
   '/crm/propostas/$opportunityId': typeof CrmPropostasOpportunityIdRoute
   '/processos/servicos/$serviceId': typeof ProcessosServicosServiceIdRoute
@@ -277,12 +359,22 @@ export interface FileRoutesById {
   '/crm_/arquivados': typeof CrmArquivadosRoute
   '/modulos/$module': typeof ModulosModuleRoute
   '/processos/cadastro': typeof ProcessosCadastroRoute
+  '/processos/templates-comerciais': typeof ProcessosTemplatesComerciaisRoute
+  '/processos/templates-execucao': typeof ProcessosTemplatesExecucaoRoute
   '/produtos/$productId': typeof ProdutosProductIdRouteWithChildren
   '/produtos/novo': typeof ProdutosNovoRoute
+  '/projetos/$projectId': typeof ProjetosProjectIdRoute
+  '/projetos/apontamentos': typeof ProjetosApontamentosRoute
+  '/projetos/calendario': typeof ProjetosCalendarioRoute
+  '/projetos/equipe': typeof ProjetosEquipeRoute
+  '/projetos/notificacoes': typeof ProjetosNotificacoesRoute
+  '/projetos/problemas': typeof ProjetosProblemasRoute
+  '/projetos/relatorios': typeof ProjetosRelatoriosRoute
   '/clientes/': typeof ClientesIndexRoute
   '/contratos/': typeof ContratosIndexRoute
   '/processos/': typeof ProcessosIndexRoute
   '/produtos/': typeof ProdutosIndexRoute
+  '/projetos/': typeof ProjetosIndexRoute
   '/clientes/$clientId/editar': typeof ClientesClientIdEditarRoute
   '/crm_/propostas/$opportunityId': typeof CrmPropostasOpportunityIdRoute
   '/processos/servicos/$serviceId': typeof ProcessosServicosServiceIdRoute
@@ -311,12 +403,22 @@ export interface FileRouteTypes {
     | '/crm/arquivados'
     | '/modulos/$module'
     | '/processos/cadastro'
+    | '/processos/templates-comerciais'
+    | '/processos/templates-execucao'
     | '/produtos/$productId'
     | '/produtos/novo'
+    | '/projetos/$projectId'
+    | '/projetos/apontamentos'
+    | '/projetos/calendario'
+    | '/projetos/equipe'
+    | '/projetos/notificacoes'
+    | '/projetos/problemas'
+    | '/projetos/relatorios'
     | '/clientes/'
     | '/contratos/'
     | '/processos/'
     | '/produtos/'
+    | '/projetos/'
     | '/clientes/$clientId/editar'
     | '/crm/propostas/$opportunityId'
     | '/processos/servicos/$serviceId'
@@ -343,12 +445,22 @@ export interface FileRouteTypes {
     | '/crm/arquivados'
     | '/modulos/$module'
     | '/processos/cadastro'
+    | '/processos/templates-comerciais'
+    | '/processos/templates-execucao'
     | '/produtos/$productId'
     | '/produtos/novo'
+    | '/projetos/$projectId'
+    | '/projetos/apontamentos'
+    | '/projetos/calendario'
+    | '/projetos/equipe'
+    | '/projetos/notificacoes'
+    | '/projetos/problemas'
+    | '/projetos/relatorios'
     | '/clientes'
     | '/contratos'
     | '/processos'
     | '/produtos'
+    | '/projetos'
     | '/clientes/$clientId/editar'
     | '/crm/propostas/$opportunityId'
     | '/processos/servicos/$serviceId'
@@ -375,12 +487,22 @@ export interface FileRouteTypes {
     | '/crm_/arquivados'
     | '/modulos/$module'
     | '/processos/cadastro'
+    | '/processos/templates-comerciais'
+    | '/processos/templates-execucao'
     | '/produtos/$productId'
     | '/produtos/novo'
+    | '/projetos/$projectId'
+    | '/projetos/apontamentos'
+    | '/projetos/calendario'
+    | '/projetos/equipe'
+    | '/projetos/notificacoes'
+    | '/projetos/problemas'
+    | '/projetos/relatorios'
     | '/clientes/'
     | '/contratos/'
     | '/processos/'
     | '/produtos/'
+    | '/projetos/'
     | '/clientes/$clientId/editar'
     | '/crm_/propostas/$opportunityId'
     | '/processos/servicos/$serviceId'
@@ -408,12 +530,22 @@ export interface RootRouteChildren {
   CrmArquivadosRoute: typeof CrmArquivadosRoute
   ModulosModuleRoute: typeof ModulosModuleRoute
   ProcessosCadastroRoute: typeof ProcessosCadastroRoute
+  ProcessosTemplatesComerciaisRoute: typeof ProcessosTemplatesComerciaisRoute
+  ProcessosTemplatesExecucaoRoute: typeof ProcessosTemplatesExecucaoRoute
   ProdutosProductIdRoute: typeof ProdutosProductIdRouteWithChildren
   ProdutosNovoRoute: typeof ProdutosNovoRoute
+  ProjetosProjectIdRoute: typeof ProjetosProjectIdRoute
+  ProjetosApontamentosRoute: typeof ProjetosApontamentosRoute
+  ProjetosCalendarioRoute: typeof ProjetosCalendarioRoute
+  ProjetosEquipeRoute: typeof ProjetosEquipeRoute
+  ProjetosNotificacoesRoute: typeof ProjetosNotificacoesRoute
+  ProjetosProblemasRoute: typeof ProjetosProblemasRoute
+  ProjetosRelatoriosRoute: typeof ProjetosRelatoriosRoute
   ClientesIndexRoute: typeof ClientesIndexRoute
   ContratosIndexRoute: typeof ContratosIndexRoute
   ProcessosIndexRoute: typeof ProcessosIndexRoute
   ProdutosIndexRoute: typeof ProdutosIndexRoute
+  ProjetosIndexRoute: typeof ProjetosIndexRoute
   CrmPropostasOpportunityIdRoute: typeof CrmPropostasOpportunityIdRoute
   ProcessosServicosServiceIdRoute: typeof ProcessosServicosServiceIdRoute
   CrmPropostasIndexRoute: typeof CrmPropostasIndexRoute
@@ -551,6 +683,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProcessosCadastroRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/processos/templates-comerciais': {
+      id: '/processos/templates-comerciais'
+      path: '/processos/templates-comerciais'
+      fullPath: '/processos/templates-comerciais'
+      preLoaderRoute: typeof ProcessosTemplatesComerciaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/processos/templates-execucao': {
+      id: '/processos/templates-execucao'
+      path: '/processos/templates-execucao'
+      fullPath: '/processos/templates-execucao'
+      preLoaderRoute: typeof ProcessosTemplatesExecucaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/produtos/': {
       id: '/produtos/'
       path: '/produtos'
@@ -570,6 +716,62 @@ declare module '@tanstack/react-router' {
       path: '/produtos/novo'
       fullPath: '/produtos/novo'
       preLoaderRoute: typeof ProdutosNovoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/': {
+      id: '/projetos/'
+      path: '/projetos'
+      fullPath: '/projetos/'
+      preLoaderRoute: typeof ProjetosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/$projectId': {
+      id: '/projetos/$projectId'
+      path: '/projetos/$projectId'
+      fullPath: '/projetos/$projectId'
+      preLoaderRoute: typeof ProjetosProjectIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/apontamentos': {
+      id: '/projetos/apontamentos'
+      path: '/projetos/apontamentos'
+      fullPath: '/projetos/apontamentos'
+      preLoaderRoute: typeof ProjetosApontamentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/calendario': {
+      id: '/projetos/calendario'
+      path: '/projetos/calendario'
+      fullPath: '/projetos/calendario'
+      preLoaderRoute: typeof ProjetosCalendarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/equipe': {
+      id: '/projetos/equipe'
+      path: '/projetos/equipe'
+      fullPath: '/projetos/equipe'
+      preLoaderRoute: typeof ProjetosEquipeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/notificacoes': {
+      id: '/projetos/notificacoes'
+      path: '/projetos/notificacoes'
+      fullPath: '/projetos/notificacoes'
+      preLoaderRoute: typeof ProjetosNotificacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/problemas': {
+      id: '/projetos/problemas'
+      path: '/projetos/problemas'
+      fullPath: '/projetos/problemas'
+      preLoaderRoute: typeof ProjetosProblemasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/relatorios': {
+      id: '/projetos/relatorios'
+      path: '/projetos/relatorios'
+      fullPath: '/projetos/relatorios'
+      preLoaderRoute: typeof ProjetosRelatoriosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/clientes/$clientId/editar': {
@@ -676,12 +878,22 @@ const rootRouteChildren: RootRouteChildren = {
   CrmArquivadosRoute: CrmArquivadosRoute,
   ModulosModuleRoute: ModulosModuleRoute,
   ProcessosCadastroRoute: ProcessosCadastroRoute,
+  ProcessosTemplatesComerciaisRoute: ProcessosTemplatesComerciaisRoute,
+  ProcessosTemplatesExecucaoRoute: ProcessosTemplatesExecucaoRoute,
   ProdutosProductIdRoute: ProdutosProductIdRouteWithChildren,
   ProdutosNovoRoute: ProdutosNovoRoute,
+  ProjetosProjectIdRoute: ProjetosProjectIdRoute,
+  ProjetosApontamentosRoute: ProjetosApontamentosRoute,
+  ProjetosCalendarioRoute: ProjetosCalendarioRoute,
+  ProjetosEquipeRoute: ProjetosEquipeRoute,
+  ProjetosNotificacoesRoute: ProjetosNotificacoesRoute,
+  ProjetosProblemasRoute: ProjetosProblemasRoute,
+  ProjetosRelatoriosRoute: ProjetosRelatoriosRoute,
   ClientesIndexRoute: ClientesIndexRoute,
   ContratosIndexRoute: ContratosIndexRoute,
   ProcessosIndexRoute: ProcessosIndexRoute,
   ProdutosIndexRoute: ProdutosIndexRoute,
+  ProjetosIndexRoute: ProjetosIndexRoute,
   CrmPropostasOpportunityIdRoute: CrmPropostasOpportunityIdRoute,
   ProcessosServicosServiceIdRoute: ProcessosServicosServiceIdRoute,
   CrmPropostasIndexRoute: CrmPropostasIndexRoute,

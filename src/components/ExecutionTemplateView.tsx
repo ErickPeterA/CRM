@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 type Fields = Record<string, string>;
 export type ExecutionTemplate = {
   version: string;
-  status: string;
+  status: "draft" | "in_review" | "approved" | "inactive";
   sourcePages: number[];
   overview: Fields;
   phases: { code: string; name: string; fields: Fields }[];
@@ -15,6 +15,7 @@ export function ExecutionTemplateView({
   template: ExecutionTemplate | null;
 }) {
   const [phase, setPhase] = useState(template?.phases[0]?.code ?? "");
+  const [mapOpen, setMapOpen] = useState(false);
   const tasks = useMemo(
     () =>
       template?.tasks.filter(
@@ -58,52 +59,35 @@ export function ExecutionTemplateView({
     "Variáveis que alteram esforço/prazo",
   ];
   return (
-    <div className="grid gap-5">
-      <section className="relative overflow-hidden rounded-[24px] bg-[#082d5f] p-[clamp(28px,4vw,48px)] text-white">
-        <div className="relative z-[1] max-w-[820px]">
-          <div className="flex flex-wrap gap-2">
-            <Badge>EXECUÇÃO INTERNA</Badge>
-            <Badge>VERSÃO {template.version}</Badge>
-            <Badge>{status(template.status)}</Badge>
-          </div>
-          <h2 className="mt-7 text-[clamp(1.8rem,3.6vw,3rem)] leading-[1.08] font-bold tracking-[-1.6px]">
-            Como este produto será executado
-          </h2>
-          <p className="mt-4 max-w-[760px] text-[13px] leading-7 text-[#bfd0e4]">
-            {template.overview["Objetivo operacional"]}
-          </p>
-        </div>
-        <span className="absolute -right-28 -bottom-36 size-[330px] rounded-full border border-white/10 shadow-[0_0_0_55px_#ffffff08,0_0_0_110px_#ffffff05]" />
-      </section>
+    <div className="grid gap-4">
+      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#c5d4e3] bg-white px-4 py-3 shadow-[0_4px_14px_rgba(4,37,88,.04)]">
+        <span className="text-[10px] font-extrabold tracking-[.8px] text-[#173f6d]">EXECUÇÃO INTERNA</span>
+        <span className="rounded-full bg-[#dfeaf5] px-2.5 py-1 text-[9px] font-extrabold text-[#315b84]">Versão {template.version}</span>
+        <span className="rounded-full bg-[#dfeaf5] px-2.5 py-1 text-[9px] font-extrabold text-[#315b84]">{status(template.status)}</span>
+      </div>
       <section className="grid gap-4 lg:grid-cols-[1.2fr_.8fr]">
-        <Card title="Visão operacional" eyebrow="BASE DE EXECUÇÃO">
+        <Card title="Base de execução">
           <FieldGrid fields={template.overview} labels={summary} />
         </Card>
-        <Card title="Planejamento padrão" eyebrow="ESFORÇO E GOVERNANÇA">
+        <Card title="Esforço e governança">
           <FieldGrid fields={template.overview} labels={planning} />
         </Card>
       </section>
-      <section className="overflow-hidden rounded-[22px] border border-[#d7e0eb] bg-white">
-        <header className="flex items-start justify-between gap-4 border-b border-[#e8edf3] p-6">
+      <section className="overflow-hidden rounded-2xl border border-[#b8c9db] bg-white shadow-[0_8px_24px_rgba(4,37,88,.06)]">
+        <button type="button" aria-expanded={mapOpen} onClick={() => setMapOpen((value) => !value)} className="flex w-full cursor-pointer items-center justify-between gap-4 border-0 bg-[#eaf1f8] p-4 text-left transition hover:bg-[#e2ebf5]">
           <div>
-            <p className="text-[9px] font-extrabold tracking-[1.2px] text-[#4776a5]">
-              MAPA DE FASES
-            </p>
-            <h3 className="mt-2 text-lg text-[#153b68]">
-              Fluxo padrão do produto
-            </h3>
+            <h3 className="text-[17px] font-extrabold text-[#0b376a]">Mapa de fases</h3>
+            <p className="mt-1 text-[10px] font-semibold text-[#536d89]">Fluxo padrão do produto</p>
           </div>
-          <span className="rounded-full bg-[#edf3f9] px-3 py-2 text-[9px] font-bold text-[#496b8e]">
-            {template.phases.length} fases · {template.tasks.length} tarefas
-          </span>
-        </header>
-        <div className="grid lg:grid-cols-[280px_1fr]">
-          <nav className="border-r border-[#e8edf3] bg-[#f7f9fc] p-3">
+          <span className="flex items-center gap-3"><span className="rounded-full bg-white px-3 py-2 text-[9px] font-extrabold text-[#315b84]">{template.phases.length} fases · {template.tasks.length} tarefas</span><span className={`text-lg font-bold text-[#315b84] transition ${mapOpen ? "rotate-180" : ""}`}>⌄</span></span>
+        </button>
+        {mapOpen && <div className="grid lg:grid-cols-[260px_1fr]">
+          <nav className="border-r border-[#e8edf3] bg-[#f7f9fc] p-2.5">
             {template.phases.map((item) => (
               <button
                 key={item.code}
                 onClick={() => setPhase(item.code)}
-                className={`mb-1 flex w-full items-start gap-3 rounded-xl border-0 p-3 text-left ${phase === item.code ? "bg-[#082d5f] text-white" : "bg-transparent text-[#50647c] hover:bg-white"}`}
+                className={`mb-1 flex w-full items-start gap-2.5 rounded-[10px] border-0 p-2.5 text-left ${phase === item.code ? "bg-[#0a356b] text-white shadow-sm" : "bg-transparent text-[#304b69] hover:bg-white"}`}
               >
                 <span
                   className={`grid size-8 shrink-0 place-items-center rounded-lg text-[9px] font-extrabold ${phase === item.code ? "bg-white/10 text-[#d7e9fa]" : "bg-[#e5edf6] text-[#3c658c]"}`}
@@ -111,7 +95,7 @@ export function ExecutionTemplateView({
                   {item.code}
                 </span>
                 <span>
-                  <strong className="block text-[10px] leading-4">
+                  <strong className="block text-[11px] leading-4 font-extrabold">
                     {item.name}
                   </strong>
                   <small
@@ -130,12 +114,12 @@ export function ExecutionTemplateView({
               </button>
             ))}
           </nav>
-          <div className="min-w-0 p-5">
+          <div className="min-w-0 p-4">
             {template.phases
               .filter((item) => item.code === phase)
               .map((item) => (
                 <div key={item.code}>
-                  <h4 className="text-base text-[#173d68]">
+                  <h4 className="text-[14px] font-extrabold text-[#173d68]">
                     {item.code} · {item.name}
                   </h4>
                   <FieldGrid
@@ -146,28 +130,28 @@ export function ExecutionTemplateView({
                   />
                 </div>
               ))}
-            <div className="mt-6 border-t border-[#e8edf3] pt-5">
-              <p className="mb-3 text-[9px] font-extrabold tracking-[1px] text-[#75869a]">
+            <div className="mt-4 border-t border-[#e8edf3] pt-4">
+              <p className="mb-3 text-[10px] font-extrabold tracking-[.8px] text-[#365b80]">
                 TAREFAS DA FASE
               </p>
-              <div className="grid gap-2">
+              <div className="grid gap-1.5">
                 {tasks.map((task) => (
                   <details
                     key={task.code}
-                    className="group rounded-xl border border-[#dce4ed] bg-[#fbfcfe]"
+                    className="group rounded-[10px] border border-[#dce4ed] bg-[#fbfcfe]"
                   >
-                    <summary className="flex cursor-pointer list-none items-center gap-3 p-4">
+                    <summary className="flex cursor-pointer list-none items-center gap-3 p-3.5">
                       <span className="rounded-lg bg-[#e7eff8] px-2.5 py-1.5 text-[8px] font-extrabold text-[#34628f]">
                         {task.code}
                       </span>
-                      <strong className="text-[11px] text-[#314b68]">
+                      <strong className="text-[12px] font-extrabold text-[#173f6d]">
                         {task.name}
                       </strong>
                       <span className="ml-auto text-[#72849a] transition group-open:rotate-45">
                         +
                       </span>
                     </summary>
-                    <div className="border-t border-[#e7ecf2] bg-white p-4">
+                    <div className="border-t border-[#e7ecf2] bg-white p-3.5">
                       <FieldGrid
                         fields={task.fields}
                         labels={Object.keys(task.fields).filter(
@@ -184,25 +168,24 @@ export function ExecutionTemplateView({
               </div>
             </div>
           </div>
-        </div>
+        </div>}
       </section>
     </div>
   );
 }
 function FieldGrid({ fields, labels }: { fields: Fields; labels: string[] }) {
+  const visibleFields = labels.filter((label) => fields[label]);
   return (
-    <div className="mt-4 grid gap-3">
-      {labels
-        .filter((label) => fields[label])
-        .map((label) => (
+    <div className="overflow-hidden border-t border-[#d8e3ee] bg-white">
+      {visibleFields.map((label, index) => (
           <div
             key={label}
-            className="rounded-xl border border-[#e2e8ef] bg-[#fafbfd] p-4"
+            className={`grid gap-1 px-4 py-3 md:grid-cols-[180px_1fr] md:gap-4 ${index ? "border-t border-[#e5ebf2]" : ""}`}
           >
-            <p className="text-[8px] font-extrabold uppercase tracking-[.7px] text-[#6f8197]">
+            <p className="text-[10px] font-extrabold leading-5 text-[#173f6d]">
               {label}
             </p>
-            <p className="mt-2 text-[11px] leading-6 text-[#354a62]">
+            <p className="text-[10px] leading-5 font-medium text-[#344a62]">
               {fields[label]}
             </p>
           </div>
@@ -212,38 +195,30 @@ function FieldGrid({ fields, labels }: { fields: Fields; labels: string[] }) {
 }
 function Card({
   title,
-  eyebrow,
   children,
 }: {
   title: string;
-  eyebrow: string;
   children: React.ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
   return (
-    <section className="rounded-[22px] border border-[#d7e0eb] bg-white p-6">
-      <p className="text-[9px] font-extrabold tracking-[1.1px] text-[#4776a5]">
-        {eyebrow}
-      </p>
-      <h3 className="mt-2 text-lg text-[#153b68]">{title}</h3>
-      {children}
+    <section className="overflow-hidden rounded-2xl border border-[#b8c9db] bg-white shadow-[0_8px_24px_rgba(4,37,88,.06)]">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="flex w-full cursor-pointer items-center justify-between border-0 bg-[#eaf1f8] px-4 py-3.5 text-left transition hover:bg-[#e2ebf5]">
+        <h3 className="text-[17px] font-extrabold text-[#0b376a]">{title}</h3>
+        <span className={`text-lg font-bold text-[#315b84] transition ${open ? "rotate-180" : ""}`}>⌄</span>
+      </button>
+      {open && children}
     </section>
-  );
-}
-function Badge({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="rounded-full border border-white/12 bg-white/[.08] px-3 py-1.5 text-[8px] font-extrabold tracking-[.8px] text-[#d8e8f7]">
-      {children}
-    </span>
   );
 }
 function status(value: string) {
   return value === "approved"
-    ? "APROVADO"
+    ? "Aprovado"
     : value === "in_review"
-      ? "EM VALIDAÇÃO"
+      ? "Em validação"
       : value === "draft"
-        ? "RASCUNHO"
-        : "INATIVO";
+        ? "Rascunho"
+        : "Inativo";
 }
 function phaseCode(value: string | undefined) {
   const match = value?.match(/^\s*(\d{1,2})/);

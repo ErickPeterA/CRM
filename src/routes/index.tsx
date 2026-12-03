@@ -83,7 +83,8 @@ function ModuleHub() {
             if (module.slug === 'processos') return <Link key={module.slug} className={cardClass} to="/processos">{content}</Link>
             if (module.slug === 'contratos') return <Link key={module.slug} className={cardClass} to="/contratos">{content}</Link>
             if (module.slug === 'configuracoes') return <Link key={module.slug} className={cardClass} to="/admin/usuarios">{content}</Link>
-            return <Link key={module.slug} className={cardClass} to="/modulos/$module" params={{ module: module.slug }}>{content}</Link>
+            if (module.slug === 'projetos-execucao') return <Link key={module.slug} className={cardClass} to="/projetos">{content}</Link>
+            return null
           })}
         </div>
       </section>
