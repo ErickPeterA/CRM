@@ -56,7 +56,13 @@ export function ProjectShell({
         </Link>
         <nav className="mt-7 grid gap-1">
           <Nav to="/projetos" icon="▤">
-            Projetos
+            Painel e projetos
+          </Nav>
+          <Nav to="/projetos/tarefas" icon="✓">
+            Tarefas
+          </Nav>
+          <Nav to="/projetos/marcos" icon="◆">
+            Marcos
           </Nav>
           <Nav to="/projetos/calendario" icon="□">
             Calendário
@@ -67,6 +73,9 @@ export function ProjectShell({
           <Nav to="/projetos/notificacoes" icon="◉">
             Notificações
           </Nav>
+          <Nav to="/projetos/feed" icon="@">
+            Feed da equipe
+          </Nav>
           <span className="mt-5 px-3 text-[8px] font-bold tracking-[1.5px] text-[#6680a0] max-lg:hidden">
             GESTÃO
           </span>
@@ -76,8 +85,14 @@ export function ProjectShell({
           <Nav to="/projetos/apontamentos" icon="◷">
             Apontamentos
           </Nav>
+          <Nav to="/projetos/financeiro" icon="$">
+            Financeiro
+          </Nav>
           <Nav to="/projetos/relatorios" icon="▥">
             Relatórios e custos
+          </Nav>
+          <Nav to="/projetos/templates" icon="◇">
+            Templates
           </Nav>
         </nav>
         <div className="mt-auto flex items-center gap-2 rounded-xl bg-black/10 p-2.5">
@@ -128,12 +143,17 @@ function Nav({
 }: {
   to:
     | "/projetos"
+    | "/projetos/tarefas"
+    | "/projetos/marcos"
     | "/projetos/calendario"
     | "/projetos/problemas"
     | "/projetos/notificacoes"
+    | "/projetos/feed"
     | "/projetos/equipe"
     | "/projetos/apontamentos"
-    | "/projetos/relatorios";
+    | "/projetos/financeiro"
+    | "/projetos/relatorios"
+    | "/projetos/templates";
   icon: string;
   children: ReactNode;
 }) {

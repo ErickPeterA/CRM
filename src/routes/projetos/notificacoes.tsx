@@ -10,19 +10,24 @@ import { ProjectShell } from "../../components/ProjectShell";
 import {
   listProjectNotifications,
   markProjectNotificationRead,
+  getPushConfiguration,
+  savePushSubscription,
+  removePushSubscription,
+  processProjectReminders,
 } from "../../lib/projects.functions";
 
 export const Route = createFileRoute("/projetos/notificacoes")({
   beforeLoad: ({ context }) => {
     if (!context.user) throw redirect({ to: "/login" });
   },
-  loader: () => listProjectNotifications(),
+  loader: async () => ({items:await listProjectNotifications(),push:await getPushConfiguration()}),
   component: NotificationsPage,
 });
 
 function NotificationsPage() {
-  const items = Route.useLoaderData();
+  const {items,push} = Route.useLoaderData();
   const mark = useServerFn(markProjectNotificationRead);
+  const subscribePush=useServerFn(savePushSubscription);const unsubscribePush=useServerFn(removePushSubscription);const processReminders=useServerFn(processProjectReminders);
   const router = useRouter();
   const [filter, setFilter] = useState<"unread" | "all">("unread");
   const [busy, setBusy] = useState("");
@@ -40,6 +45,9 @@ function NotificationsPage() {
     await router.invalidate();
     setBusy("");
   }
+  async function enablePush(){if(!push.publicKey){alert("Configure VAPID_PUBLIC_KEY e VAPID_PRIVATE_KEY no servidor.");return}setBusy("push");const permission=await Notification.requestPermission();if(permission!=="granted"){setBusy("");return}const registration=await navigator.serviceWorker.register("/project-push-sw.js");const subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(push.publicKey)});const json=subscription.toJSON();await subscribePush({data:{endpoint:subscription.endpoint,p256dh:json.keys?.p256dh??"",auth:json.keys?.auth??"",userAgent:navigator.userAgent}});await router.invalidate();setBusy("")}
+  async function disablePush(){setBusy("push");const registration=await navigator.serviceWorker.getRegistration("/project-push-sw.js");const subscription=await registration?.pushManager.getSubscription();if(subscription){await unsubscribePush({data:{endpoint:subscription.endpoint}});await subscription.unsubscribe()}await router.invalidate();setBusy("")}
+  async function syncReminders(){setBusy("sync");await processReminders();await router.invalidate();setBusy("")}
   return (
     <ProjectShell
       title="Notificações"
@@ -54,6 +62,7 @@ function NotificationsPage() {
         </button>
       }
     >
+      <section className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#dce4ed] bg-white p-4"><div><h2 className="text-[11px] font-bold text-[#294866]">Notificações no Windows</h2><p className="mt-1 text-[8px] text-[#748399]">Receba menções e lembretes mesmo quando o CRM estiver fechado.</p></div><div className="flex gap-2"><button onClick={syncReminders} disabled={busy==="sync"} className="rounded-lg border border-[#d7e0e9] bg-white px-3 py-2 text-[8px] font-bold text-[#52667d]">Processar lembretes</button><button onClick={push.subscribed?disablePush:enablePush} disabled={busy==="push"} className="rounded-lg border-0 bg-[#123f78] px-3 py-2 text-[8px] font-bold text-white">{push.subscribed?"Desativar push":"Ativar no Windows"}</button></div></section>
       <section className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
         <Metric label="Não lidas" value={unread} />
         <Metric
@@ -170,6 +179,7 @@ function kindIcon(kind: string) {
     )[kind] ?? "i"
   );
 }
+function urlBase64ToUint8Array(value:string){const padding="=".repeat((4-value.length%4)%4);const base64=(value+padding).replace(/-/g,"+").replace(/_/g,"/");const raw=atob(base64);return Uint8Array.from([...raw].map(char=>char.charCodeAt(0)))}
 function kindStyle(kind: string) {
   return kind === "task_overdue" || kind === "issue_critical"
     ? "bg-[#fde8e5] text-[#a4473e]"

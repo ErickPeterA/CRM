@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requirePermission } from "./auth.server";
 import { query, transaction } from "./db.server";
+import { getVapidPublicKey, sendPushToUsers } from "./push.server";
 
 const uuid = z.string().uuid();
 const projectStatus = z.enum([
@@ -20,6 +21,35 @@ const taskStatus = z.enum([
   "cancelled",
 ]);
 const priority = z.enum(["low", "medium", "high", "critical"]);
+const projectView = z.enum(["board", "list", "phases", "gantt"]);
+
+export type ProjectView = z.infer<typeof projectView>;
+
+export const getProjectViewPreference = createServerFn({ method: "GET" }).handler(
+  async (): Promise<ProjectView> => {
+    const actor = await requirePermission("projects.read");
+    const result = await query<{ preference_value: string }>(
+      `select preference_value from user_preferences
+       where user_id = $1 and preference_key = 'projects.default_view'`,
+      [actor.id],
+    );
+    return projectView.catch("board").parse(result.rows[0]?.preference_value);
+  },
+);
+
+export const saveProjectViewPreference = createServerFn({ method: "POST" })
+  .validator(z.object({ view: projectView }))
+  .handler(async ({ data }) => {
+    const actor = await requirePermission("projects.read");
+    await query(
+      `insert into user_preferences (user_id, preference_key, preference_value)
+       values ($1, 'projects.default_view', $2)
+       on conflict (user_id, preference_key) do update
+       set preference_value = excluded.preference_value, updated_at = now()`,
+      [actor.id, data.view],
+    );
+    return { ok: true };
+  });
 
 export type ExecutionProjectSummary = {
   id: string;
@@ -72,6 +102,35 @@ export type ExecutionTask = {
   acceptance_criteria: string | null;
   sequence: number;
   template_fields: Record<string, string>;
+  tags: string[];
+  reminder_at: string | null;
+  recurrence_rule: string | null;
+};
+
+export type GlobalProjectTask = ExecutionTask & {
+  project_code: string;
+  project_name: string;
+  phase_name: string | null;
+  is_overdue: boolean;
+};
+
+export type ProjectMilestone = {
+  id: string;
+  project_id: string;
+  project_code: string;
+  project_name: string;
+  code: string;
+  name: string;
+  description: string;
+  status: "pending" | "active" | "completed" | "blocked";
+  start_date: string | null;
+  due_date: string | null;
+  progress: number;
+  visibility: "internal" | "client";
+  owner_user_id: string | null;
+  owner_name: string | null;
+  tasks_total: number;
+  tasks_done: number;
 };
 export type TaskChecklistItem = {
   id: string;
@@ -101,6 +160,8 @@ export type TaskComment = {
   body: string;
   created_at: string;
   author_name: string | null;
+  parent_comment_id: string | null;
+  mentions: Array<{id:string;name:string}>;
 };
 export type TimeLog = {
   id: string;
@@ -129,6 +190,17 @@ export type ProjectActivity = {
   created_at: string;
   actor_name: string | null;
   task_name: string | null;
+};
+
+export type ProjectDashboard = {
+  myTasks: GlobalProjectTask[];
+  overdue: GlobalProjectTask[];
+  recentActivity: Array<
+    ProjectActivity & { project_code: string; project_name: string }
+  >;
+  hoursThisWeek: string;
+  pendingApprovals: number;
+  criticalIssues: number;
 };
 export type ProjectIssue = {
   id: string;
@@ -206,13 +278,17 @@ export type ProjectAutomationRule = {
   id: string;
   project_id: string;
   name: string;
-  trigger_type: "task_status_changed";
+  trigger_type: "task_status_changed" | "task_created" | "task_overdue";
+  condition_field: string;
+  condition_operator: string;
   condition_value: string;
-  action_type: "set_project_health" | "set_task_priority" | "notify_owner";
+  action_type: "set_project_health" | "set_task_priority" | "notify_owner" | "assign_project_owner" | "create_followup_task";
   action_value: string | null;
+  delay_minutes: number;
   enabled: boolean;
   created_at: string;
 };
+export type ProjectAutomationRun={id:string;rule_id:string|null;rule_name:string|null;task_id:string|null;task_name:string|null;status:string;details:Record<string,string>;created_at:string};
 export type ProjectBaseline = {
   id: string;
   project_id: string;
@@ -252,6 +328,18 @@ export type ProjectFinancialSummary = {
   margin: string;
   budget_consumed: number;
 };
+
+export type ProjectEvent = {
+  id: string; project_id: string | null; task_id: string | null; title: string;
+  description: string; event_type: "event" | "meeting" | "deadline";
+  starts_at: string; ends_at: string; location: string | null; meeting_url: string | null;
+  recurrence_rule: "daily" | "weekly" | "monthly" | null; reminder_minutes: number | null;
+  project_code: string | null; project_name: string | null; organizer_name: string | null;
+  attendee_names: string[];
+};
+
+export type ProjectExpense = { id:string;project_id:string;project_code:string;project_name:string;task_id:string|null;category:string;description:string;amount:string;expense_date:string;billable:boolean;approval_status:"pending"|"approved"|"rejected";submitter_name:string|null };
+export type ProjectInvoice = { id:string;project_id:string;project_code:string;project_name:string;number:string;description:string;amount:string;issue_date:string;due_date:string|null;status:"draft"|"issued"|"paid"|"overdue"|"cancelled" };
 
 export const listExecutionProjects = createServerFn({ method: "GET" }).handler(
   async () => {
@@ -331,6 +419,26 @@ export const getProjectFinancialReport = createServerFn({
   ).rows;
 });
 
+export const getProjectOperationalReport=createServerFn({method:"GET"}).handler(async()=>{await requirePermission("projects.read");const[status,priority,people,hours,issues,milestones]=await Promise.all([
+  query<{label:string;value:number}>("select status as label,count(*)::int as value from execution_project_tasks where archived_at is null group by status order by status"),
+  query<{label:string;value:number}>("select priority as label,count(*)::int as value from execution_project_tasks where archived_at is null and status not in ('done','cancelled') group by priority order by priority"),
+  query<{label:string;value:number;overdue:number}>(`select coalesce(u.name,'Não definido') as label,count(t.id)::int as value,count(t.id) filter(where t.due_date<current_date)::int as overdue from execution_project_tasks t left join users u on u.id=t.assignee_user_id where t.archived_at is null and t.status not in ('done','cancelled') group by u.name order by value desc limit 15`),
+  query<{month:string;hours:string;billable_hours:string}>(`select to_char(work_date,'YYYY-MM') as month,sum(hours)::text as hours,coalesce(sum(hours) filter(where billable),0)::text as billable_hours from execution_time_logs where work_date>=current_date-interval '11 months' group by 1 order by 1`),
+  query<{label:string;value:number}>("select status as label,count(*)::int as value from execution_project_issues group by status order by status"),
+  query<{label:string;value:number}>("select status as label,count(*)::int as value from execution_project_phases where archived_at is null group by status order by status"),
+]);return{status:status.rows,priority:priority.rows,people:people.rows,hours:hours.rows,issues:issues.rows,milestones:milestones.rows}});
+
+export const getProjectFinanceWorkspace=createServerFn({method:"GET"}).handler(async()=>{await requirePermission("projects.read");const[projects,expenses,invoices]=await Promise.all([
+  getProjectFinancialReport(),
+  query<ProjectExpense>(`select e.id,e.project_id,p.code as project_code,p.name as project_name,e.task_id,e.category,e.description,e.amount::text,e.expense_date,e.billable,e.approval_status,u.name as submitter_name from execution_project_expenses e join execution_projects p on p.id=e.project_id left join users u on u.id=e.submitted_by order by e.expense_date desc,e.created_at desc`),
+  query<ProjectInvoice>(`select i.id,i.project_id,p.code as project_code,p.name as project_name,i.number,i.description,i.amount::text,i.issue_date,i.due_date,i.status from execution_project_invoices i join execution_projects p on p.id=i.project_id order by i.issue_date desc,i.created_at desc`),
+]);return{projects,expenses:expenses.rows,invoices:invoices.rows}});
+
+export const saveProjectExpense=createServerFn({method:"POST"}).validator(z.object({projectId:uuid,taskId:uuid.nullable().optional(),category:z.string().trim().min(2).max(100),description:z.string().trim().min(2).max(1000),amount:z.number().positive().max(999999999),expenseDate:z.string().date(),billable:z.boolean().default(false)})).handler(async({data})=>{const actor=await requirePermission("projects.write");const row=(await query<{id:string}>(`insert into execution_project_expenses(project_id,task_id,category,description,amount,expense_date,billable,submitted_by) values($1,$2,$3,$4,$5,$6,$7,$8) returning id`,[data.projectId,data.taskId??null,data.category,data.description,data.amount,data.expenseDate,data.billable,actor.id])).rows[0];return{id:row.id}});
+export const reviewProjectExpense=createServerFn({method:"POST"}).validator(z.object({id:uuid,status:z.enum(["approved","rejected"])})).handler(async({data})=>{const actor=await requirePermission("projects.write");await query("update execution_project_expenses set approval_status=$1,reviewed_by=$2,reviewed_at=now() where id=$3",[data.status,actor.id,data.id]);return{ok:true}});
+export const saveProjectInvoice=createServerFn({method:"POST"}).validator(z.object({projectId:uuid,number:z.string().trim().min(1).max(80),description:z.string().trim().max(1000).default(""),amount:z.number().positive(),issueDate:z.string().date(),dueDate:z.string().date().nullable().optional(),status:z.enum(["draft","issued","paid","overdue","cancelled"]).default("draft")})).handler(async({data})=>{const actor=await requirePermission("projects.write");const row=(await query<{id:string}>(`insert into execution_project_invoices(project_id,number,description,amount,issue_date,due_date,status,paid_at,created_by) values($1,$2,$3,$4,$5,$6,$7,case when $7='paid' then now() else null end,$8) returning id`,[data.projectId,data.number,data.description,data.amount,data.issueDate,data.dueDate??null,data.status,actor.id])).rows[0];return{id:row.id}});
+export const updateProjectInvoiceStatus=createServerFn({method:"POST"}).validator(z.object({id:uuid,status:z.enum(["draft","issued","paid","overdue","cancelled"])})).handler(async({data})=>{await requirePermission("projects.write");await query("update execution_project_invoices set status=$1,paid_at=case when $1='paid' then now() else paid_at end where id=$2",[data.status,data.id]);return{ok:true}});
+
 export const getProjectCreationOptions = createServerFn({
   method: "GET",
 }).handler(async () => {
@@ -352,7 +460,7 @@ export const getProjectCreationOptions = createServerFn({
 export const getProjectCalendar = createServerFn({ method: "GET" }).handler(
   async () => {
     await requirePermission("projects.read");
-    const [tasks, projects] = await Promise.all([
+    const [tasks, projects, events] = await Promise.all([
       query<{
         id: string;
         project_id: string;
@@ -379,10 +487,32 @@ export const getProjectCalendar = createServerFn({ method: "GET" }).handler(
       }>(
         `select p.id,p.code,p.name,p.start_date,p.due_date,p.status,u.name as owner_name from execution_projects p left join users u on u.id=p.owner_user_id where p.archived_at is null and (p.start_date is not null or p.due_date is not null) order by coalesce(p.due_date,p.start_date)`,
       ),
+      query<ProjectEvent>(
+        `select e.*,p.code as project_code,p.name as project_name,u.name as organizer_name,
+         coalesce(array_agg(au.name) filter(where au.id is not null),'{}') as attendee_names
+         from execution_project_events e left join execution_projects p on p.id=e.project_id
+         left join users u on u.id=e.organizer_user_id left join execution_project_event_attendees ea on ea.event_id=e.id
+         left join users au on au.id=ea.user_id group by e.id,p.code,p.name,u.name order by e.starts_at`,
+      ),
     ]);
-    return { tasks: tasks.rows, projects: projects.rows };
+    return { tasks: tasks.rows, projects: projects.rows, events: events.rows };
   },
 );
+
+export const saveProjectEvent = createServerFn({ method: "POST" }).validator(z.object({
+  id:uuid.optional(),projectId:uuid.nullable().optional(),taskId:uuid.nullable().optional(),title:z.string().trim().min(2).max(240),
+  description:z.string().trim().max(6000).default(""),eventType:z.enum(["event","meeting","deadline"]).default("event"),
+  startsAt:z.string().datetime(),endsAt:z.string().datetime(),location:z.string().trim().max(500).nullable().optional(),
+  meetingUrl:z.string().trim().max(2000).nullable().optional(),recurrenceRule:z.enum(["daily","weekly","monthly"]).nullable().optional(),
+  reminderMinutes:z.number().int().min(0).max(43200).nullable().optional(),attendeeUserIds:z.array(uuid).max(100).default([]),
+})).handler(async({data})=>{const actor=await requirePermission("projects.write");return transaction(async client=>{
+  const row=(await client.query<{id:string}>(`insert into execution_project_events(id,project_id,task_id,title,description,event_type,starts_at,ends_at,location,meeting_url,recurrence_rule,reminder_minutes,organizer_user_id,created_by)
+  values(coalesce($1,gen_random_uuid()),$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$13) on conflict(id) do update set project_id=excluded.project_id,task_id=excluded.task_id,title=excluded.title,description=excluded.description,event_type=excluded.event_type,starts_at=excluded.starts_at,ends_at=excluded.ends_at,location=excluded.location,meeting_url=excluded.meeting_url,recurrence_rule=excluded.recurrence_rule,reminder_minutes=excluded.reminder_minutes,updated_at=now() returning id`,[data.id??null,data.projectId??null,data.taskId??null,data.title,data.description,data.eventType,data.startsAt,data.endsAt,data.location??null,data.meetingUrl??null,data.recurrenceRule??null,data.reminderMinutes??null,actor.id])).rows[0];
+  await client.query("delete from execution_project_event_attendees where event_id=$1",[row.id]);
+  for(const userId of data.attendeeUserIds)await client.query("insert into execution_project_event_attendees(event_id,user_id) values($1,$2) on conflict do nothing",[row.id,userId]);
+  return {id:row.id};});});
+
+export const deleteProjectEvent=createServerFn({method:"POST"}).validator(z.object({id:uuid})).handler(async({data})=>{await requirePermission("projects.write");await query("delete from execution_project_events where id=$1",[data.id]);return{ok:true}});
 
 export const getResourceCapacity = createServerFn({ method: "GET" }).handler(
   async () => {
@@ -636,7 +766,7 @@ export const getExecutionProject = createServerFn({ method: "GET" })
     if (!project) throw new Error("NOT_FOUND");
     const phases = (
       await query<Omit<ExecutionPhase, "tasks">>(
-        "select * from execution_project_phases where project_id=$1 order by sequence",
+        "select * from execution_project_phases where project_id=$1 and archived_at is null order by sequence",
         [data.id],
       )
     ).rows;
@@ -644,7 +774,7 @@ export const getExecutionProject = createServerFn({ method: "GET" })
       await query<ExecutionTask>(
         `select t.*,a.name as assignee_name,r.name as reviewer_name,coalesce(sum(l.hours),0)::text as actual_hours
     from execution_project_tasks t left join users a on a.id=t.assignee_user_id left join users r on r.id=t.reviewer_user_id left join execution_time_logs l on l.task_id=t.id
-    where t.project_id=$1 group by t.id,a.name,r.name order by t.sequence`,
+    where t.project_id=$1 and t.archived_at is null group by t.id,a.name,r.name order by t.sequence`,
         [data.id],
       )
     ).rows;
@@ -658,10 +788,16 @@ export const getExecutionProject = createServerFn({ method: "GET" })
       checklist,
       members,
       automationRules,
+      automationRuns,
       baselines,
+      followers,
     ] = await Promise.all([
       query<TaskComment>(
-        `select c.id,c.task_id,c.body,c.created_at,u.name as author_name from execution_task_comments c left join users u on u.id=c.author_user_id join execution_project_tasks t on t.id=c.task_id where t.project_id=$1 order by c.created_at desc`,
+        `select c.id,c.task_id,c.body,c.created_at,c.parent_comment_id,u.name as author_name,
+         coalesce(jsonb_agg(jsonb_build_object('id',mu.id,'name',mu.name)) filter(where mu.id is not null),'[]') as mentions
+         from execution_task_comments c left join users u on u.id=c.author_user_id join execution_project_tasks t on t.id=c.task_id
+         left join execution_task_comment_mentions cm on cm.comment_id=c.id left join users mu on mu.id=cm.user_id
+         where t.project_id=$1 group by c.id,u.name order by c.created_at desc`,
         [data.id],
       ),
       query<TimeLog>(
@@ -696,10 +832,17 @@ export const getExecutionProject = createServerFn({ method: "GET" })
         `select id,project_id,name,trigger_type,condition_value,action_type,action_value,enabled,created_at from execution_project_automation_rules where project_id=$1 order by created_at`,
         [data.id],
       ),
+      query<ProjectAutomationRun>(
+        `select r.id::text,r.rule_id,a.name as rule_name,r.task_id,t.name as task_name,r.status,r.details,r.created_at
+         from execution_project_automation_runs r left join execution_project_automation_rules a on a.id=r.rule_id
+         left join execution_project_tasks t on t.id=r.task_id where r.project_id=$1 order by r.created_at desc limit 50`,
+        [data.id],
+      ),
       query<ProjectBaseline>(
         `select b.id,b.project_id,b.name,b.snapshot,b.created_at,u.name as creator_name from execution_project_baselines b left join users u on u.id=b.created_by where b.project_id=$1 order by b.created_at desc`,
         [data.id],
       ),
+      query<{task_id:string;user_id:string;name:string}>(`select f.task_id,f.user_id,u.name from execution_task_followers f join users u on u.id=f.user_id join execution_project_tasks t on t.id=f.task_id where t.project_id=$1 order by u.name`,[data.id]),
     ]);
     const ungrouped = tasks.filter((task) => !task.phase_id);
     return {
@@ -718,7 +861,9 @@ export const getExecutionProject = createServerFn({ method: "GET" })
       checklist: checklist.rows,
       members: members.rows,
       automationRules: automationRules.rows,
+      automationRuns: automationRuns.rows,
       baselines: baselines.rows,
+      followers: followers.rows,
     };
   });
 
@@ -1075,11 +1220,14 @@ export const saveProjectAutomationRule = createServerFn({ method: "POST" })
       id: uuid.optional(),
       projectId: uuid,
       name: z.string().trim().min(2).max(160),
+      triggerType: z.enum(["task_status_changed","task_created","task_overdue"]).default("task_status_changed"),
       conditionValue: taskStatus,
       actionType: z.enum([
         "set_project_health",
         "set_task_priority",
         "notify_owner",
+        "assign_project_owner",
+        "create_followup_task",
       ]),
       actionValue: z.string().trim().max(80).nullable().optional(),
       enabled: z.boolean().default(true),
@@ -1101,16 +1249,12 @@ export const saveProjectAutomationRule = createServerFn({ method: "POST" })
       throw new Error("INVALID_ACTION_VALUE");
     const row = (
       await query<{ id: string }>(
-        `insert into execution_project_automation_rules(id,project_id,name,trigger_type,condition_value,action_type,action_value,enabled,created_by) values(coalesce($1,gen_random_uuid()),$2,$3,'task_status_changed',$4,$5,$6,$7,$8) on conflict(id) do update set name=excluded.name,condition_value=excluded.condition_value,action_type=excluded.action_type,action_value=excluded.action_value,enabled=excluded.enabled,updated_at=now() returning id`,
+        `insert into execution_project_automation_rules(id,project_id,name,trigger_type,condition_value,action_type,action_value,enabled,created_by) values(coalesce($1,gen_random_uuid()),$2,$3,$4,$5,$6,$7,$8,$9) on conflict(id) do update set name=excluded.name,trigger_type=excluded.trigger_type,condition_value=excluded.condition_value,action_type=excluded.action_type,action_value=excluded.action_value,enabled=excluded.enabled,updated_at=now() returning id`,
         [
           data.id ?? null,
           data.projectId,
           data.name,
-          data.conditionValue,
-          data.actionType,
-          data.actionValue ?? null,
-          data.enabled,
-          actor.id,
+          data.triggerType,data.conditionValue,data.actionType,data.actionValue ?? null,data.enabled,actor.id,
         ],
       )
     ).rows[0];
@@ -1402,6 +1546,7 @@ export const createProjectTask = createServerFn({ method: "POST" })
           }),
         ],
       );
+      await runTaskAutomations(client,data.projectId,saved.id,"todo","task_created");
       return { id: saved.id, code };
     });
   });
@@ -1562,8 +1707,8 @@ export const updateExecutionTask = createServerFn({ method: "POST" })
     const actor = await requirePermission("projects.write");
     return transaction(async (client) => {
       const current = (
-        await client.query<{ project_id: string; status: string }>(
-          "select project_id,status from execution_project_tasks where id=$1 for update",
+        await client.query<{ project_id: string; status: string; recurrence_rule: string | null; due_date: string | null }>(
+          "select project_id,status,recurrence_rule,due_date from execution_project_tasks where id=$1 for update",
           [data.id],
         )
       ).rows[0];
@@ -1592,6 +1737,24 @@ export const updateExecutionTask = createServerFn({ method: "POST" })
           data.id,
           data.status,
         );
+      if (data.status === "done" && current.status !== "done" && current.recurrence_rule) {
+        const interval = current.recurrence_rule === "daily" ? "1 day" : current.recurrence_rule === "weekly" ? "7 days" : "1 month";
+        const sequence = (await client.query<{ value: number }>(
+          "select coalesce(max(sequence),0)+1 as value from execution_project_tasks where project_id=$1",
+          [current.project_id],
+        )).rows[0].value;
+        await client.query(
+          `insert into execution_project_tasks(project_id,phase_id,parent_task_id,code,name,description,instructions,status,
+           priority,assignee_user_id,reviewer_user_id,start_date,due_date,planned_hours,progress,evidence_required,
+           acceptance_criteria,sequence,template_fields,tags,reminder_at,recurrence_rule)
+           select project_id,phase_id,parent_task_id,$1,name,description,instructions,'todo',priority,assignee_user_id,
+           reviewer_user_id,case when start_date is null then null else start_date+$2::interval end,
+           case when due_date is null then null else due_date+$2::interval end,planned_hours,0,evidence_required,
+           acceptance_criteria,$3,template_fields,tags,case when reminder_at is null then null else reminder_at+$2::interval end,
+           recurrence_rule from execution_project_tasks where id=$4`,
+          [`TASK-${String(sequence).padStart(3,"0")}`,interval,sequence,data.id],
+        );
+      }
       await recalculate(client, current.project_id);
       await client.query(
         `insert into execution_project_activity(project_id,task_id,actor_user_id,action,details) values($1,$2,$3,'task.updated',$4::jsonb)`,
@@ -1603,7 +1766,7 @@ export const updateExecutionTask = createServerFn({ method: "POST" })
 
 export const addTaskComment = createServerFn({ method: "POST" })
   .validator(
-    z.object({ taskId: uuid, body: z.string().trim().min(1).max(10000) }),
+    z.object({ taskId: uuid, body: z.string().trim().min(1).max(10000),parentCommentId:uuid.nullable().optional(),mentionUserIds:z.array(uuid).max(100).default([]),notifyAll:z.boolean().default(false) }),
   )
   .handler(async ({ data }) => {
     const actor = await requirePermission("projects.write");
@@ -1615,10 +1778,14 @@ export const addTaskComment = createServerFn({ method: "POST" })
         )
       ).rows[0];
       if (!task) throw new Error("NOT_FOUND");
-      await client.query(
-        `insert into execution_task_comments(task_id,author_user_id,body) values($1,$2,$3)`,
-        [data.taskId, actor.id, data.body],
-      );
+      const comment=(await client.query<{id:string}>(
+        `insert into execution_task_comments(task_id,author_user_id,body,parent_comment_id) values($1,$2,$3,$4) returning id`,
+        [data.taskId, actor.id, data.body,data.parentCommentId??null],
+      )).rows[0];
+      const allowed=(await client.query<{id:string}>(`select distinct u.id from users u join execution_project_members m on m.user_id=u.id where m.project_id=$1 and u.id=any($2::uuid[])`,[task.project_id,data.mentionUserIds])).rows.map(x=>x.id);
+      for(const userId of allowed)await client.query("insert into execution_task_comment_mentions(comment_id,user_id) values($1,$2) on conflict do nothing",[comment.id,userId]);
+      const recipients=(await client.query<{id:string}>(`select distinct user_id as id from execution_task_followers where task_id=$1 union select unnest($2::uuid[])${data.notifyAll?" union select user_id from execution_project_members where project_id=$3":""}`,[data.taskId,allowed,task.project_id])).rows.map(x=>x.id).filter(id=>id!==actor.id);
+      for(const userId of recipients)await client.query(`insert into execution_project_notifications(project_id,user_id,task_id,kind,title,message,dedupe_key) values($1,$2,$3,'system','Novo comentário',left($4,300),$5) on conflict(user_id,dedupe_key) do nothing`,[task.project_id,userId,data.taskId,data.body,`comment:${comment.id}:${userId}`]);
       await client.query(
         `insert into execution_project_activity(project_id,task_id,actor_user_id,action,details) values($1,$2,$3,'comment.added',$4::jsonb)`,
         [
@@ -1628,7 +1795,8 @@ export const addTaskComment = createServerFn({ method: "POST" })
           JSON.stringify({ preview: data.body.slice(0, 120) }),
         ],
       );
-      return { ok: true };
+      await sendPushToUsers(recipients,{title:`${actor.name} comentou em uma tarefa`,body:data.body.slice(0,180),url:`/projetos/${task.project_id}`,tag:`comment-${comment.id}`});
+      return { ok: true,id:comment.id };
     });
   });
 export const addTimeLog = createServerFn({ method: "POST" })
@@ -1724,6 +1892,280 @@ export const addTaskDependency = createServerFn({ method: "POST" })
     });
   });
 
+const globalTaskSelect = `select t.*,p.code as project_code,p.name as project_name,
+  ph.name as phase_name,a.name as assignee_name,r.name as reviewer_name,
+  coalesce((select sum(l.hours) from execution_time_logs l where l.task_id=t.id),0)::text as actual_hours,
+  (t.due_date<current_date and t.status not in ('done','cancelled')) as is_overdue
+  from execution_project_tasks t
+  join execution_projects p on p.id=t.project_id and p.archived_at is null
+  left join execution_project_phases ph on ph.id=t.phase_id
+  left join users a on a.id=t.assignee_user_id
+  left join users r on r.id=t.reviewer_user_id`;
+
+export const listGlobalProjectTasks = createServerFn({ method: "GET" }).handler(
+  async () => {
+    await requirePermission("projects.read");
+    return (
+      await query<GlobalProjectTask>(
+        `${globalTaskSelect} where t.archived_at is null
+         order by case when t.due_date<current_date and t.status not in ('done','cancelled') then 0 else 1 end,
+         t.due_date nulls last,p.code,t.sequence`,
+      )
+    ).rows;
+  },
+);
+
+export const getProjectDashboard = createServerFn({ method: "GET" }).handler(
+  async (): Promise<ProjectDashboard> => {
+    const actor = await requirePermission("projects.read");
+    await transaction(async(client)=>{const overdue=(await client.query<{id:string;project_id:string;status:string}>(`select id,project_id,status from execution_project_tasks where archived_at is null and due_date<current_date and status not in ('done','cancelled')`)).rows;for(const task of overdue)await runTaskAutomations(client,task.project_id,task.id,task.status,"task_overdue")});
+    const [mine, overdue, activity, hours, approvals, issues] = await Promise.all([
+      query<GlobalProjectTask>(
+        `${globalTaskSelect} where t.archived_at is null and t.assignee_user_id=$1
+         and t.status not in ('done','cancelled') order by t.due_date nulls last limit 8`,
+        [actor.id],
+      ),
+      query<GlobalProjectTask>(
+        `${globalTaskSelect} where t.archived_at is null and t.due_date<current_date
+         and t.status not in ('done','cancelled') order by t.due_date limit 8`,
+      ),
+      query<ProjectActivity & { project_code: string; project_name: string }>(
+        `select a.id::text,a.task_id,a.action,a.details,a.created_at,u.name as actor_name,
+         t.name as task_name,p.code as project_code,p.name as project_name
+         from execution_project_activity a join execution_projects p on p.id=a.project_id
+         left join users u on u.id=a.actor_user_id left join execution_project_tasks t on t.id=a.task_id
+         where p.archived_at is null order by a.created_at desc limit 10`,
+      ),
+      query<{ total: string }>(
+        `select coalesce(sum(hours),0)::text as total from execution_time_logs
+         where user_id=$1 and work_date>=date_trunc('week',current_date)::date`,
+        [actor.id],
+      ),
+      query<{ total: number }>(
+        "select count(*)::int as total from execution_time_logs where approval_status='pending'",
+      ),
+      query<{ total: number }>(
+        `select count(*)::int as total from execution_project_issues i join execution_projects p on p.id=i.project_id
+         where p.archived_at is null and i.severity='critical' and i.status in ('open','in_progress')`,
+      ),
+    ]);
+    return {
+      myTasks: mine.rows,
+      overdue: overdue.rows,
+      recentActivity: activity.rows,
+      hoursThisWeek: hours.rows[0]?.total ?? "0",
+      pendingApprovals: approvals.rows[0]?.total ?? 0,
+      criticalIssues: issues.rows[0]?.total ?? 0,
+    };
+  },
+);
+
+export const listProjectMilestones = createServerFn({ method: "GET" }).handler(
+  async () => {
+    await requirePermission("projects.read");
+    return (
+      await query<ProjectMilestone>(
+        `select ph.id,ph.project_id,p.code as project_code,p.name as project_name,ph.code,ph.name,
+         ph.description,ph.status,ph.start_date,ph.due_date,ph.progress,ph.visibility,ph.owner_user_id,
+         u.name as owner_name,count(t.id)::int as tasks_total,
+         count(t.id) filter(where t.status='done')::int as tasks_done
+         from execution_project_phases ph join execution_projects p on p.id=ph.project_id and p.archived_at is null
+         left join users u on u.id=ph.owner_user_id
+         left join execution_project_tasks t on t.phase_id=ph.id and t.archived_at is null
+         where ph.archived_at is null group by ph.id,p.code,p.name,u.name
+         order by ph.due_date nulls last,p.code,ph.sequence`,
+      )
+    ).rows;
+  },
+);
+
+export const saveProjectMilestone = createServerFn({ method: "POST" })
+  .validator(
+    z.object({
+      id: uuid.optional(),
+      projectId: uuid,
+      name: z.string().trim().min(2).max(240),
+      description: z.string().trim().max(6000).default(""),
+      status: z.enum(["pending", "active", "completed", "blocked"]).default("pending"),
+      startDate: z.string().date().nullable().optional(),
+      dueDate: z.string().date().nullable().optional(),
+      ownerUserId: uuid.nullable().optional(),
+      visibility: z.enum(["internal", "client"]).default("internal"),
+    }),
+  )
+  .handler(async ({ data }) => {
+    const actor = await requirePermission("projects.write");
+    return transaction(async (client) => {
+      let id = data.id;
+      let action = "milestone.updated";
+      if (id) {
+        const result = await client.query(
+          `update execution_project_phases set name=$1,description=$2,status=$3,start_date=$4,due_date=$5,
+           owner_user_id=$6,visibility=$7,progress=case when $3='completed' then 100 else progress end,updated_at=now()
+           where id=$8 and project_id=$9 and archived_at is null`,
+          [data.name,data.description,data.status,data.startDate ?? null,data.dueDate ?? null,
+           data.ownerUserId ?? null,data.visibility,id,data.projectId],
+        );
+        if (!result.rowCount) throw new Error("NOT_FOUND");
+      } else {
+        action = "milestone.created";
+        const next = (await client.query<{ value: number }>(
+          "select coalesce(max(sequence),0)+1 as value from execution_project_phases where project_id=$1",
+          [data.projectId],
+        )).rows[0].value;
+        const code = `M${String(next).padStart(2, "0")}`;
+        id = (await client.query<{ id: string }>(
+          `insert into execution_project_phases(project_id,code,name,description,status,sequence,start_date,due_date,owner_user_id,visibility)
+           values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) returning id`,
+          [data.projectId,code,data.name,data.description,data.status,next,data.startDate ?? null,
+           data.dueDate ?? null,data.ownerUserId ?? null,data.visibility],
+        )).rows[0].id;
+      }
+      await client.query(
+        `insert into execution_project_activity(project_id,actor_user_id,action,details)
+         values($1,$2,$3,$4::jsonb)`,
+        [data.projectId,actor.id,action,JSON.stringify({ milestone_id: id, name: data.name })],
+      );
+      return { id };
+    });
+  });
+
+export const archiveProjectTask = createServerFn({ method: "POST" })
+  .validator(z.object({ id: uuid }))
+  .handler(async ({ data }) => {
+    const actor = await requirePermission("projects.write");
+    return transaction(async (client) => {
+      const task = (await client.query<{ project_id: string; name: string }>(
+        "update execution_project_tasks set archived_at=now(),updated_at=now() where id=$1 and archived_at is null returning project_id,name",
+        [data.id],
+      )).rows[0];
+      if (!task) throw new Error("NOT_FOUND");
+      await client.query(
+        `insert into execution_project_activity(project_id,task_id,actor_user_id,action,details)
+         values($1,$2,$3,'task.archived',$4::jsonb)`,
+        [task.project_id,data.id,actor.id,JSON.stringify({ name: task.name })],
+      );
+      await recalculate(client, task.project_id);
+      return { ok: true };
+    });
+  });
+
+export const duplicateProjectTask = createServerFn({ method: "POST" })
+  .validator(z.object({ id: uuid }))
+  .handler(async ({ data }) => {
+    const actor = await requirePermission("projects.write");
+    return transaction(async (client) => {
+      const current = (await client.query<ExecutionTask>(
+        "select * from execution_project_tasks where id=$1 and archived_at is null",
+        [data.id],
+      )).rows[0];
+      if (!current) throw new Error("NOT_FOUND");
+      const sequence = (await client.query<{ value: number }>(
+        "select coalesce(max(sequence),0)+1 as value from execution_project_tasks where project_id=$1",
+        [current.project_id],
+      )).rows[0].value;
+      const code = `TASK-${String(sequence).padStart(3,"0")}`;
+      const saved = (await client.query<{ id: string }>(
+        `insert into execution_project_tasks(project_id,phase_id,parent_task_id,code,name,description,instructions,
+         status,priority,assignee_user_id,reviewer_user_id,start_date,due_date,planned_hours,progress,evidence_required,
+         acceptance_criteria,sequence,template_fields,tags,reminder_at,recurrence_rule)
+         values($1,$2,$3,$4,$5,$6,$7,'todo',$8,$9,$10,$11,$12,$13,0,$14,$15,$16,$17,$18,$19,$20) returning id`,
+        [current.project_id,current.phase_id,current.parent_task_id,code,`${current.name} (cópia)`,current.description,
+         current.instructions,current.priority,current.assignee_user_id,null,current.start_date,current.due_date,
+         Number(current.planned_hours),current.evidence_required,current.acceptance_criteria,sequence,
+         JSON.stringify(current.template_fields ?? {}),current.tags ?? [],current.reminder_at,current.recurrence_rule],
+      )).rows[0];
+      await client.query(
+        `insert into execution_project_activity(project_id,task_id,actor_user_id,action,details)
+         values($1,$2,$3,'task.duplicated',$4::jsonb)`,
+        [current.project_id,saved.id,actor.id,JSON.stringify({ source_task_id: data.id, code })],
+      );
+      return { id: saved.id };
+    });
+  });
+
+export const saveTaskOrganization = createServerFn({ method: "POST" })
+  .validator(z.object({
+    id: uuid,
+    phaseId: uuid.nullable().optional(),
+    tags: z.array(z.string().trim().min(1).max(40)).max(20).optional(),
+    reminderAt: z.string().datetime().nullable().optional(),
+    recurrenceRule: z.enum(["daily","weekly","monthly"]).nullable().optional(),
+    sequence: z.number().int().positive().optional(),
+  }))
+  .handler(async ({ data }) => {
+    const actor = await requirePermission("projects.write");
+    const task = (await query<{ project_id: string }>(
+      `update execution_project_tasks set phase_id=case when $1 then $2 else phase_id end,
+       tags=coalesce($3,tags),reminder_at=case when $4 then $5 else reminder_at end,
+       recurrence_rule=case when $6 then $7 else recurrence_rule end,sequence=coalesce($8,sequence),updated_at=now()
+       where id=$9 and archived_at is null returning project_id`,
+      ["phaseId" in data,data.phaseId ?? null,data.tags ?? null,"reminderAt" in data,data.reminderAt ?? null,
+       "recurrenceRule" in data,data.recurrenceRule ?? null,data.sequence ?? null,data.id],
+    )).rows[0];
+    if (!task) throw new Error("NOT_FOUND");
+    await query(
+      `insert into execution_project_activity(project_id,task_id,actor_user_id,action,details)
+       values($1,$2,$3,'task.organized',$4::jsonb)`,
+      [task.project_id,data.id,actor.id,JSON.stringify(data)],
+    );
+    return { ok: true };
+  });
+
+export const toggleTaskTimer = createServerFn({ method: "POST" })
+  .validator(z.object({ taskId: uuid }))
+  .handler(async ({ data }) => {
+    const actor = await requirePermission("projects.write");
+    return transaction(async (client) => {
+      const running = (await client.query<{ id: string; task_id: string; project_id: string; started_at: string }>(
+        "select id,task_id,project_id,started_at from execution_task_timers where user_id=$1 and stopped_at is null for update",
+        [actor.id],
+      )).rows[0];
+      if (running) {
+        const seconds = Math.max(60,Math.floor((Date.now()-new Date(running.started_at).getTime())/1000));
+        const hours = Math.round((seconds/3600)*100)/100;
+        const log = (await client.query<{ id: string }>(
+          `insert into execution_time_logs(project_id,task_id,user_id,work_date,hours,description)
+           values($1,$2,$3,current_date,$4,'Cronômetro da tarefa') returning id`,
+          [running.project_id,running.task_id,actor.id,hours],
+        )).rows[0];
+        await client.query("update execution_task_timers set stopped_at=now(),created_time_log_id=$1 where id=$2",[log.id,running.id]);
+        return { running: false, hours, taskId: running.task_id };
+      }
+      const task = (await client.query<{ project_id: string }>(
+        "select project_id from execution_project_tasks where id=$1 and archived_at is null",
+        [data.taskId],
+      )).rows[0];
+      if (!task) throw new Error("NOT_FOUND");
+      await client.query(
+        "insert into execution_task_timers(task_id,project_id,user_id) values($1,$2,$3)",
+        [data.taskId,task.project_id,actor.id],
+      );
+      return { running: true, hours: 0, taskId: data.taskId };
+    });
+  });
+
+export const toggleTaskFollower=createServerFn({method:"POST"}).validator(z.object({taskId:uuid,follow:z.boolean()})).handler(async({data})=>{const actor=await requirePermission("projects.read");if(data.follow)await query("insert into execution_task_followers(task_id,user_id) values($1,$2) on conflict do nothing",[data.taskId,actor.id]);else await query("delete from execution_task_followers where task_id=$1 and user_id=$2",[data.taskId,actor.id]);return{following:data.follow}});
+export const getTaskFollowers=createServerFn({method:"GET"}).validator(z.object({taskId:uuid})).handler(async({data})=>{const actor=await requirePermission("projects.read");const rows=(await query<{id:string;name:string}>("select u.id,u.name from execution_task_followers f join users u on u.id=f.user_id where f.task_id=$1 order by u.name",[data.taskId])).rows;return{followers:rows,following:rows.some(x=>x.id===actor.id)}});
+export const getProjectCollaborationFeed=createServerFn({method:"GET"}).handler(async()=>{await requirePermission("projects.read");return(await query<{id:string;project_id:string;project_code:string;project_name:string;task_id:string|null;task_name:string|null;actor_name:string|null;action:string;details:Record<string,string|number|boolean|null>;created_at:string}>(`select a.id::text,a.project_id,p.code as project_code,p.name as project_name,a.task_id,t.name as task_name,u.name as actor_name,a.action,a.details,a.created_at from execution_project_activity a join execution_projects p on p.id=a.project_id left join execution_project_tasks t on t.id=a.task_id left join users u on u.id=a.actor_user_id where p.archived_at is null order by a.created_at desc limit 200`)).rows});
+
+export const getPushConfiguration=createServerFn({method:"GET"}).handler(async()=>{const actor=await requirePermission("projects.read");const[subs,prefs]=await Promise.all([query<{total:number}>("select count(*)::int as total from user_push_subscriptions where user_id=$1",[actor.id]),query<Record<string,boolean|string|null>>("select * from user_project_notification_preferences where user_id=$1",[actor.id])]);return{publicKey:getVapidPublicKey(),subscribed:(subs.rows[0]?.total??0)>0,preferences:prefs.rows[0]??null}});
+export const savePushSubscription=createServerFn({method:"POST"}).validator(z.object({endpoint:z.string().url(),p256dh:z.string().min(1),auth:z.string().min(1),userAgent:z.string().max(1000).optional()})).handler(async({data})=>{const actor=await requirePermission("projects.read");await query(`insert into user_push_subscriptions(user_id,endpoint,p256dh,auth,user_agent) values($1,$2,$3,$4,$5) on conflict(endpoint) do update set user_id=excluded.user_id,p256dh=excluded.p256dh,auth=excluded.auth,user_agent=excluded.user_agent,last_used_at=now()`,[actor.id,data.endpoint,data.p256dh,data.auth,data.userAgent??null]);return{ok:true}});
+export const removePushSubscription=createServerFn({method:"POST"}).validator(z.object({endpoint:z.string().url()})).handler(async({data})=>{const actor=await requirePermission("projects.read");await query("delete from user_push_subscriptions where user_id=$1 and endpoint=$2",[actor.id,data.endpoint]);return{ok:true}});
+export const saveNotificationPreferences=createServerFn({method:"POST"}).validator(z.object({pushEnabled:z.boolean(),mentions:z.boolean(),assignments:z.boolean(),commentsOnFollowed:z.boolean(),taskReminders:z.boolean(),eventReminders:z.boolean(),overdue:z.boolean()})).handler(async({data})=>{const actor=await requirePermission("projects.read");await query(`insert into user_project_notification_preferences(user_id,push_enabled,mentions,assignments,comments_on_followed,task_reminders,event_reminders,overdue) values($1,$2,$3,$4,$5,$6,$7,$8) on conflict(user_id) do update set push_enabled=excluded.push_enabled,mentions=excluded.mentions,assignments=excluded.assignments,comments_on_followed=excluded.comments_on_followed,task_reminders=excluded.task_reminders,event_reminders=excluded.event_reminders,overdue=excluded.overdue,updated_at=now()`,[actor.id,data.pushEnabled,data.mentions,data.assignments,data.commentsOnFollowed,data.taskReminders,data.eventReminders,data.overdue]);return{ok:true}});
+
+export const processProjectReminders=createServerFn({method:"POST"}).handler(async()=>{await requirePermission("projects.read");const due=(await query<{dedupe_key:string;user_id:string;project_id:string;task_id:string|null;title:string;message:string;url:string}>(`select 'task-reminder:'||t.id||':'||t.reminder_at as dedupe_key,t.assignee_user_id as user_id,t.project_id,t.id as task_id,'Lembrete de tarefa' as title,t.code||' · '||t.name as message,'/projetos/'||t.project_id as url from execution_project_tasks t left join user_project_notification_preferences pr on pr.user_id=t.assignee_user_id where t.reminder_at<=now() and t.reminder_at>now()-interval '1 day' and t.assignee_user_id is not null and t.status not in ('done','cancelled') and coalesce(pr.task_reminders,true) union all select 'event-reminder:'||e.id||':'||e.starts_at,ea.user_id,e.project_id,null,'Evento em breve',e.title,'/projetos/calendario' from execution_project_events e join execution_project_event_attendees ea on ea.event_id=e.id left join user_project_notification_preferences pr on pr.user_id=ea.user_id where e.starts_at-e.reminder_minutes*interval '1 minute'<=now() and e.starts_at>now() and coalesce(pr.event_reminders,true)`)).rows;let sent=0;for(const item of due){const fresh=(await query<{ok:boolean}>(`insert into execution_reminder_deliveries(dedupe_key,user_id,channel,status) values($1,$2,'in_app','sent') on conflict do nothing returning true as ok`,[item.dedupe_key,item.user_id])).rows[0];if(!fresh)continue;if(item.project_id)await query(`insert into execution_project_notifications(project_id,user_id,task_id,kind,title,message,dedupe_key) values($1,$2,$3,'system',$4,$5,$6) on conflict(user_id,dedupe_key) do nothing`,[item.project_id,item.user_id,item.task_id,item.title,item.message,item.dedupe_key]);await sendPushToUsers([item.user_id],{title:item.title,body:item.message,url:item.url,tag:item.dedupe_key});sent++}return{processed:due.length,sent}});
+
+type TemplateValue=string|number|boolean|null|string[];
+export type AdvancedProjectTemplate={id:string;name:string;description:string;version:number;status:string;source_project_id:string|null;content:{project:Record<string,TemplateValue>;phases:Array<Record<string,TemplateValue>>;tasks:Array<Record<string,TemplateValue>>};created_at:string;updated_at:string};
+export const listAdvancedProjectTemplates=createServerFn({method:"GET"}).handler(async()=>{await requirePermission("projects.read");return(await query<AdvancedProjectTemplate>("select * from execution_project_templates where status<>'inactive' order by name,version desc")).rows});
+export const saveProjectAsTemplate=createServerFn({method:"POST"}).validator(z.object({projectId:uuid,name:z.string().trim().min(2).max(200),description:z.string().trim().max(2000).default("")})).handler(async({data})=>{const actor=await requirePermission("projects.write");return transaction(async client=>{const project=(await client.query<Record<string,unknown>>("select name,description,priority,planned_hours,billing_model,hourly_rate,hourly_cost,visibility from execution_projects where id=$1",[data.projectId])).rows[0];if(!project)throw new Error("NOT_FOUND");const phases=(await client.query<Record<string,unknown>>("select id,code,name,description,status,sequence,start_date,due_date,acceptance_criteria,visibility from execution_project_phases where project_id=$1 and archived_at is null order by sequence",[data.projectId])).rows;const tasks=(await client.query<Record<string,unknown>>("select phase_id,parent_task_id,code,name,description,instructions,priority,planned_hours,acceptance_criteria,evidence_required,sequence,tags,recurrence_rule from execution_project_tasks where project_id=$1 and archived_at is null order by sequence",[data.projectId])).rows;const version=(await client.query<{value:number}>("select coalesce(max(version),0)+1 as value from execution_project_templates where name=$1",[data.name])).rows[0].value;const saved=(await client.query<{id:string}>("insert into execution_project_templates(name,description,version,source_project_id,content,created_by) values($1,$2,$3,$4,$5::jsonb,$6) returning id",[data.name,data.description,version,data.projectId,JSON.stringify({project,phases,tasks}),actor.id])).rows[0];return{id:saved.id,version}})});
+export const createProjectFromAdvancedTemplate=createServerFn({method:"POST"}).validator(z.object({templateId:uuid,name:z.string().trim().min(2).max(240),ownerUserId:uuid.nullable().optional(),startDate:z.string().date().nullable().optional(),phaseCodes:z.array(z.string()).optional()})).handler(async({data})=>{const actor=await requirePermission("projects.write");return transaction(async client=>{const template=(await client.query<AdvancedProjectTemplate>("select * from execution_project_templates where id=$1 and status='active'",[data.templateId])).rows[0];if(!template)throw new Error("NOT_FOUND");const count=(await client.query<{value:number}>("select count(*)::int+1 as value from execution_projects")).rows[0].value,code=`PRJ-${String(count).padStart(4,"0")}`;const p=template.content.project;const saved=(await client.query<{id:string}>(`insert into execution_projects(code,name,description,owner_user_id,priority,start_date,planned_hours,billing_model,hourly_rate,hourly_cost,visibility,created_by) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) returning id`,[code,data.name,String(p.description??""),data.ownerUserId??actor.id,String(p.priority??"medium"),data.startDate??null,Number(p.planned_hours??0),String(p.billing_model??"fixed"),Number(p.hourly_rate??0),Number(p.hourly_cost??0),String(p.visibility??"internal"),actor.id])).rows[0];const phaseMap=new Map<string,string>();for(const phase of template.content.phases.filter(x=>!data.phaseCodes?.length||data.phaseCodes.includes(String(x.code)))){const row=(await client.query<{id:string}>(`insert into execution_project_phases(project_id,code,name,description,status,sequence,acceptance_criteria,visibility) values($1,$2,$3,$4,'pending',$5,$6,$7) returning id`,[saved.id,String(phase.code),String(phase.name),String(phase.description??""),Number(phase.sequence),phase.acceptance_criteria??null,String(phase.visibility??"internal")])).rows[0];phaseMap.set(String(phase.id),row.id)}for(const task of template.content.tasks){const phaseId=task.phase_id?phaseMap.get(String(task.phase_id)):null;if(task.phase_id&&!phaseId)continue;await client.query(`insert into execution_project_tasks(project_id,phase_id,code,name,description,instructions,priority,planned_hours,acceptance_criteria,evidence_required,sequence,tags,recurrence_rule) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,[saved.id,phaseId??null,String(task.code),String(task.name),String(task.description??""),String(task.instructions??""),String(task.priority??"medium"),Number(task.planned_hours??0),task.acceptance_criteria??null,task.evidence_required??null,Number(task.sequence),task.tags??[],task.recurrence_rule??null])}return{id:saved.id,code}})});
+
+export const listRecurringProjects=createServerFn({method:"GET"}).handler(async()=>{await requirePermission("projects.read");return(await query<{id:string;template_id:string;template_name:string;name_pattern:string;recurrence_rule:"weekly"|"monthly"|"quarterly"|"yearly";next_run_date:string;owner_user_id:string|null;owner_name:string|null;enabled:boolean}>(`select r.id,r.template_id,t.name as template_name,r.name_pattern,r.recurrence_rule,r.next_run_date,r.owner_user_id,u.name as owner_name,r.enabled from execution_recurring_projects r join execution_project_templates t on t.id=r.template_id left join users u on u.id=r.owner_user_id order by r.next_run_date`)).rows});
+export const saveRecurringProject=createServerFn({method:"POST"}).validator(z.object({templateId:uuid,namePattern:z.string().trim().min(2).max(240),recurrenceRule:z.enum(["weekly","monthly","quarterly","yearly"]),nextRunDate:z.string().date(),ownerUserId:uuid.nullable().optional()})).handler(async({data})=>{const actor=await requirePermission("projects.write");const row=(await query<{id:string}>(`insert into execution_recurring_projects(template_id,name_pattern,recurrence_rule,next_run_date,owner_user_id,created_by) values($1,$2,$3,$4,$5,$6) returning id`,[data.templateId,data.namePattern,data.recurrenceRule,data.nextRunDate,data.ownerUserId??null,actor.id])).rows[0];return{id:row.id}});
+export const processRecurringProjects=createServerFn({method:"POST"}).handler(async()=>{await requirePermission("projects.write");const due=await listRecurringProjects();let created=0;for(const item of due.filter(x=>x.enabled&&x.next_run_date<=new Date().toISOString().slice(0,10))){const stamp=new Date(item.next_run_date+"T12:00:00").toLocaleDateString("pt-BR");await createProjectFromAdvancedTemplate({data:{templateId:item.template_id,name:item.name_pattern.replace("{data}",stamp),ownerUserId:item.owner_user_id,startDate:item.next_run_date}});await query(`update execution_recurring_projects set next_run_date=case recurrence_rule when 'weekly' then next_run_date+7 when 'monthly' then (next_run_date+interval '1 month')::date when 'quarterly' then (next_run_date+interval '3 months')::date else (next_run_date+interval '1 year')::date end where id=$1`,[item.id]);created++}return{created}});
+
 function issueQuery(suffix: string, params: unknown[]) {
   return query<ProjectIssue>(
     `select i.id,i.project_id,i.task_id,i.code,i.title,i.description,i.status,i.severity,i.category,i.owner_user_id,i.due_date,i.resolution,i.resolved_at,i.created_at,o.name as owner_name,r.name as reporter_name,t.code as task_code,t.name as task_name,p.code as project_code,p.name as project_name from execution_project_issues i join execution_projects p on p.id=i.project_id left join execution_project_tasks t on t.id=i.task_id left join users o on o.id=i.owner_user_id left join users r on r.id=i.reporter_user_id ${suffix}`,
@@ -1744,11 +2186,11 @@ function numberFrom(value: string | undefined) {
 }
 async function recalculate(client: import("pg").PoolClient, projectId: string) {
   await client.query(
-    `update execution_project_phases p set progress=coalesce((select round(avg(t.progress))::int from execution_project_tasks t where t.phase_id=p.id),0),updated_at=now() where p.project_id=$1`,
+    `update execution_project_phases p set progress=coalesce((select round(avg(t.progress))::int from execution_project_tasks t where t.phase_id=p.id and t.archived_at is null),0),updated_at=now() where p.project_id=$1`,
     [projectId],
   );
   await client.query(
-    `update execution_projects p set progress=coalesce((select round(avg(t.progress))::int from execution_project_tasks t where t.project_id=p.id),0),updated_at=now() where p.id=$1`,
+    `update execution_projects p set progress=coalesce((select round(avg(t.progress))::int from execution_project_tasks t where t.project_id=p.id and t.archived_at is null),0),updated_at=now() where p.id=$1`,
     [projectId],
   );
 }
@@ -1758,11 +2200,14 @@ async function runTaskAutomations(
   projectId: string,
   taskId: string,
   status: string,
+  triggerType: "task_status_changed" | "task_created" | "task_overdue" = "task_status_changed",
 ) {
   const rules = (
     await client.query<ProjectAutomationRule>(
-      "select * from execution_project_automation_rules where project_id=$1 and enabled and trigger_type='task_status_changed' and condition_value=$2",
-      [projectId, status],
+      `select * from execution_project_automation_rules r where r.project_id=$1 and r.enabled and r.trigger_type=$2
+       and ($2<>'task_status_changed' or r.condition_value=$3)
+       and ($2<>'task_overdue' or not exists(select 1 from execution_project_automation_runs x where x.rule_id=r.id and x.task_id=$4 and x.status='success'))`,
+      [projectId,triggerType,status,taskId],
     )
   ).rows;
   for (const rule of rules) {
@@ -1781,6 +2226,25 @@ async function runTaskAutomations(
         `insert into execution_project_notifications(project_id,user_id,task_id,kind,title,message,dedupe_key) select p.id,p.owner_user_id,$2,'system',$3,t.code||' · '||t.name||' mudou para '||$4,'automation:'||$5::text||':'||$2::text||':'||$4 from execution_projects p join execution_project_tasks t on t.id=$2 where p.id=$1 and p.owner_user_id is not null on conflict(user_id,dedupe_key) do nothing`,
         [projectId, taskId, rule.name, status, rule.id],
       );
+    if (rule.action_type === "assign_project_owner")
+      await client.query(
+        `update execution_project_tasks t set assignee_user_id=p.owner_user_id,updated_at=now()
+         from execution_projects p where t.id=$1 and p.id=$2`,
+        [taskId,projectId],
+      );
+    if (rule.action_type === "create_followup_task") {
+      const sequence=(await client.query<{value:number}>("select coalesce(max(sequence),0)+1 as value from execution_project_tasks where project_id=$1",[projectId])).rows[0].value;
+      await client.query(
+        `insert into execution_project_tasks(project_id,code,name,sequence,priority)
+         values($1,$2,$3,$4,'medium')`,
+        [projectId,`TASK-${String(sequence).padStart(3,"0")}`,rule.action_value||`Acompanhamento: ${rule.name}`,sequence],
+      );
+    }
+    await client.query(
+      `insert into execution_project_automation_runs(rule_id,project_id,task_id,status,details)
+       values($1,$2,$3,'success',$4::jsonb)`,
+      [rule.id,projectId,taskId,JSON.stringify({trigger:triggerType,status,action:rule.action_type})],
+    );
     await client.query(
       `insert into execution_project_activity(project_id,task_id,action,details) values($1,$2,'automation.executed',$3::jsonb)`,
       [

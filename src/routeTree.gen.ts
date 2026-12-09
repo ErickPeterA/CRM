@@ -37,9 +37,14 @@ import { Route as ProjetosProjectIdRouteImport } from './routes/projetos/$projec
 import { Route as ProjetosApontamentosRouteImport } from './routes/projetos/apontamentos'
 import { Route as ProjetosCalendarioRouteImport } from './routes/projetos/calendario'
 import { Route as ProjetosEquipeRouteImport } from './routes/projetos/equipe'
+import { Route as ProjetosFeedRouteImport } from './routes/projetos/feed'
+import { Route as ProjetosFinanceiroRouteImport } from './routes/projetos/financeiro'
+import { Route as ProjetosMarcosRouteImport } from './routes/projetos/marcos'
 import { Route as ProjetosNotificacoesRouteImport } from './routes/projetos/notificacoes'
 import { Route as ProjetosProblemasRouteImport } from './routes/projetos/problemas'
 import { Route as ProjetosRelatoriosRouteImport } from './routes/projetos/relatorios'
+import { Route as ProjetosTarefasRouteImport } from './routes/projetos/tarefas'
+import { Route as ProjetosTemplatesRouteImport } from './routes/projetos/templates'
 import { Route as ClientesClientIdEditarRouteImport } from './routes/clientes/$clientId/editar'
 import { Route as CrmPropostasIndexRouteImport } from './routes/crm_.propostas.index'
 import { Route as CrmPropostasOpportunityIdRouteImport } from './routes/crm_.propostas.$opportunityId'
@@ -47,6 +52,7 @@ import { Route as ProcessosServicosIndexRouteImport } from './routes/processos/s
 import { Route as ProcessosServicosServiceIdRouteImport } from './routes/processos/servicos/$serviceId'
 import { Route as ProdutosProductIdEditarRouteImport } from './routes/produtos/$productId/editar'
 import { Route as ApiInternalJourneyEventsRouteImport } from './routes/api/internal/journey/events'
+import { Route as ApiInternalProjectsRemindersRouteImport } from './routes/api/internal/projects/reminders'
 import { Route as ApiInternalSsoJourneyExchangeRouteImport } from './routes/api/internal/sso/journey/exchange'
 import { Route as ProcessosServicosServiceIdProdutosProductIdRouteImport } from './routes/processos/servicos/$serviceId_.produtos.$productId'
 
@@ -192,6 +198,21 @@ const ProjetosEquipeRoute = ProjetosEquipeRouteImport.update({
   path: '/projetos/equipe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjetosFeedRoute = ProjetosFeedRouteImport.update({
+  id: '/projetos/feed',
+  path: '/projetos/feed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosFinanceiroRoute = ProjetosFinanceiroRouteImport.update({
+  id: '/projetos/financeiro',
+  path: '/projetos/financeiro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosMarcosRoute = ProjetosMarcosRouteImport.update({
+  id: '/projetos/marcos',
+  path: '/projetos/marcos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjetosNotificacoesRoute = ProjetosNotificacoesRouteImport.update({
   id: '/projetos/notificacoes',
   path: '/projetos/notificacoes',
@@ -205,6 +226,16 @@ const ProjetosProblemasRoute = ProjetosProblemasRouteImport.update({
 const ProjetosRelatoriosRoute = ProjetosRelatoriosRouteImport.update({
   id: '/projetos/relatorios',
   path: '/projetos/relatorios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosTarefasRoute = ProjetosTarefasRouteImport.update({
+  id: '/projetos/tarefas',
+  path: '/projetos/tarefas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosTemplatesRoute = ProjetosTemplatesRouteImport.update({
+  id: '/projetos/templates',
+  path: '/projetos/templates',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClientesClientIdEditarRoute = ClientesClientIdEditarRouteImport.update({
@@ -245,6 +276,12 @@ const ApiInternalJourneyEventsRoute =
     path: '/api/internal/journey/events',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiInternalProjectsRemindersRoute =
+  ApiInternalProjectsRemindersRouteImport.update({
+    id: '/api/internal/projects/reminders',
+    path: '/api/internal/projects/reminders',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiInternalSsoJourneyExchangeRoute =
   ApiInternalSsoJourneyExchangeRouteImport.update({
     id: '/api/internal/sso/journey/exchange',
@@ -282,9 +319,14 @@ export interface FileRoutesByFullPath {
   '/projetos/apontamentos': typeof ProjetosApontamentosRoute
   '/projetos/calendario': typeof ProjetosCalendarioRoute
   '/projetos/equipe': typeof ProjetosEquipeRoute
+  '/projetos/feed': typeof ProjetosFeedRoute
+  '/projetos/financeiro': typeof ProjetosFinanceiroRoute
+  '/projetos/marcos': typeof ProjetosMarcosRoute
   '/projetos/notificacoes': typeof ProjetosNotificacoesRoute
   '/projetos/problemas': typeof ProjetosProblemasRoute
   '/projetos/relatorios': typeof ProjetosRelatoriosRoute
+  '/projetos/tarefas': typeof ProjetosTarefasRoute
+  '/projetos/templates': typeof ProjetosTemplatesRoute
   '/clientes/': typeof ClientesIndexRoute
   '/contratos/': typeof ContratosIndexRoute
   '/processos/': typeof ProcessosIndexRoute
@@ -297,6 +339,7 @@ export interface FileRoutesByFullPath {
   '/crm/propostas/': typeof CrmPropostasIndexRoute
   '/processos/servicos/': typeof ProcessosServicosIndexRoute
   '/api/internal/journey/events': typeof ApiInternalJourneyEventsRoute
+  '/api/internal/projects/reminders': typeof ApiInternalProjectsRemindersRoute
   '/api/internal/sso/journey/exchange': typeof ApiInternalSsoJourneyExchangeRoute
   '/processos/servicos/$serviceId/produtos/$productId': typeof ProcessosServicosServiceIdProdutosProductIdRoute
 }
@@ -324,9 +367,14 @@ export interface FileRoutesByTo {
   '/projetos/apontamentos': typeof ProjetosApontamentosRoute
   '/projetos/calendario': typeof ProjetosCalendarioRoute
   '/projetos/equipe': typeof ProjetosEquipeRoute
+  '/projetos/feed': typeof ProjetosFeedRoute
+  '/projetos/financeiro': typeof ProjetosFinanceiroRoute
+  '/projetos/marcos': typeof ProjetosMarcosRoute
   '/projetos/notificacoes': typeof ProjetosNotificacoesRoute
   '/projetos/problemas': typeof ProjetosProblemasRoute
   '/projetos/relatorios': typeof ProjetosRelatoriosRoute
+  '/projetos/tarefas': typeof ProjetosTarefasRoute
+  '/projetos/templates': typeof ProjetosTemplatesRoute
   '/clientes': typeof ClientesIndexRoute
   '/contratos': typeof ContratosIndexRoute
   '/processos': typeof ProcessosIndexRoute
@@ -339,6 +387,7 @@ export interface FileRoutesByTo {
   '/crm/propostas': typeof CrmPropostasIndexRoute
   '/processos/servicos': typeof ProcessosServicosIndexRoute
   '/api/internal/journey/events': typeof ApiInternalJourneyEventsRoute
+  '/api/internal/projects/reminders': typeof ApiInternalProjectsRemindersRoute
   '/api/internal/sso/journey/exchange': typeof ApiInternalSsoJourneyExchangeRoute
   '/processos/servicos/$serviceId/produtos/$productId': typeof ProcessosServicosServiceIdProdutosProductIdRoute
 }
@@ -367,9 +416,14 @@ export interface FileRoutesById {
   '/projetos/apontamentos': typeof ProjetosApontamentosRoute
   '/projetos/calendario': typeof ProjetosCalendarioRoute
   '/projetos/equipe': typeof ProjetosEquipeRoute
+  '/projetos/feed': typeof ProjetosFeedRoute
+  '/projetos/financeiro': typeof ProjetosFinanceiroRoute
+  '/projetos/marcos': typeof ProjetosMarcosRoute
   '/projetos/notificacoes': typeof ProjetosNotificacoesRoute
   '/projetos/problemas': typeof ProjetosProblemasRoute
   '/projetos/relatorios': typeof ProjetosRelatoriosRoute
+  '/projetos/tarefas': typeof ProjetosTarefasRoute
+  '/projetos/templates': typeof ProjetosTemplatesRoute
   '/clientes/': typeof ClientesIndexRoute
   '/contratos/': typeof ContratosIndexRoute
   '/processos/': typeof ProcessosIndexRoute
@@ -382,6 +436,7 @@ export interface FileRoutesById {
   '/crm_/propostas/': typeof CrmPropostasIndexRoute
   '/processos/servicos/': typeof ProcessosServicosIndexRoute
   '/api/internal/journey/events': typeof ApiInternalJourneyEventsRoute
+  '/api/internal/projects/reminders': typeof ApiInternalProjectsRemindersRoute
   '/api/internal/sso/journey/exchange': typeof ApiInternalSsoJourneyExchangeRoute
   '/processos/servicos/$serviceId_/produtos/$productId': typeof ProcessosServicosServiceIdProdutosProductIdRoute
 }
@@ -411,9 +466,14 @@ export interface FileRouteTypes {
     | '/projetos/apontamentos'
     | '/projetos/calendario'
     | '/projetos/equipe'
+    | '/projetos/feed'
+    | '/projetos/financeiro'
+    | '/projetos/marcos'
     | '/projetos/notificacoes'
     | '/projetos/problemas'
     | '/projetos/relatorios'
+    | '/projetos/tarefas'
+    | '/projetos/templates'
     | '/clientes/'
     | '/contratos/'
     | '/processos/'
@@ -426,6 +486,7 @@ export interface FileRouteTypes {
     | '/crm/propostas/'
     | '/processos/servicos/'
     | '/api/internal/journey/events'
+    | '/api/internal/projects/reminders'
     | '/api/internal/sso/journey/exchange'
     | '/processos/servicos/$serviceId/produtos/$productId'
   fileRoutesByTo: FileRoutesByTo
@@ -453,9 +514,14 @@ export interface FileRouteTypes {
     | '/projetos/apontamentos'
     | '/projetos/calendario'
     | '/projetos/equipe'
+    | '/projetos/feed'
+    | '/projetos/financeiro'
+    | '/projetos/marcos'
     | '/projetos/notificacoes'
     | '/projetos/problemas'
     | '/projetos/relatorios'
+    | '/projetos/tarefas'
+    | '/projetos/templates'
     | '/clientes'
     | '/contratos'
     | '/processos'
@@ -468,6 +534,7 @@ export interface FileRouteTypes {
     | '/crm/propostas'
     | '/processos/servicos'
     | '/api/internal/journey/events'
+    | '/api/internal/projects/reminders'
     | '/api/internal/sso/journey/exchange'
     | '/processos/servicos/$serviceId/produtos/$productId'
   id:
@@ -495,9 +562,14 @@ export interface FileRouteTypes {
     | '/projetos/apontamentos'
     | '/projetos/calendario'
     | '/projetos/equipe'
+    | '/projetos/feed'
+    | '/projetos/financeiro'
+    | '/projetos/marcos'
     | '/projetos/notificacoes'
     | '/projetos/problemas'
     | '/projetos/relatorios'
+    | '/projetos/tarefas'
+    | '/projetos/templates'
     | '/clientes/'
     | '/contratos/'
     | '/processos/'
@@ -510,6 +582,7 @@ export interface FileRouteTypes {
     | '/crm_/propostas/'
     | '/processos/servicos/'
     | '/api/internal/journey/events'
+    | '/api/internal/projects/reminders'
     | '/api/internal/sso/journey/exchange'
     | '/processos/servicos/$serviceId_/produtos/$productId'
   fileRoutesById: FileRoutesById
@@ -538,9 +611,14 @@ export interface RootRouteChildren {
   ProjetosApontamentosRoute: typeof ProjetosApontamentosRoute
   ProjetosCalendarioRoute: typeof ProjetosCalendarioRoute
   ProjetosEquipeRoute: typeof ProjetosEquipeRoute
+  ProjetosFeedRoute: typeof ProjetosFeedRoute
+  ProjetosFinanceiroRoute: typeof ProjetosFinanceiroRoute
+  ProjetosMarcosRoute: typeof ProjetosMarcosRoute
   ProjetosNotificacoesRoute: typeof ProjetosNotificacoesRoute
   ProjetosProblemasRoute: typeof ProjetosProblemasRoute
   ProjetosRelatoriosRoute: typeof ProjetosRelatoriosRoute
+  ProjetosTarefasRoute: typeof ProjetosTarefasRoute
+  ProjetosTemplatesRoute: typeof ProjetosTemplatesRoute
   ClientesIndexRoute: typeof ClientesIndexRoute
   ContratosIndexRoute: typeof ContratosIndexRoute
   ProcessosIndexRoute: typeof ProcessosIndexRoute
@@ -551,6 +629,7 @@ export interface RootRouteChildren {
   CrmPropostasIndexRoute: typeof CrmPropostasIndexRoute
   ProcessosServicosIndexRoute: typeof ProcessosServicosIndexRoute
   ApiInternalJourneyEventsRoute: typeof ApiInternalJourneyEventsRoute
+  ApiInternalProjectsRemindersRoute: typeof ApiInternalProjectsRemindersRoute
   ApiInternalSsoJourneyExchangeRoute: typeof ApiInternalSsoJourneyExchangeRoute
   ProcessosServicosServiceIdProdutosProductIdRoute: typeof ProcessosServicosServiceIdProdutosProductIdRoute
 }
@@ -753,6 +832,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjetosEquipeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projetos/feed': {
+      id: '/projetos/feed'
+      path: '/projetos/feed'
+      fullPath: '/projetos/feed'
+      preLoaderRoute: typeof ProjetosFeedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/financeiro': {
+      id: '/projetos/financeiro'
+      path: '/projetos/financeiro'
+      fullPath: '/projetos/financeiro'
+      preLoaderRoute: typeof ProjetosFinanceiroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/marcos': {
+      id: '/projetos/marcos'
+      path: '/projetos/marcos'
+      fullPath: '/projetos/marcos'
+      preLoaderRoute: typeof ProjetosMarcosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projetos/notificacoes': {
       id: '/projetos/notificacoes'
       path: '/projetos/notificacoes'
@@ -772,6 +872,20 @@ declare module '@tanstack/react-router' {
       path: '/projetos/relatorios'
       fullPath: '/projetos/relatorios'
       preLoaderRoute: typeof ProjetosRelatoriosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/tarefas': {
+      id: '/projetos/tarefas'
+      path: '/projetos/tarefas'
+      fullPath: '/projetos/tarefas'
+      preLoaderRoute: typeof ProjetosTarefasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/templates': {
+      id: '/projetos/templates'
+      path: '/projetos/templates'
+      fullPath: '/projetos/templates'
+      preLoaderRoute: typeof ProjetosTemplatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/clientes/$clientId/editar': {
@@ -821,6 +935,13 @@ declare module '@tanstack/react-router' {
       path: '/api/internal/journey/events'
       fullPath: '/api/internal/journey/events'
       preLoaderRoute: typeof ApiInternalJourneyEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/internal/projects/reminders': {
+      id: '/api/internal/projects/reminders'
+      path: '/api/internal/projects/reminders'
+      fullPath: '/api/internal/projects/reminders'
+      preLoaderRoute: typeof ApiInternalProjectsRemindersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/internal/sso/journey/exchange': {
@@ -886,9 +1007,14 @@ const rootRouteChildren: RootRouteChildren = {
   ProjetosApontamentosRoute: ProjetosApontamentosRoute,
   ProjetosCalendarioRoute: ProjetosCalendarioRoute,
   ProjetosEquipeRoute: ProjetosEquipeRoute,
+  ProjetosFeedRoute: ProjetosFeedRoute,
+  ProjetosFinanceiroRoute: ProjetosFinanceiroRoute,
+  ProjetosMarcosRoute: ProjetosMarcosRoute,
   ProjetosNotificacoesRoute: ProjetosNotificacoesRoute,
   ProjetosProblemasRoute: ProjetosProblemasRoute,
   ProjetosRelatoriosRoute: ProjetosRelatoriosRoute,
+  ProjetosTarefasRoute: ProjetosTarefasRoute,
+  ProjetosTemplatesRoute: ProjetosTemplatesRoute,
   ClientesIndexRoute: ClientesIndexRoute,
   ContratosIndexRoute: ContratosIndexRoute,
   ProcessosIndexRoute: ProcessosIndexRoute,
@@ -899,6 +1025,7 @@ const rootRouteChildren: RootRouteChildren = {
   CrmPropostasIndexRoute: CrmPropostasIndexRoute,
   ProcessosServicosIndexRoute: ProcessosServicosIndexRoute,
   ApiInternalJourneyEventsRoute: ApiInternalJourneyEventsRoute,
+  ApiInternalProjectsRemindersRoute: ApiInternalProjectsRemindersRoute,
   ApiInternalSsoJourneyExchangeRoute: ApiInternalSsoJourneyExchangeRoute,
   ProcessosServicosServiceIdProdutosProductIdRoute:
     ProcessosServicosServiceIdProdutosProductIdRoute,

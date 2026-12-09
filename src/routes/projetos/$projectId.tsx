@@ -13,6 +13,7 @@ import {
   addTaskChecklistItem,
   addTaskDependency,
   addTimeLog,
+  archiveProjectTask,
   createProjectIssue,
   createProjectBaseline,
   createProjectPhase,
@@ -21,11 +22,17 @@ import {
   deleteProjectAutomationRule,
   deleteProjectBaseline,
   editProjectTaskDetails,
+  duplicateProjectTask,
   getExecutionProject,
   getProjectCreationOptions,
+  getProjectViewPreference,
   removeProjectMember,
   reviewProjectDocument,
   saveProjectAutomationRule,
+  saveProjectViewPreference,
+  saveTaskOrganization,
+  toggleTaskTimer,
+  toggleTaskFollower,
   updateExecutionProject,
   updateProjectIssue,
   updateExecutionTask,
@@ -34,6 +41,7 @@ import {
   uploadProjectDocument,
   type ExecutionTask,
   type ProjectBaseline,
+  type ProjectView,
 } from "../../lib/projects.functions";
 
 export const Route = createFileRoute("/projetos/$projectId")({
@@ -43,6 +51,7 @@ export const Route = createFileRoute("/projetos/$projectId")({
   loader: async ({ params }) => ({
     data: await getExecutionProject({ data: { id: params.projectId } }),
     options: await getProjectCreationOptions(),
+    defaultProjectView: await getProjectViewPreference(),
   }),
   component: ProjectWorkspace,
 });
@@ -54,7 +63,8 @@ const lanes = [
   ["done", "Concluídas"],
 ] as const;
 function ProjectWorkspace() {
-  const { data, options } = Route.useLoaderData();
+  const { user } = Route.useRouteContext();
+  const { data, options, defaultProjectView } = Route.useLoaderData();
   const {
     project,
     phases,
@@ -68,7 +78,9 @@ function ProjectWorkspace() {
     checklist,
     members,
     automationRules,
+    automationRuns,
     baselines,
+    followers,
   } = data;
   const tasks = [...phases.flatMap((p) => p.tasks), ...ungrouped];
   const update = useServerFn(updateExecutionTask);
@@ -78,6 +90,11 @@ function ProjectWorkspace() {
   const createTask = useServerFn(createProjectTask);
   const createPhase = useServerFn(createProjectPhase);
   const editTask = useServerFn(editProjectTaskDetails);
+  const organizeTask = useServerFn(saveTaskOrganization);
+  const duplicateTask = useServerFn(duplicateProjectTask);
+  const archiveTask = useServerFn(archiveProjectTask);
+  const taskTimer = useServerFn(toggleTaskTimer);
+  const toggleFollower = useServerFn(toggleTaskFollower);
   const logTime = useServerFn(addTimeLog);
   const dependency = useServerFn(addTaskDependency);
   const createIssue = useServerFn(createProjectIssue);
@@ -89,6 +106,7 @@ function ProjectWorkspace() {
   const saveMember = useServerFn(upsertProjectMember);
   const removeMember = useServerFn(removeProjectMember);
   const saveAutomation = useServerFn(saveProjectAutomationRule);
+  const saveDefaultProjectView = useServerFn(saveProjectViewPreference);
   const deleteAutomation = useServerFn(deleteProjectAutomationRule);
   const createBaseline = useServerFn(createProjectBaseline);
   const deleteBaseline = useServerFn(deleteProjectBaseline);
@@ -105,13 +123,42 @@ function ProjectWorkspace() {
     | "members"
     | "automations"
     | "baselines"
-  >("board");
+  >(defaultProjectView);
+  const [projectView, setProjectView] = useState<ProjectView>(defaultProjectView);
+  const [savedProjectView, setSavedProjectView] = useState<ProjectView>(defaultProjectView);
   const [selected, setSelected] = useState<ExecutionTask | null>(null);
   const [creating, setCreating] = useState<"task" | "phase" | null>(null);
   const [busy, setBusy] = useState("");
   const [automationAction, setAutomationAction] = useState<
-    "set_project_health" | "set_task_priority" | "notify_owner"
+    "set_project_health" | "set_task_priority" | "notify_owner" | "assign_project_owner" | "create_followup_task"
   >("notify_owner");
+  function openProjectView(nextView: ProjectView) {
+    setProjectView(nextView);
+    setView(nextView);
+  }
+  async function makeProjectViewDefault() {
+    setBusy("project-view-preference");
+    await saveDefaultProjectView({ data: { view: projectView } });
+    setSavedProjectView(projectView);
+    setBusy("");
+  }
+  async function submitTaskOrganization(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!selected) return;
+    setBusy("organize-task");
+    const f = new FormData(e.currentTarget);
+    await organizeTask({ data: {
+      id: selected.id,
+      phaseId: String(f.get("phaseId")) || null,
+      tags: String(f.get("tags")).split(",").map(x => x.trim()).filter(Boolean),
+      reminderAt: String(f.get("reminderAt")) ? new Date(String(f.get("reminderAt"))).toISOString() : null,
+      recurrenceRule: (String(f.get("recurrenceRule")) || null) as "daily" | "weekly" | "monthly" | null,
+      sequence: Number(f.get("sequence")) || selected.sequence,
+    }});
+    await router.invalidate();
+    setSelected(null);
+    setBusy("");
+  }
   async function change(task: ExecutionTask, status: ExecutionTask["status"]) {
     setBusy(task.id);
     await update({
@@ -134,12 +181,13 @@ function ProjectWorkspace() {
       data: {
         projectId: project.id,
         name: String(f.get("name")),
+        triggerType: String(f.get("triggerType")) as "task_status_changed" | "task_created" | "task_overdue",
         conditionValue: String(
           f.get("conditionValue"),
         ) as ExecutionTask["status"],
         actionType: automationAction,
         actionValue:
-          automationAction === "notify_owner"
+          ["notify_owner","assign_project_owner"].includes(automationAction)
             ? null
             : String(f.get("actionValue")),
         enabled: true,
@@ -180,9 +228,10 @@ function ProjectWorkspace() {
     e.preventDefault();
     if (!selected) return;
     const form = e.currentTarget;
-    const body = String(new FormData(form).get("body"));
+    const formData = new FormData(form);
+    const body = String(formData.get("body"));
     setBusy("comment");
-    await comment({ data: { taskId: selected.id, body } });
+    await comment({ data: { taskId: selected.id, body,mentionUserIds:formData.getAll("mentions").map(String),notifyAll:formData.get("notifyAll")==="on" } });
     form.reset();
     await router.invalidate();
     setBusy("");
@@ -532,10 +581,7 @@ function ProjectWorkspace() {
         <div className="flex gap-1">
           {(
             [
-              ["board", "Quadro"],
-              ["list", "Lista"],
-              ["phases", "Fases"],
-              ["gantt", "Gantt"],
+              ["project", "Projeto"],
               [
                 "issues",
                 `Problemas (${issues.filter((i) => !["resolved", "closed", "cancelled"].includes(i.status)).length})`,
@@ -550,17 +596,35 @@ function ProjectWorkspace() {
           ).map(([id, label]) => (
             <button
               key={id}
-              onClick={() => setView(id)}
-              className={`cursor-pointer border-0 border-b-2 px-4 py-3 text-[10px] font-bold ${view === id ? "border-[#123f78] bg-transparent text-[#123f78]" : "border-transparent bg-transparent text-[#748399]"}`}
+              onClick={() => id === "project" ? setView(projectView) : setView(id)}
+              className={`cursor-pointer border-0 border-b-2 px-4 py-3 text-[10px] font-bold ${(id === "project" ? ["board", "list", "phases", "gantt"].includes(view) : view === id) ? "border-[#123f78] bg-transparent text-[#123f78]" : "border-transparent bg-transparent text-[#748399]"}`}
             >
               {label}
             </button>
           ))}
         </div>
-        <span className="pb-2 text-[9px] text-[#748399]">
-          {tasks.length} tarefas · {project.tasks_blocked} bloqueadas
-        </span>
       </div>
+      {["board", "list", "phases", "gantt"].includes(view) && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-[9px] text-[#748399]">
+            {tasks.length} tarefas · {project.tasks_blocked} bloqueadas
+          </span>
+          <div className="flex items-center gap-2">
+            <label className="flex items-center gap-2 text-[9px] font-bold text-[#60748a]">
+              Visualização
+              <select value={projectView} onChange={(event) => openProjectView(event.target.value as ProjectView)} className="cursor-pointer rounded-lg border border-[#cfd9e5] bg-white px-3 py-2 text-[9px] font-bold text-[#315574] outline-none focus:border-[#123f78]">
+                <option value="board">Quadro</option>
+                <option value="list">Lista</option>
+                <option value="phases">Fases</option>
+                <option value="gantt">Gantt</option>
+              </select>
+            </label>
+            <button type="button" title={savedProjectView === projectView ? "Esta é sua visualização padrão" : "Tornar esta visualização padrão"} aria-label={savedProjectView === projectView ? "Visualização padrão" : "Tornar visualização padrão"} disabled={busy === "project-view-preference" || savedProjectView === projectView} onClick={makeProjectViewDefault} className="grid size-8 cursor-pointer place-items-center rounded-lg border border-[#cfd9e5] bg-white text-[14px] text-[#426686] disabled:cursor-default disabled:bg-[#f8fafc] disabled:opacity-65">
+              {busy === "project-view-preference" ? '…' : savedProjectView === projectView ? '★' : '☆'}
+            </button>
+          </div>
+        </div>
+      )}
       {view === "board" && (
         <section className="mt-4 grid grid-cols-5 gap-3 overflow-x-auto pb-3 max-2xl:grid-cols-[repeat(5,minmax(235px,1fr))]">
           {lanes.map(([id, label]) => {
@@ -1145,6 +1209,13 @@ function ProjectWorkspace() {
                   className={drawerInput}
                 />
               </MiniField>
+              <MiniField label="Gatilho">
+                <select name="triggerType" className={drawerInput}>
+                  <option value="task_status_changed">Status da tarefa alterado</option>
+                  <option value="task_created">Tarefa criada</option>
+                  <option value="task_overdue">Tarefa atrasada</option>
+                </select>
+              </MiniField>
               <MiniField label="Quando a tarefa mudar para">
                 <select name="conditionValue" className={drawerInput}>
                   <option value="todo">A fazer</option>
@@ -1174,6 +1245,8 @@ function ProjectWorkspace() {
                   <option value="set_task_priority">
                     Alterar prioridade da tarefa
                   </option>
+                  <option value="assign_project_owner">Atribuir ao responsável do projeto</option>
+                  <option value="create_followup_task">Criar tarefa de acompanhamento</option>
                 </select>
               </MiniField>
               {automationAction === "set_project_health" && (
@@ -1196,6 +1269,9 @@ function ProjectWorkspace() {
                   </select>
                 </MiniField>
               )}
+              {automationAction === "create_followup_task" && (
+                <MiniField label="Nome da nova tarefa"><input name="actionValue" required className={drawerInput}/></MiniField>
+              )}
               <button
                 disabled={busy === "automation"}
                 className="h-8 rounded-lg border-0 bg-[#062a63] text-[9px] font-bold text-white"
@@ -1204,6 +1280,7 @@ function ProjectWorkspace() {
               </button>
             </div>
           </form>
+          <section className="lg:col-span-2 rounded-xl border border-[#dce4ed] bg-white p-4"><h3 className="text-[11px] font-extrabold text-[#294b6d]">Histórico de execuções</h3><div className="mt-3 grid gap-2">{automationRuns.map(run=><div key={run.id} className="grid grid-cols-[1fr_140px] gap-3 border-t border-[#edf0f4] pt-2 text-[8px] text-[#60748a]"><span><b>{run.rule_name??"Regra removida"}</b>{run.task_name?` · ${run.task_name}`:""}</span><span className="text-right">{new Date(run.created_at).toLocaleString("pt-BR")}</span></div>)}{!automationRuns.length&&<p className="text-[8px] text-[#8290a0]">Nenhuma execução registrada.</p>}</div></section>
         </section>
       )}
       {view === "baselines" && (
@@ -1736,6 +1813,11 @@ function ProjectWorkspace() {
               </button>
             </header>
             <div className="grid gap-4 p-5">
+              <div className="flex flex-wrap gap-2">
+                <button disabled={busy === "task-timer"} onClick={async()=>{setBusy("task-timer");await taskTimer({data:{taskId:selected.id}});await router.invalidate();setBusy("")}} className="rounded-lg border border-[#cfd9e5] bg-white px-3 py-2 text-[9px] font-bold text-[#315574]">▶ Iniciar/parar cronômetro</button>
+                <button disabled={busy === "duplicate-task"} onClick={async()=>{setBusy("duplicate-task");await duplicateTask({data:{id:selected.id}});await router.invalidate();setBusy("")}} className="rounded-lg border border-[#cfd9e5] bg-white px-3 py-2 text-[9px] font-bold text-[#315574]">Duplicar</button>
+                <button disabled={busy === "archive-task"} onClick={async()=>{if(!confirm("Arquivar esta tarefa?"))return;setBusy("archive-task");await archiveTask({data:{id:selected.id}});setSelected(null);await router.invalidate();setBusy("")}} className="rounded-lg border border-[#e2c7c4] bg-white px-3 py-2 text-[9px] font-bold text-[#a04435]">Arquivar</button>
+              </div>
               <section className="grid grid-cols-2 gap-3">
                 <Info label="Status" value={taskStatus(selected.status)} />
                 <Info label="Prioridade" value={priority(selected.priority)} />
@@ -1748,6 +1830,19 @@ function ProjectWorkspace() {
                   value={`${selected.actual_hours}h / ${selected.planned_hours}h`}
                 />
               </section>
+              <details className="rounded-xl border border-[#dce4ed] bg-white">
+                <summary className="cursor-pointer list-none px-4 py-3 text-[10px] font-extrabold text-[#315574]">Organização, lembrete e recorrência</summary>
+                <form onSubmit={submitTaskOrganization} className="grid gap-3 border-t border-[#e4e9ef] p-4">
+                  <div className="grid grid-cols-2 gap-2">
+                    <MiniField label="Marco / fase"><select name="phaseId" defaultValue={selected.phase_id??""} className={drawerInput}><option value="">Sem marco</option>{phases.map(p=><option key={p.id} value={p.id}>{p.code} · {p.name}</option>)}</select></MiniField>
+                    <MiniField label="Ordem"><input name="sequence" type="number" min="1" defaultValue={selected.sequence} className={drawerInput}/></MiniField>
+                    <MiniField label="Lembrete"><input name="reminderAt" type="datetime-local" defaultValue={selected.reminder_at?selected.reminder_at.slice(0,16):""} className={drawerInput}/></MiniField>
+                    <MiniField label="Recorrência"><select name="recurrenceRule" defaultValue={selected.recurrence_rule??""} className={drawerInput}><option value="">Não repetir</option><option value="daily">Diária</option><option value="weekly">Semanal</option><option value="monthly">Mensal</option></select></MiniField>
+                  </div>
+                  <MiniField label="Tags (separadas por vírgula)"><input name="tags" defaultValue={selected.tags?.join(", ")??""} className={drawerInput}/></MiniField>
+                  <button disabled={busy==="organize-task"} className="h-8 rounded-lg border-0 bg-[#062a63] text-[9px] font-bold text-white">{busy==="organize-task"?"Salvando…":"Salvar organização"}</button>
+                </form>
+              </details>
               <details className="rounded-xl border border-[#dce4ed] bg-white">
                 <summary className="cursor-pointer list-none px-4 py-3 text-[10px] font-extrabold text-[#315574]">
                   Editar detalhes da tarefa
@@ -1967,12 +2062,16 @@ function ProjectWorkspace() {
                 checklist={checklist.filter(
                   (item) => item.task_id === selected.id,
                 )}
+                members={members}
+                followers={followers.filter(item=>item.task_id===selected.id)}
+                currentUserId={user?.id??""}
                 busy={busy}
                 onComment={submitComment}
                 onTime={submitTime}
                 onDependency={submitDependency}
                 onChecklist={submitChecklist}
                 onToggleChecklist={toggleCheck}
+                onToggleFollow={async(follow)=>{await toggleFollower({data:{taskId:selected.id,follow}});await router.invalidate()}}
               />
             </div>
           </aside>
@@ -1988,12 +2087,16 @@ function TaskCollaboration({
   timeLogs,
   dependencies,
   checklist,
+  members,
+  followers,
+  currentUserId,
   busy,
   onComment,
   onTime,
   onDependency,
   onChecklist,
   onToggleChecklist,
+  onToggleFollow,
 }: {
   task: ExecutionTask;
   tasks: ExecutionTask[];
@@ -2003,6 +2106,7 @@ function TaskCollaboration({
     body: string;
     created_at: string;
     author_name: string | null;
+    mentions?:Array<{id:string;name:string}>;
   }>;
   timeLogs: Array<{
     id: string;
@@ -2027,12 +2131,16 @@ function TaskCollaboration({
     completed: boolean;
     sequence: number;
   }>;
+  members:Array<{user_id:string;name:string}>;
+  followers:Array<{user_id:string;name:string}>;
+  currentUserId:string;
   busy: string;
   onComment: (event: FormEvent<HTMLFormElement>) => void;
   onTime: (event: FormEvent<HTMLFormElement>) => void;
   onDependency: (event: FormEvent<HTMLFormElement>) => void;
   onChecklist: (event: FormEvent<HTMLFormElement>) => void;
   onToggleChecklist: (id: string, completed: boolean) => void;
+  onToggleFollow:(follow:boolean)=>void;
 }) {
   const predecessors = dependencies.filter(
     (item) => item.successor_task_id === task.id,
@@ -2200,9 +2308,7 @@ function TaskCollaboration({
         </div>
       </section>
       <section className="border-t border-[#e3e8ee] pt-4">
-        <h3 className="mb-3 text-[10px] font-extrabold text-[#315574]">
-          Comentários
-        </h3>
+        <div className="mb-3 flex items-center justify-between"><div><h3 className="text-[10px] font-extrabold text-[#315574]">Comentários</h3><p className="mt-1 text-[7px] text-[#8290a0]">{followers.length} seguidores</p></div><button type="button" onClick={()=>onToggleFollow(!followers.some(x=>x.user_id===currentUserId))} className="rounded-lg border border-[#d7e0e9] bg-white px-3 py-2 text-[8px] font-bold text-[#315574]">{followers.some(x=>x.user_id===currentUserId)?"Deixar de seguir":"Seguir tarefa"}</button></div>
         <form onSubmit={onComment}>
           <textarea
             required
@@ -2211,6 +2317,7 @@ function TaskCollaboration({
             placeholder="Escreva uma atualização, decisão ou impedimento…"
             className={drawerInput}
           />
+          <div className="mt-2 grid grid-cols-2 gap-2"><label><span className="mb-1 block text-[8px] font-bold text-[#60748a]">Mencionar usuários</span><select name="mentions" multiple className={drawerInput+" min-h-20"}>{members.map(member=><option key={member.user_id} value={member.user_id}>@{member.name}</option>)}</select></label><label className="flex items-center gap-2 rounded-lg border border-[#d7e0e9] p-3 text-[8px] text-[#60748a]"><input type="checkbox" name="notifyAll"/>Notificar todos do projeto</label></div>
           <button
             disabled={busy === "comment"}
             className="mt-2 rounded-lg border-0 bg-[#123f78] px-3 py-2 text-[9px] font-bold text-white"
@@ -2237,6 +2344,7 @@ function TaskCollaboration({
                 <p className="mt-2 whitespace-pre-wrap text-[9px] leading-5 text-[#52667d]">
                   {item.body}
                 </p>
+                {(item.mentions?.length??0)>0&&<p className="mt-2 text-[7px] font-bold text-[#52769a]">{item.mentions?.map(x=>`@${x.name}`).join(" · ")}</p>}
               </article>
             ))}
         </div>
