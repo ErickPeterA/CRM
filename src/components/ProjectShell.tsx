@@ -7,6 +7,7 @@ import {
 import { useServerFn } from "@tanstack/react-start";
 import type { ReactNode } from "react";
 import { logout } from "../lib/auth.functions";
+import "./project-workspace.css";
 
 export function ProjectShell({
   children,
@@ -24,8 +25,8 @@ export function ProjectShell({
   const navigate = useNavigate();
   const router = useRouter();
   return (
-    <div className="min-h-screen bg-[#f4f6fa] text-[#172033] lg:grid lg:grid-cols-[250px_1fr]">
-      <aside className="fixed inset-y-0 left-0 z-20 flex w-[250px] flex-col bg-[#031b42] px-4 py-5 text-white max-lg:w-[76px] max-lg:px-3">
+    <div className="project-workspace min-h-screen bg-[#f4f6fa] text-[#172033] lg:grid lg:grid-cols-[260px_1fr]">
+      <aside className="fixed inset-y-0 left-0 z-20 flex w-[260px] flex-col overflow-y-auto bg-[#031b42] px-4 py-5 text-white max-lg:w-[76px] max-lg:px-3">
         <Link
           to="/"
           className="flex h-12 items-center gap-3 px-2 text-white no-underline"
@@ -117,13 +118,13 @@ export function ProjectShell({
           </button>
         </div>
       </aside>
-      <main className="min-h-screen lg:col-start-2 max-lg:ml-[76px]">
-        <header className="flex min-h-[88px] items-center justify-between border-b border-[#dfe4ec] bg-white px-[clamp(24px,4vw,54px)] py-4">
+      <main className="min-h-screen min-w-0 lg:col-start-2 max-lg:ml-[76px]">
+        <header className="flex min-h-[88px] flex-wrap items-center justify-between gap-3 border-b border-[#dfe4ec] bg-white/75 px-[clamp(22px,3.5vw,52px)] py-5">
           <div>
             <p className="mb-1 text-[8px] font-extrabold tracking-[1.5px] text-[#748399]">
               {eyebrow}
             </p>
-            <h1 className="text-[clamp(1.45rem,2.5vw,2rem)] font-bold tracking-[-.8px] text-[#062a63]">
+            <h1 className="m-0 text-[clamp(1.5rem,2.6vw,2rem)] font-bold tracking-[-1px] text-[#062a63]">
               {title}
             </h1>
           </div>
@@ -162,7 +163,7 @@ function Nav({
       to={to}
       activeOptions={{ exact: true }}
       activeProps={{ className: "bg-white/10 !text-white" }}
-      className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[11px] text-[#a6bad3] no-underline hover:bg-white/[.07] max-lg:justify-center"
+      className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs text-[#a6bad3] no-underline hover:bg-white/[.07] max-lg:justify-center"
     >
       <span className="w-4 text-center">{icon}</span>
       <span className="max-lg:hidden">{children}</span>

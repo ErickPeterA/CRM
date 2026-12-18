@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import "./project-workspace.css";
 
 type Fields = Record<string, string>;
 export type ExecutionTemplate = {
@@ -26,7 +27,7 @@ export function ExecutionTemplateView({
   );
   if (!template)
     return (
-      <section className="rounded-[22px] border border-dashed border-[#cfd9e5] bg-white p-12 text-center">
+      <section className="project-workspace rounded-[22px] border border-dashed border-[#cfd9e5] bg-white p-12 text-center">
         <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-[#eef3f8] text-xl text-[#527192]">
           ◇
         </span>
@@ -59,7 +60,7 @@ export function ExecutionTemplateView({
     "Variáveis que alteram esforço/prazo",
   ];
   return (
-    <div className="grid gap-4">
+    <div className="project-workspace grid gap-4">
       <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#c5d4e3] bg-white px-4 py-3 shadow-[0_4px_14px_rgba(4,37,88,.04)]">
         <span className="text-[10px] font-extrabold tracking-[.8px] text-[#173f6d]">EXECUÇÃO INTERNA</span>
         <span className="rounded-full bg-[#dfeaf5] px-2.5 py-1 text-[9px] font-extrabold text-[#315b84]">Versão {template.version}</span>

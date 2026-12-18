@@ -1,0 +1,49 @@
+.project-workspace {
+  --project-surface: #f8fafd;
+  --project-action-border: #d8e0ea;
+  font-size: var(--text-body);
+}
+
+/* Align the compact utility sizes used by existing project screens to the brand scale. */
+.project-workspace :is([class~="text-[7px]"], [class~="text-[8px]"], [class~="text-[9px]"]) {
+  font-size: var(--text-caption);
+}
+
+.project-workspace :is([class~="text-[10px]"], [class~="text-[11px]"]) {
+  font-size: var(--text-meta);
+}
+
+.project-workspace :is(h2, h3):is([class~="text-[14px]"], [class~="text-[15px]"], [class~="text-[16px]"]) {
+  font-size: var(--text-heading);
+  line-height: 1.35;
+}
+
+.project-workspace :is([class~="bg-[#062a63]"], [class~="bg-[#123f78]"]) {
+  background-color: var(--brand-blue);
+}
+
+.project-workspace :is([class~="bg-[#fafbfd]"], [class~="bg-[#fafbfe]"], [class~="bg-[#f7f9fc]"]) {
+  background-color: var(--project-surface);
+}
+
+.project-workspace :is(button, a)[class~="rounded-[10px]"]:is([class~="px-4"], [class~="px-5"]) {
+  min-height: 36px;
+  font-size: var(--text-meta);
+}
+
+.project-workspace :is(button, a)[class~="rounded-[10px]"][class~="bg-white"] {
+  border-color: var(--project-action-border);
+}
+
+.project-workspace button[class~="rounded-md"][class~="px-2"] {
+  min-height: 30px;
+}
+
+.project-workspace :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea)[class~="border"] {
+  border-color: var(--project-action-border);
+}
+
+.project-workspace :is(input, select, textarea, button, a):focus-visible {
+  outline: 2px solid #507caf;
+  outline-offset: 2px;
+}

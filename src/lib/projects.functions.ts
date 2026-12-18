@@ -1782,9 +1782,12 @@ export const addTaskComment = createServerFn({ method: "POST" })
         `insert into execution_task_comments(task_id,author_user_id,body,parent_comment_id) values($1,$2,$3,$4) returning id`,
         [data.taskId, actor.id, data.body,data.parentCommentId??null],
       )).rows[0];
-      const allowed=(await client.query<{id:string}>(`select distinct u.id from users u join execution_project_members m on m.user_id=u.id where m.project_id=$1 and u.id=any($2::uuid[])`,[task.project_id,data.mentionUserIds])).rows.map(x=>x.id);
+      const allowed=(await client.query<{id:string}>(`select id from users where status='active' and deactivated_at is null and id=any($1::uuid[])`,[data.mentionUserIds])).rows.map(x=>x.id);
       for(const userId of allowed)await client.query("insert into execution_task_comment_mentions(comment_id,user_id) values($1,$2) on conflict do nothing",[comment.id,userId]);
-      const recipients=(await client.query<{id:string}>(`select distinct user_id as id from execution_task_followers where task_id=$1 union select unnest($2::uuid[])${data.notifyAll?" union select user_id from execution_project_members where project_id=$3":""}`,[data.taskId,allowed,task.project_id])).rows.map(x=>x.id).filter(id=>id!==actor.id);
+      const recipients=(await client.query<{id:string}>(`select user_id as id from execution_task_followers where task_id=$1
+        union select unnest($2::uuid[])
+        union select user_id from execution_project_members where project_id=$3 and $4::boolean`,
+      [data.taskId,allowed,task.project_id,data.notifyAll])).rows.map(x=>x.id).filter(id=>id!==actor.id);
       for(const userId of recipients)await client.query(`insert into execution_project_notifications(project_id,user_id,task_id,kind,title,message,dedupe_key) values($1,$2,$3,'system','Novo comentário',left($4,300),$5) on conflict(user_id,dedupe_key) do nothing`,[task.project_id,userId,data.taskId,data.body,`comment:${comment.id}:${userId}`]);
       await client.query(
         `insert into execution_project_activity(project_id,task_id,actor_user_id,action,details) values($1,$2,$3,'comment.added',$4::jsonb)`,

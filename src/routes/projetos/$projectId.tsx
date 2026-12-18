@@ -6,6 +6,7 @@ import {
 } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { type FormEvent, useState } from "react";
+import { ProjectMentionInput } from "../../components/ProjectMentionInput";
 import { ProjectShell } from "../../components/ProjectShell";
 import { ProjectGantt } from "../../components/ProjectGantt";
 import {
@@ -231,10 +232,13 @@ function ProjectWorkspace() {
     const formData = new FormData(form);
     const body = String(formData.get("body"));
     setBusy("comment");
-    await comment({ data: { taskId: selected.id, body,mentionUserIds:formData.getAll("mentions").map(String),notifyAll:formData.get("notifyAll")==="on" } });
-    form.reset();
-    await router.invalidate();
-    setBusy("");
+    try {
+      await comment({ data: { taskId: selected.id, body,mentionUserIds:formData.getAll("mentions").map(String),notifyAll:formData.get("notifyAll")==="on" } });
+      form.reset();
+      await router.invalidate();
+    } finally {
+      setBusy("");
+    }
   }
   async function submitTime(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -2062,7 +2066,7 @@ function ProjectWorkspace() {
                 checklist={checklist.filter(
                   (item) => item.task_id === selected.id,
                 )}
-                members={members}
+                mentionUsers={options.users}
                 followers={followers.filter(item=>item.task_id===selected.id)}
                 currentUserId={user?.id??""}
                 busy={busy}
@@ -2087,7 +2091,7 @@ function TaskCollaboration({
   timeLogs,
   dependencies,
   checklist,
-  members,
+  mentionUsers,
   followers,
   currentUserId,
   busy,
@@ -2131,7 +2135,7 @@ function TaskCollaboration({
     completed: boolean;
     sequence: number;
   }>;
-  members:Array<{user_id:string;name:string}>;
+  mentionUsers: Array<{ id: string; name: string }>;
   followers:Array<{user_id:string;name:string}>;
   currentUserId:string;
   busy: string;
@@ -2310,14 +2314,8 @@ function TaskCollaboration({
       <section className="border-t border-[#e3e8ee] pt-4">
         <div className="mb-3 flex items-center justify-between"><div><h3 className="text-[10px] font-extrabold text-[#315574]">Comentários</h3><p className="mt-1 text-[7px] text-[#8290a0]">{followers.length} seguidores</p></div><button type="button" onClick={()=>onToggleFollow(!followers.some(x=>x.user_id===currentUserId))} className="rounded-lg border border-[#d7e0e9] bg-white px-3 py-2 text-[8px] font-bold text-[#315574]">{followers.some(x=>x.user_id===currentUserId)?"Deixar de seguir":"Seguir tarefa"}</button></div>
         <form onSubmit={onComment}>
-          <textarea
-            required
-            name="body"
-            rows={3}
-            placeholder="Escreva uma atualização, decisão ou impedimento…"
-            className={drawerInput}
-          />
-          <div className="mt-2 grid grid-cols-2 gap-2"><label><span className="mb-1 block text-[8px] font-bold text-[#60748a]">Mencionar usuários</span><select name="mentions" multiple className={drawerInput+" min-h-20"}>{members.map(member=><option key={member.user_id} value={member.user_id}>@{member.name}</option>)}</select></label><label className="flex items-center gap-2 rounded-lg border border-[#d7e0e9] p-3 text-[8px] text-[#60748a]"><input type="checkbox" name="notifyAll"/>Notificar todos do projeto</label></div>
+          <ProjectMentionInput key={task.id} users={mentionUsers} className={drawerInput} />
+          <label className="mt-2 flex items-center gap-2 text-xs text-[#60748a]"><input type="checkbox" name="notifyAll"/>Notificar todos do projeto</label>
           <button
             disabled={busy === "comment"}
             className="mt-2 rounded-lg border-0 bg-[#123f78] px-3 py-2 text-[9px] font-bold text-white"
