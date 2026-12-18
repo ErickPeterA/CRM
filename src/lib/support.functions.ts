@@ -1,8 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
-import { currentUser } from './auth.server'
 import { query, transaction } from './db.server'
-import { recordSupportEvent } from './support.server'
+import { recordSupportEvent, supportUser } from './support.server'
 import { supportFilters, supportMessage, supportPermission, supportUpdate, type supportPriorities, type supportStatuses, type supportTypes } from './support.schemas'
 
 type Ticket = {
@@ -10,14 +9,15 @@ type Ticket = {
   subject: string; description: string; type: keyof typeof supportTypes
   priority: keyof typeof supportPriorities; status: keyof typeof supportStatuses
   assigned_to: string | null; assignee: string | null; source_url: string | null
+  project_id: string | null; project_name: string | null; source_tab: string | null
   created_at: string; updated_at: string
 }
 type Event = { id: string; kind: 'created' | 'updated' | 'comment' | 'reply'; body: string | null
   actor: string | null; created_at: string; changes: { previousStatus?: Ticket['status']; status?: Ticket['status']; previousAssignee?: string | null; assignee?: string | null } }
 
 async function requireSupport() {
-  const user = await currentUser()
-  if (!user?.permissions.includes(supportPermission)) throw new Error('PERMISSION_DENIED')
+  const user = await supportUser()
+  if (!user) throw new Error('PERMISSION_DENIED')
   return user
 }
 
@@ -27,12 +27,12 @@ const devAccess = `u.status='active' and u.deactivated_at is null and exists (
     or exists (select 1 from user_roles ur join role_permissions rp on rp.role_id=ur.role_id where ur.user_id=u.id and rp.permission_id=p.id)
   )
 )`
-const ticketColumns = 't.id,t.source_system,t.requester_name,t.requester_email,t.subject,t.description,t.type,t.priority,t.status,t.assigned_to,u.name as assignee,t.source_url,t.created_at::text,t.updated_at::text'
+const ticketColumns = 't.id,t.source_system,t.requester_name,t.requester_email,t.subject,t.description,t.type,t.priority,t.status,t.assigned_to,u.name as assignee,t.source_url,t.project_id,t.project_name,t.source_tab,t.created_at::text,t.updated_at::text'
 
 export const listSupportTickets = createServerFn({ method: 'GET' }).validator(supportFilters).handler(async ({ data }) => {
   await requireSupport()
   const [tickets, systems] = await Promise.all([
-    query<Omit<Ticket, 'description' | 'requester_email' | 'source_url'>>(`
+    query<Omit<Ticket, 'description' | 'requester_email' | 'source_url' | 'project_id' | 'project_name' | 'source_tab'>>(`
       select t.id,t.source_system,t.requester_name,t.subject,t.type,t.priority,t.status,t.assigned_to,u.name as assignee,t.created_at::text,t.updated_at::text
       from support_tickets t left join users u on u.id=t.assigned_to
       where ($1::text is null or t.source_system=$1) and ($2::text is null or t.status=$2)
@@ -46,13 +46,14 @@ export const listSupportTickets = createServerFn({ method: 'GET' }).validator(su
 
 export const getSupportTicket = createServerFn({ method: 'GET' }).validator(z.uuid()).handler(async ({ data }) => {
   await requireSupport()
-  const [ticket, history, assignees] = await Promise.all([
+  const [ticket, history, assignees, attachment] = await Promise.all([
     query<Ticket>(`select ${ticketColumns} from support_tickets t left join users u on u.id=t.assigned_to where t.id=$1`, [data]),
     query<Event>(`select e.id::text,e.kind,e.body,e.changes,e.created_at::text,u.name as actor
       from support_ticket_events e left join users u on u.id=e.actor_id where e.ticket_id=$1 order by e.id`, [data]),
     query<{ id: string; name: string }>(`select u.id,u.name from users u where ${devAccess} order by u.name,u.id`, [supportPermission]),
+    query<{ original_name: string }>('select original_name from support_ticket_attachments where ticket_id=$1 and content_sha256 is not null', [data]),
   ])
-  return { ticket: ticket.rows[0] ?? null, history: history.rows, assignees: assignees.rows }
+  return { ticket: ticket.rows[0] ?? null, history: history.rows, assignees: assignees.rows, attachment: attachment.rows[0] ?? null }
 })
 
 export const updateSupportTicket = createServerFn({ method: 'POST' }).validator(supportUpdate).handler(async ({ data }) => {

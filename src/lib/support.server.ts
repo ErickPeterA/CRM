@@ -3,10 +3,16 @@ import { createHash, timingSafeEqual } from 'node:crypto'
 import type { PoolClient } from 'pg'
 import type { z } from 'zod'
 import { transaction } from './db.server'
-import { sourceSystemSchema, supportCreate } from './support.schemas'
+import { currentUser } from './auth.server'
+import { sourceSystemSchema, supportCreate, supportPermission } from './support.schemas'
 
 const digest = (value: string) => createHash('sha256').update(value).digest()
 const credentialPattern = /^[A-Za-z0-9._~-]{32,256}$/
+
+export async function supportUser() {
+  const user = await currentUser()
+  return user?.permissions.includes(supportPermission) ? user : null
+}
 
 export function authenticateSupportSystem(header: string | null, config = process.env.SUPPORT_SYSTEM_CREDENTIALS) {
   const token = /^Bearer ([A-Za-z0-9._~-]{32,256})$/i.exec(header ?? '')?.[1]
@@ -71,11 +77,11 @@ export function createSupportTicket(system: string, key: string, input: z.infer<
   const hash = digest(JSON.stringify(input)).toString('hex')
   return transaction(async client => {
     const inserted = (await client.query<{ id: string }>(`
-      insert into support_tickets(source_system,request_key,request_hash,requester_name,requester_email,subject,description,type,priority,source_url)
-      values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+      insert into support_tickets(source_system,request_key,request_hash,requester_name,requester_email,subject,description,type,priority,source_url,project_id,project_name,source_tab)
+      values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
       on conflict(source_system,request_key) do nothing returning id
     `, [system, key, hash, input.requesterName, input.requesterEmail, input.subject, input.description,
-      input.type, input.priority, input.sourceUrl ?? null])).rows[0]
+      input.type, input.priority, input.sourceUrl ?? null, input.projectId ?? null, input.projectName ?? null, input.sourceTab ?? null])).rows[0]
     if (inserted) {
       await recordSupportEvent(client, inserted.id, null, 'created', { sourceSystem: system })
       return { kind: 'created' as const, id: inserted.id }

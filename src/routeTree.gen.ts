@@ -58,6 +58,7 @@ import { Route as ApiInternalProjectsRemindersRouteImport } from './routes/api/i
 import { Route as ApiInternalSupportTicketsRouteImport } from './routes/api/internal/support/tickets'
 import { Route as ApiInternalSsoJourneyExchangeRouteImport } from './routes/api/internal/sso/journey/exchange'
 import { Route as ProcessosServicosServiceIdProdutosProductIdRouteImport } from './routes/processos/servicos/$serviceId_.produtos.$productId'
+import { Route as ApiInternalSupportTicketsTicketIdAttachmentRouteImport } from './routes/api/internal/support/tickets_.$ticketId.attachment'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -313,6 +314,12 @@ const ProcessosServicosServiceIdProdutosProductIdRoute =
     path: '/processos/servicos/$serviceId/produtos/$productId',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiInternalSupportTicketsTicketIdAttachmentRoute =
+  ApiInternalSupportTicketsTicketIdAttachmentRouteImport.update({
+    id: '/api/internal/support/tickets_/$ticketId/attachment',
+    path: '/api/internal/support/tickets/$ticketId/attachment',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -364,6 +371,7 @@ export interface FileRoutesByFullPath {
   '/api/internal/support/tickets': typeof ApiInternalSupportTicketsRoute
   '/api/internal/sso/journey/exchange': typeof ApiInternalSsoJourneyExchangeRoute
   '/processos/servicos/$serviceId/produtos/$productId': typeof ProcessosServicosServiceIdProdutosProductIdRoute
+  '/api/internal/support/tickets/$ticketId/attachment': typeof ApiInternalSupportTicketsTicketIdAttachmentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -415,6 +423,7 @@ export interface FileRoutesByTo {
   '/api/internal/support/tickets': typeof ApiInternalSupportTicketsRoute
   '/api/internal/sso/journey/exchange': typeof ApiInternalSsoJourneyExchangeRoute
   '/processos/servicos/$serviceId/produtos/$productId': typeof ProcessosServicosServiceIdProdutosProductIdRoute
+  '/api/internal/support/tickets/$ticketId/attachment': typeof ApiInternalSupportTicketsTicketIdAttachmentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -467,6 +476,7 @@ export interface FileRoutesById {
   '/api/internal/support/tickets': typeof ApiInternalSupportTicketsRoute
   '/api/internal/sso/journey/exchange': typeof ApiInternalSsoJourneyExchangeRoute
   '/processos/servicos/$serviceId_/produtos/$productId': typeof ProcessosServicosServiceIdProdutosProductIdRoute
+  '/api/internal/support/tickets_/$ticketId/attachment': typeof ApiInternalSupportTicketsTicketIdAttachmentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -520,6 +530,7 @@ export interface FileRouteTypes {
     | '/api/internal/support/tickets'
     | '/api/internal/sso/journey/exchange'
     | '/processos/servicos/$serviceId/produtos/$productId'
+    | '/api/internal/support/tickets/$ticketId/attachment'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -571,6 +582,7 @@ export interface FileRouteTypes {
     | '/api/internal/support/tickets'
     | '/api/internal/sso/journey/exchange'
     | '/processos/servicos/$serviceId/produtos/$productId'
+    | '/api/internal/support/tickets/$ticketId/attachment'
   id:
     | '__root__'
     | '/'
@@ -622,6 +634,7 @@ export interface FileRouteTypes {
     | '/api/internal/support/tickets'
     | '/api/internal/sso/journey/exchange'
     | '/processos/servicos/$serviceId_/produtos/$productId'
+    | '/api/internal/support/tickets_/$ticketId/attachment'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -672,6 +685,7 @@ export interface RootRouteChildren {
   ApiInternalSupportTicketsRoute: typeof ApiInternalSupportTicketsRoute
   ApiInternalSsoJourneyExchangeRoute: typeof ApiInternalSsoJourneyExchangeRoute
   ProcessosServicosServiceIdProdutosProductIdRoute: typeof ProcessosServicosServiceIdProdutosProductIdRoute
+  ApiInternalSupportTicketsTicketIdAttachmentRoute: typeof ApiInternalSupportTicketsTicketIdAttachmentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1019,6 +1033,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProcessosServicosServiceIdProdutosProductIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/internal/support/tickets_/$ticketId/attachment': {
+      id: '/api/internal/support/tickets_/$ticketId/attachment'
+      path: '/api/internal/support/tickets/$ticketId/attachment'
+      fullPath: '/api/internal/support/tickets/$ticketId/attachment'
+      preLoaderRoute: typeof ApiInternalSupportTicketsTicketIdAttachmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1093,6 +1114,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiInternalSsoJourneyExchangeRoute: ApiInternalSsoJourneyExchangeRoute,
   ProcessosServicosServiceIdProdutosProductIdRoute:
     ProcessosServicosServiceIdProdutosProductIdRoute,
+  ApiInternalSupportTicketsTicketIdAttachmentRoute:
+    ApiInternalSupportTicketsTicketIdAttachmentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

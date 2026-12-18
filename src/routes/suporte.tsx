@@ -83,13 +83,14 @@ function Options({ entries }: { entries: Record<string, string> }) {
 
 type Detail = Awaited<ReturnType<typeof getSupportTicket>>
 function TicketDetail({ detail }: { detail: Detail }) {
-  const { ticket, history, assignees } = detail
+  const { ticket, history, assignees, attachment } = detail
   const update = useServerFn(updateSupportTicket)
   const add = useServerFn(addSupportMessage)
   const router = useRouter()
   const [pending, setPending] = useState(false)
   const [message, setMessage] = useState('')
   if (!ticket) return null
+  const imagePath = `/api/internal/support/tickets/${ticket.id}/attachment`
 
   async function submit(event: FormEvent<HTMLFormElement>, action: 'update' | 'message') {
     event.preventDefault()
@@ -116,9 +117,27 @@ function TicketDetail({ detail }: { detail: Detail }) {
       <p className="text-xs font-semibold text-[#62738a]">{ticket.source_system} · {supportTypes[ticket.type]} · {supportPriorities[ticket.priority]}</p>
       <h2 className="mt-2 break-words text-2xl font-bold text-[#062a63]">{ticket.subject}</h2>
       <p className="mt-2 break-words text-sm">{ticket.requester_name} · {ticket.requester_email}</p>
+      <dl className="mt-4 grid gap-3 rounded-xl bg-[#f4f6fa] p-4 text-sm sm:grid-cols-3">
+        <div><dt className="text-xs font-bold text-[#62738a]">Sistema de origem</dt><dd>{ticket.source_system}</dd></div>
+        <div><dt className="text-xs font-bold text-[#62738a]">Projeto / empresa</dt><dd className="break-words">{ticket.project_name ?? ticket.project_id ?? 'Não informado'}</dd>
+          {ticket.project_name && ticket.project_id && <dd className="break-all text-xs text-[#62738a]">ID {ticket.project_id}</dd>}</div>
+        <div><dt className="text-xs font-bold text-[#62738a]">Aba / página</dt><dd className="break-words">{ticket.source_tab ?? 'Não informada'}</dd></div>
+      </dl>
       <p className="mt-1 break-all text-xs text-[#62738a]">ID {ticket.id} · Criado em {formatDate(ticket.created_at)} · Atualizado em {formatDate(ticket.updated_at)}</p>
       {ticket.source_url && <a className="mt-3 inline-block text-xs font-bold text-[#042558]" href={ticket.source_url} target="_blank" rel="noopener noreferrer">Abrir URL de origem ↗</a>}
-      <p className="mt-4 whitespace-pre-wrap break-words text-sm">{ticket.description}</p>
+      <h3 className="mt-4 text-sm font-bold text-[#062a63]">Descrição</h3>
+      <p className="mt-1 whitespace-pre-wrap break-words text-sm">{ticket.description}</p>
+      {attachment && <section className="mt-4 border-t border-[#e1e4ed] pt-4">
+        <h3 className="text-sm font-bold text-[#062a63]">Imagem anexada</h3>
+        <p className="mt-1 break-words text-xs text-[#62738a]">{attachment.original_name}</p>
+        <a href={imagePath} target="_blank" rel="noopener noreferrer" className="mt-2 block w-fit">
+          <img src={imagePath} loading="lazy" alt="Imagem anexada ao chamado" className="max-h-64 max-w-full rounded-xl border border-[#d8e0ea] object-contain" />
+        </a>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <a href={imagePath} target="_blank" rel="noopener noreferrer" className={button}>Visualizar imagem</a>
+          <a href={`${imagePath}?download=1`} className={button}>Baixar imagem</a>
+        </div>
+      </section>}
     </section>
     <form className={`${panel} flex flex-wrap items-end gap-3`} onSubmit={event => void submit(event, 'update')} key={ticket.updated_at}>
       <label className="grid gap-1 text-xs font-bold">Status<select name="status" defaultValue={ticket.status} className={field}><Options entries={supportStatuses} /></select></label>

@@ -14,6 +14,9 @@ export const supportCreate = z.strictObject({
   description: z.string().trim().min(3).max(10_000),
   type: z.enum(['problem', 'question', 'improvement']),
   priority: priority.default('normal'),
+  projectId: z.string().trim().min(1).max(160).optional(),
+  projectName: z.string().trim().min(1).max(200).optional(),
+  sourceTab: z.string().trim().min(1).max(160).optional(),
   sourceUrl: z.url({ protocol: /^https?$/ }).max(2048).refine(value => {
     const url = new URL(value)
     return !url.username && !url.password
