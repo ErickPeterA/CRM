@@ -1,6 +1,7 @@
 import { createFileRoute, Link, redirect, useNavigate, useRouter } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { logout } from '../lib/auth.functions'
+import { supportPermission } from '../lib/support.schemas'
 
 export const Route = createFileRoute('/')({
   beforeLoad: ({ context }) => {
@@ -17,6 +18,7 @@ const modules = [
   { name: 'Contratos', slug: 'contratos', permission: 'module.contratos', number: '03', description: 'Acompanhe documentos, vigências, valores e compromissos.', detail: 'Controle e conformidade', iconClass: 'bg-[#fff3db] text-[#9a6b20]', glowClass: 'bg-[#ebb750]', icon: <DocumentIcon /> },
   { name: 'Projetos e Execução', slug: 'projetos-execucao', permission: 'module.projetos', number: '04', description: 'Planeje iniciativas e acompanhe atividades, entregas e resultados em um só fluxo.', detail: 'Planejamento e operação', iconClass: 'bg-[#f1edfa] text-[#7857a5]', glowClass: 'bg-[#a383d9]', icon: <DeliveryIcon /> },
   { name: 'Configurações', slug: 'configuracoes', permission: 'admin.manage', number: '05', description: 'Crie logins, altere senhas e defina quais módulos cada pessoa pode acessar.', detail: 'Usuários e permissões', iconClass: 'bg-[#e8edf5] text-[#375b88]', glowClass: 'bg-[#6e94c4]', icon: <SettingsIcon /> },
+  { name: 'Suporte / Chamados', slug: 'suporte', permission: supportPermission, number: '06', description: 'Atenda problemas, dúvidas e melhorias dos sistemas da VG.', detail: 'Equipe DEV', iconClass: 'bg-[#edf2f9] text-[#375b88]', glowClass: 'bg-[#6e94c4]', icon: <DocumentIcon /> },
 ] as const
 
 function ModuleHub() {
@@ -25,7 +27,7 @@ function ModuleHub() {
   const router = useRouter()
   const logoutFn = useServerFn(logout)
   const firstName = user.name.split(' ')[0]
-  const availableModules = modules.filter((module) => user.permissions.includes(module.permission) || user.permissions.includes('admin.manage'))
+  const availableModules = modules.filter((module) => user.permissions.includes(module.permission) || (module.permission !== supportPermission && user.permissions.includes('admin.manage')))
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#f4f6fa] text-[#14231e]">
@@ -80,6 +82,7 @@ function ModuleHub() {
               <div className={`relative mt-6 flex items-center justify-between border-t pt-4 text-[10px] font-extrabold tracking-[.8px] uppercase ${featured ? 'border-white/15 text-[#d6e9e0]' : 'border-[#e6eae7]'}`}><span>Acessar módulo</span><b className="text-lg font-normal transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1">↗</b></div>
             </>
             if (module.slug === 'crm') return <Link key={module.slug} className={cardClass} to="/crm">{content}</Link>
+            if (module.slug === 'suporte') return <Link key={module.slug} className={cardClass} to="/suporte">{content}</Link>
             if (module.slug === 'processos') return <Link key={module.slug} className={cardClass} to="/processos">{content}</Link>
             if (module.slug === 'contratos') return <Link key={module.slug} className={cardClass} to="/contratos">{content}</Link>
             if (module.slug === 'configuracoes') return <Link key={module.slug} className={cardClass} to="/admin/usuarios">{content}</Link>

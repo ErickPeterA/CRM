@@ -6,6 +6,7 @@ import { query, transaction } from './db.server'
 import type { AdminUser, ClientRecord, ContactRecord, ProductRecord, TemplateActivity, TemplateDeliverable, TemplatePhase, TemplateVersion, UserSummary } from './domain.types'
 import { activitySchema, clientSchema, contactSchema, deliverableSchema, idSchema, phaseSchema, productSchema, templateItemDeleteSchema, userCreateSchema, userUpdateSchema } from './crm.schemas'
 import { hashPassword } from './password.server'
+import { supportPermission } from './support.schemas'
 
 type JsonObject = Record<string, unknown>
 const clientInput = clientSchema.extend({ id: z.uuid().optional() })
@@ -101,8 +102,32 @@ export const saveTemplateActivity=createServerFn({method:'POST'}).validator(acti
 export const saveTemplateDeliverable=createServerFn({method:'POST'}).validator(deliverableSchema).handler(async({data})=>{const actor=await requirePermission('catalog.write');return transaction(async client=>{await editableTemplate(client,data.productId);let id=data.id;if(id){await client.query('update product_template_deliverables set name=$1,description=$2,acceptance_criteria=$3,sequence=$4 where id=$5 and phase_id=$6',[data.name,data.description||null,data.acceptanceCriteria,data.sequence,id,data.phaseId]);await audit(client,actor.id,'product_template_deliverable',id,'updated',null,{name:data.name})}else{const created=await client.query<{id:string}>('insert into product_template_deliverables(phase_id,name,description,acceptance_criteria,sequence)values($1,$2,$3,$4,$5)returning id',[data.phaseId,data.name,data.description||null,data.acceptanceCriteria,data.sequence]);id=created.rows[0].id;await audit(client,actor.id,'product_template_deliverable',id,'created',null,{name:data.name})}return{id}})})
 export const deleteTemplateItem=createServerFn({method:'POST'}).validator(templateItemDeleteSchema).handler(async({data})=>{const actor=await requirePermission('catalog.write');await transaction(async client=>{await editableTemplate(client,data.productId);const table={phase:'product_template_phases',activity:'product_template_activities',deliverable:'product_template_deliverables'}[data.kind];await client.query(`delete from ${table} where id=$1`,[data.id]);await audit(client,actor.id,`product_template_${data.kind}`,data.id,'deleted',null,null)});return{ok:true}})
 
-const modulePermissions={processos:['module.processos','catalog.read','catalog.write'],crm:['module.crm','crm.read','crm.write','catalog.read','commercial.read','commercial.write'],contratos:['module.contratos','commercial.read','commercial.write'],projetos:['module.projetos','projects.read','projects.write','portfolio.read']} as const
+const modulePermissions={processos:['module.processos','catalog.read','catalog.write'],crm:['module.crm','crm.read','crm.write','catalog.read','commercial.read','commercial.write'],contratos:['module.contratos','commercial.read','commercial.write'],projetos:['module.projetos','projects.read','projects.write','portfolio.read'],suporte:['module.suporte']} as const
 const permissionsForModules=(modules:(keyof typeof modulePermissions)[])=>[...new Set(modules.flatMap(module=>modulePermissions[module]))]
+export const updateAdministratorSupport = createServerFn({ method: 'POST' })
+  .validator(z.object({ id: z.uuid(), enabled: z.boolean() }))
+  .handler(async ({ data }) => {
+    const actor = await requirePermission('admin.manage')
+    await transaction(async client => {
+      const administrator = await client.query(`
+        select u.id from users u where u.id=$1 and u.deactivated_at is null and exists (
+          select 1 from user_roles ur join roles r on r.id=ur.role_id
+          where ur.user_id=u.id and r.code='administrator'
+        ) for update
+      `, [data.id])
+      if (!administrator.rowCount) throw new Error('ADMINISTRATOR_NOT_FOUND')
+      const permission = (await client.query<{ id: string }>(
+        'select id from permissions where code=$1', [supportPermission],
+      )).rows[0]
+      if (!permission) throw new Error('SUPPORT_PERMISSION_NOT_CONFIGURED')
+      const changed = data.enabled
+        ? await client.query('insert into user_permissions(user_id,permission_id,granted_by) values($1,$2,$3) on conflict do nothing', [data.id, permission.id, actor.id])
+        : await client.query('delete from user_permissions where user_id=$1 and permission_id=$2', [data.id, permission.id])
+      if (changed.rowCount) await audit(client, actor.id, 'user', data.id, 'support_access_updated',
+        { enabled: !data.enabled }, { enabled: data.enabled, permission: supportPermission })
+    })
+    return { ok: true }
+  })
 async function replaceUserPermissions(client:PoolClient,userId:string,modules:(keyof typeof modulePermissions)[],actorId:string){const codes=permissionsForModules(modules);await client.query('delete from user_permissions where user_id=$1',[userId]);if(codes.length)await client.query('insert into user_permissions(user_id,permission_id,granted_by) select $1,p.id,$2 from permissions p where p.code=any($3::text[])',[userId,actorId,codes])}
 
 export const adminData=createServerFn({method:'GET'}).handler(async()=>{await requirePermission('admin.manage');const users=await query<AdminUser>(`select u.id,u.name,u.email::text,u.status,

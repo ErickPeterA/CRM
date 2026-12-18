@@ -14,6 +14,7 @@ import { Route as ContatosRouteImport } from './routes/contatos'
 import { Route as CrmRouteImport } from './routes/crm'
 import { Route as HealthRouteImport } from './routes/health'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as AdminPerfisRouteImport } from './routes/admin/perfis'
 import { Route as AdminUsuariosRouteImport } from './routes/admin/usuarios'
 import { Route as AssinarTokenRouteImport } from './routes/assinar.$token'
@@ -54,6 +55,7 @@ import { Route as ProcessosServicosServiceIdRouteImport } from './routes/process
 import { Route as ProdutosProductIdEditarRouteImport } from './routes/produtos/$productId/editar'
 import { Route as ApiInternalJourneyEventsRouteImport } from './routes/api/internal/journey/events'
 import { Route as ApiInternalProjectsRemindersRouteImport } from './routes/api/internal/projects/reminders'
+import { Route as ApiInternalSupportTicketsRouteImport } from './routes/api/internal/support/tickets'
 import { Route as ApiInternalSsoJourneyExchangeRouteImport } from './routes/api/internal/sso/journey/exchange'
 import { Route as ProcessosServicosServiceIdProdutosProductIdRouteImport } from './routes/processos/servicos/$serviceId_.produtos.$productId'
 
@@ -80,6 +82,11 @@ const HealthRoute = HealthRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuporteRoute = SuporteRouteImport.update({
+  id: '/suporte',
+  path: '/suporte',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminPerfisRoute = AdminPerfisRouteImport.update({
@@ -288,6 +295,12 @@ const ApiInternalProjectsRemindersRoute =
     path: '/api/internal/projects/reminders',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiInternalSupportTicketsRoute =
+  ApiInternalSupportTicketsRouteImport.update({
+    id: '/api/internal/support/tickets',
+    path: '/api/internal/support/tickets',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiInternalSsoJourneyExchangeRoute =
   ApiInternalSsoJourneyExchangeRouteImport.update({
     id: '/api/internal/sso/journey/exchange',
@@ -307,6 +320,7 @@ export interface FileRoutesByFullPath {
   '/crm': typeof CrmRoute
   '/health': typeof HealthRoute
   '/login': typeof LoginRoute
+  '/suporte': typeof SuporteRoute
   '/admin/perfis': typeof AdminPerfisRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/assinar/$token': typeof AssinarTokenRoute
@@ -347,6 +361,7 @@ export interface FileRoutesByFullPath {
   '/processos/servicos/': typeof ProcessosServicosIndexRoute
   '/api/internal/journey/events': typeof ApiInternalJourneyEventsRoute
   '/api/internal/projects/reminders': typeof ApiInternalProjectsRemindersRoute
+  '/api/internal/support/tickets': typeof ApiInternalSupportTicketsRoute
   '/api/internal/sso/journey/exchange': typeof ApiInternalSsoJourneyExchangeRoute
   '/processos/servicos/$serviceId/produtos/$productId': typeof ProcessosServicosServiceIdProdutosProductIdRoute
 }
@@ -356,6 +371,7 @@ export interface FileRoutesByTo {
   '/crm': typeof CrmRoute
   '/health': typeof HealthRoute
   '/login': typeof LoginRoute
+  '/suporte': typeof SuporteRoute
   '/admin/perfis': typeof AdminPerfisRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/assinar/$token': typeof AssinarTokenRoute
@@ -396,6 +412,7 @@ export interface FileRoutesByTo {
   '/processos/servicos': typeof ProcessosServicosIndexRoute
   '/api/internal/journey/events': typeof ApiInternalJourneyEventsRoute
   '/api/internal/projects/reminders': typeof ApiInternalProjectsRemindersRoute
+  '/api/internal/support/tickets': typeof ApiInternalSupportTicketsRoute
   '/api/internal/sso/journey/exchange': typeof ApiInternalSsoJourneyExchangeRoute
   '/processos/servicos/$serviceId/produtos/$productId': typeof ProcessosServicosServiceIdProdutosProductIdRoute
 }
@@ -406,6 +423,7 @@ export interface FileRoutesById {
   '/crm': typeof CrmRoute
   '/health': typeof HealthRoute
   '/login': typeof LoginRoute
+  '/suporte': typeof SuporteRoute
   '/admin/perfis': typeof AdminPerfisRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/assinar/$token': typeof AssinarTokenRoute
@@ -446,6 +464,7 @@ export interface FileRoutesById {
   '/processos/servicos/': typeof ProcessosServicosIndexRoute
   '/api/internal/journey/events': typeof ApiInternalJourneyEventsRoute
   '/api/internal/projects/reminders': typeof ApiInternalProjectsRemindersRoute
+  '/api/internal/support/tickets': typeof ApiInternalSupportTicketsRoute
   '/api/internal/sso/journey/exchange': typeof ApiInternalSsoJourneyExchangeRoute
   '/processos/servicos/$serviceId_/produtos/$productId': typeof ProcessosServicosServiceIdProdutosProductIdRoute
 }
@@ -457,6 +476,7 @@ export interface FileRouteTypes {
     | '/crm'
     | '/health'
     | '/login'
+    | '/suporte'
     | '/admin/perfis'
     | '/admin/usuarios'
     | '/assinar/$token'
@@ -497,6 +517,7 @@ export interface FileRouteTypes {
     | '/processos/servicos/'
     | '/api/internal/journey/events'
     | '/api/internal/projects/reminders'
+    | '/api/internal/support/tickets'
     | '/api/internal/sso/journey/exchange'
     | '/processos/servicos/$serviceId/produtos/$productId'
   fileRoutesByTo: FileRoutesByTo
@@ -506,6 +527,7 @@ export interface FileRouteTypes {
     | '/crm'
     | '/health'
     | '/login'
+    | '/suporte'
     | '/admin/perfis'
     | '/admin/usuarios'
     | '/assinar/$token'
@@ -546,6 +568,7 @@ export interface FileRouteTypes {
     | '/processos/servicos'
     | '/api/internal/journey/events'
     | '/api/internal/projects/reminders'
+    | '/api/internal/support/tickets'
     | '/api/internal/sso/journey/exchange'
     | '/processos/servicos/$serviceId/produtos/$productId'
   id:
@@ -555,6 +578,7 @@ export interface FileRouteTypes {
     | '/crm'
     | '/health'
     | '/login'
+    | '/suporte'
     | '/admin/perfis'
     | '/admin/usuarios'
     | '/assinar/$token'
@@ -595,6 +619,7 @@ export interface FileRouteTypes {
     | '/processos/servicos/'
     | '/api/internal/journey/events'
     | '/api/internal/projects/reminders'
+    | '/api/internal/support/tickets'
     | '/api/internal/sso/journey/exchange'
     | '/processos/servicos/$serviceId_/produtos/$productId'
   fileRoutesById: FileRoutesById
@@ -605,6 +630,7 @@ export interface RootRouteChildren {
   CrmRoute: typeof CrmRoute
   HealthRoute: typeof HealthRoute
   LoginRoute: typeof LoginRoute
+  SuporteRoute: typeof SuporteRoute
   AdminPerfisRoute: typeof AdminPerfisRoute
   AdminUsuariosRoute: typeof AdminUsuariosRoute
   AssinarTokenRoute: typeof AssinarTokenRoute
@@ -643,6 +669,7 @@ export interface RootRouteChildren {
   ProcessosServicosIndexRoute: typeof ProcessosServicosIndexRoute
   ApiInternalJourneyEventsRoute: typeof ApiInternalJourneyEventsRoute
   ApiInternalProjectsRemindersRoute: typeof ApiInternalProjectsRemindersRoute
+  ApiInternalSupportTicketsRoute: typeof ApiInternalSupportTicketsRoute
   ApiInternalSsoJourneyExchangeRoute: typeof ApiInternalSsoJourneyExchangeRoute
   ProcessosServicosServiceIdProdutosProductIdRoute: typeof ProcessosServicosServiceIdProdutosProductIdRoute
 }
@@ -682,6 +709,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/suporte': {
+      id: '/suporte'
+      path: '/suporte'
+      fullPath: '/suporte'
+      preLoaderRoute: typeof SuporteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/perfis': {
@@ -964,6 +998,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiInternalProjectsRemindersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/internal/support/tickets': {
+      id: '/api/internal/support/tickets'
+      path: '/api/internal/support/tickets'
+      fullPath: '/api/internal/support/tickets'
+      preLoaderRoute: typeof ApiInternalSupportTicketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/internal/sso/journey/exchange': {
       id: '/api/internal/sso/journey/exchange'
       path: '/api/internal/sso/journey/exchange'
@@ -1009,6 +1050,7 @@ const rootRouteChildren: RootRouteChildren = {
   CrmRoute: CrmRoute,
   HealthRoute: HealthRoute,
   LoginRoute: LoginRoute,
+  SuporteRoute: SuporteRoute,
   AdminPerfisRoute: AdminPerfisRoute,
   AdminUsuariosRoute: AdminUsuariosRoute,
   AssinarTokenRoute: AssinarTokenRoute,
@@ -1047,6 +1089,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProcessosServicosIndexRoute: ProcessosServicosIndexRoute,
   ApiInternalJourneyEventsRoute: ApiInternalJourneyEventsRoute,
   ApiInternalProjectsRemindersRoute: ApiInternalProjectsRemindersRoute,
+  ApiInternalSupportTicketsRoute: ApiInternalSupportTicketsRoute,
   ApiInternalSsoJourneyExchangeRoute: ApiInternalSsoJourneyExchangeRoute,
   ProcessosServicosServiceIdProdutosProductIdRoute:
     ProcessosServicosServiceIdProdutosProductIdRoute,
