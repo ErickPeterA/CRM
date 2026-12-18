@@ -1,8 +1,7 @@
 import '@tanstack/react-start/server-only'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { query, transaction } from './db.server'
-import { snapshotServices } from './proposal-catalog'
-import type { ContractRecord, ProposalRecord } from './domain.types'
+import type { ContractRecord, ContractService, ProposalRecord } from './domain.types'
 import type { SessionUser } from './auth.server'
 
 const contractColumns = `c.id,c.contract_number,c.proposal_id,c.opportunity_id,c.status,c.client_company,c.client_contact,c.client_email::text,c.client_phone,c.services,c.total,c.payment_terms,c.notes,c.document_hash,c.signature_expires_at::text,c.signer_name,c.signer_email::text,c.signature_evidence,c.sent_at::text,c.signed_at::text,c.signed_document_name,c.signed_document_mime,c.signed_document_uploaded_at::text,(c.signed_document_data is not null) has_signed_document,c.created_at::text,c.updated_at::text`
@@ -25,7 +24,13 @@ export async function createContractRecord(proposalId: string, actor: SessionUse
     const proposal = (await client.query<ProposalRecord & { opportunity_company: string }>(`select p.*,o.company opportunity_company from commercial_proposals p join commercial_opportunities o on o.id=p.opportunity_id where p.id=$1 for update`, [proposalId])).rows[0]
     if (!proposal) throw new Error('NOT_FOUND')
     if (proposal.status !== 'accepted') throw new Error('PROPOSAL_NOT_ACCEPTED')
-    const services = snapshotServices(proposal.service_ids)
+    const selectedIds = proposal.service_ids.filter((id) => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))
+    const services = selectedIds.length ? (await client.query<ContractService>(`
+      select s.id,s.code,s.name,s.vertical as category,s.description,0::numeric as price
+      from unnest($1::uuid[]) with ordinality selected(id,position)
+      join portfolio_services s on s.id=selected.id and s.archived_at is null
+      order by selected.position
+    `, [selectedIds])).rows.map((service) => ({ ...service, price: Number(service.price) })) : []
     if (!services.length) throw new Error('EMPTY_SCOPE')
     const id = randomUUID()
     const contractNumber = `CTR-${new Date().getFullYear()}-${id.slice(0, 8).toUpperCase()}`

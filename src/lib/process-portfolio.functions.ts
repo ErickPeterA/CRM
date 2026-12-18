@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
-import type { PortfolioServiceRecord } from './domain.types'
+import type { PortfolioServiceRecord, ProposalServiceRecord } from './domain.types'
 import { requirePermission } from './auth.server'
 import { query, transaction } from './db.server'
 
@@ -70,6 +70,16 @@ export const listPortfolioServices = createServerFn({ method: 'GET' }).handler(a
     where s.archived_at is null
     group by s.id
     order by s.vertical,s.code
+  `)).rows
+})
+
+export const listProposalServices = createServerFn({ method: 'GET' }).handler(async () => {
+  await requirePermission('catalog.read')
+  return (await query<ProposalServiceRecord>(`
+    select id,code,name,vertical,description
+    from portfolio_services
+    where archived_at is null and status='active'
+    order by vertical,code
   `)).rows
 })
 

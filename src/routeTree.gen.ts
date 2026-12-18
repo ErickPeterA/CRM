@@ -24,6 +24,7 @@ import { Route as ContratosIndexRouteImport } from './routes/contratos/index'
 import { Route as ContratosContractIdRouteImport } from './routes/contratos/$contractId'
 import { Route as CrmOpportunityIdRouteImport } from './routes/crm_.$opportunityId'
 import { Route as CrmArquivadosRouteImport } from './routes/crm_.arquivados'
+import { Route as CrmConstrutorRouteImport } from './routes/crm_.construtor'
 import { Route as ModulosModuleRouteImport } from './routes/modulos.$module'
 import { Route as ProcessosIndexRouteImport } from './routes/processos/index'
 import { Route as ProcessosCadastroRouteImport } from './routes/processos/cadastro'
@@ -129,6 +130,11 @@ const CrmOpportunityIdRoute = CrmOpportunityIdRouteImport.update({
 const CrmArquivadosRoute = CrmArquivadosRouteImport.update({
   id: '/crm_/arquivados',
   path: '/crm/arquivados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CrmConstrutorRoute = CrmConstrutorRouteImport.update({
+  id: '/crm_/construtor',
+  path: '/crm/construtor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ModulosModuleRoute = ModulosModuleRouteImport.update({
@@ -309,6 +315,7 @@ export interface FileRoutesByFullPath {
   '/contratos/$contractId': typeof ContratosContractIdRoute
   '/crm/$opportunityId': typeof CrmOpportunityIdRoute
   '/crm/arquivados': typeof CrmArquivadosRoute
+  '/crm/construtor': typeof CrmConstrutorRoute
   '/modulos/$module': typeof ModulosModuleRoute
   '/processos/cadastro': typeof ProcessosCadastroRoute
   '/processos/templates-comerciais': typeof ProcessosTemplatesComerciaisRoute
@@ -357,6 +364,7 @@ export interface FileRoutesByTo {
   '/contratos/$contractId': typeof ContratosContractIdRoute
   '/crm/$opportunityId': typeof CrmOpportunityIdRoute
   '/crm/arquivados': typeof CrmArquivadosRoute
+  '/crm/construtor': typeof CrmConstrutorRoute
   '/modulos/$module': typeof ModulosModuleRoute
   '/processos/cadastro': typeof ProcessosCadastroRoute
   '/processos/templates-comerciais': typeof ProcessosTemplatesComerciaisRoute
@@ -406,6 +414,7 @@ export interface FileRoutesById {
   '/contratos/$contractId': typeof ContratosContractIdRoute
   '/crm_/$opportunityId': typeof CrmOpportunityIdRoute
   '/crm_/arquivados': typeof CrmArquivadosRoute
+  '/crm_/construtor': typeof CrmConstrutorRoute
   '/modulos/$module': typeof ModulosModuleRoute
   '/processos/cadastro': typeof ProcessosCadastroRoute
   '/processos/templates-comerciais': typeof ProcessosTemplatesComerciaisRoute
@@ -456,6 +465,7 @@ export interface FileRouteTypes {
     | '/contratos/$contractId'
     | '/crm/$opportunityId'
     | '/crm/arquivados'
+    | '/crm/construtor'
     | '/modulos/$module'
     | '/processos/cadastro'
     | '/processos/templates-comerciais'
@@ -504,6 +514,7 @@ export interface FileRouteTypes {
     | '/contratos/$contractId'
     | '/crm/$opportunityId'
     | '/crm/arquivados'
+    | '/crm/construtor'
     | '/modulos/$module'
     | '/processos/cadastro'
     | '/processos/templates-comerciais'
@@ -552,6 +563,7 @@ export interface FileRouteTypes {
     | '/contratos/$contractId'
     | '/crm_/$opportunityId'
     | '/crm_/arquivados'
+    | '/crm_/construtor'
     | '/modulos/$module'
     | '/processos/cadastro'
     | '/processos/templates-comerciais'
@@ -601,6 +613,7 @@ export interface RootRouteChildren {
   ContratosContractIdRoute: typeof ContratosContractIdRoute
   CrmOpportunityIdRoute: typeof CrmOpportunityIdRoute
   CrmArquivadosRoute: typeof CrmArquivadosRoute
+  CrmConstrutorRoute: typeof CrmConstrutorRoute
   ModulosModuleRoute: typeof ModulosModuleRoute
   ProcessosCadastroRoute: typeof ProcessosCadastroRoute
   ProcessosTemplatesComerciaisRoute: typeof ProcessosTemplatesComerciaisRoute
@@ -739,6 +752,13 @@ declare module '@tanstack/react-router' {
       path: '/crm/arquivados'
       fullPath: '/crm/arquivados'
       preLoaderRoute: typeof CrmArquivadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crm_/construtor': {
+      id: '/crm_/construtor'
+      path: '/crm/construtor'
+      fullPath: '/crm/construtor'
+      preLoaderRoute: typeof CrmConstrutorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/modulos/$module': {
@@ -997,6 +1017,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContratosContractIdRoute: ContratosContractIdRoute,
   CrmOpportunityIdRoute: CrmOpportunityIdRoute,
   CrmArquivadosRoute: CrmArquivadosRoute,
+  CrmConstrutorRoute: CrmConstrutorRoute,
   ModulosModuleRoute: ModulosModuleRoute,
   ProcessosCadastroRoute: ProcessosCadastroRoute,
   ProcessosTemplatesComerciaisRoute: ProcessosTemplatesComerciaisRoute,

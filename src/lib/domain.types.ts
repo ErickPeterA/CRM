@@ -14,6 +14,7 @@ export type PortfolioProductRecord = {
   conclusion_criteria:string; prospecting_questions:string[]; updated_at?:string; has_execution_template?:boolean
 }
 export type PortfolioServiceRecord = { id:string; code:string; name:string; vertical:string; role:string|null; description:string; notes:string|null; status:'draft'|'active'|'inactive'; updated_at?:string; products:PortfolioProductRecord[] }
+export type ProposalServiceRecord = Pick<PortfolioServiceRecord, 'id'|'code'|'name'|'vertical'|'description'>
 export type TemplateVersion = { id:string; product_id:string; version:number; status:'draft'|'published'|'retired'; acceptance_criteria:string|null; checklist:string[]; indicators:string[] }
 export type TemplateActivity = { id:string; phase_id:string; name:string; description:string|null; sequence:number; estimated_hours:string|null; estimated_duration_days:number|null; responsible_profile:string|null }
 export type TemplateDeliverable = { id:string; phase_id:string; name:string; description:string|null; acceptance_criteria:string; sequence:number }

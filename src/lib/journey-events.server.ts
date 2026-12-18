@@ -18,7 +18,11 @@ const identified=z.object({
   state:z.string().trim().regex(/^[A-Za-z]{2}$/).transform(value=>value.toUpperCase()).optional(),
 }).strict()
 const schema=z.discriminatedUnion('event_type',[
-  base.extend({event_type:z.literal('journey.created'),journey:journey.extend({expires_at:z.string().datetime({offset:true}).nullable().optional()})}),
+  base.extend({event_type:z.literal('journey.created'),journey:journey.extend({
+    expires_at:z.string().datetime({offset:true}).nullable().optional(),
+    contact_name:z.string().trim().max(160).nullish(),
+    client_name:z.string().trim().max(200).nullish(),
+  })}),
   base.extend({event_type:z.literal('journey.shared'),journey}),
   base.extend({event_type:z.literal('journey.started'),journey}),
   base.extend({event_type:z.literal('journey.identified'),journey,identification:identified}),
@@ -71,7 +75,8 @@ async function processCreated(event:Extract<JourneyEvent,{event_type:'journey.cr
   const existing=(await client.query<Instance>(`select ${cols} from journey_instances where external_journey_id=$1`,[event.journey.id])).rows[0]
   if(existing)return reply(existing,true)
   if(!(await receipt(client,event)))throw Error('EVENT_ID_CONFLICT')
-  const opportunity=(await client.query<{id:string}>("insert into commercial_opportunities(company,contact,area,stage,estimated_value,owner_name,created_by) values($1,$2,$3,'entrada',0,$4,null) returning id",['Aguardando identificação','Jornada do Empreendedor','Estratégia','Integração Jornada'])).rows[0]
+  const inviteName=event.journey.contact_name || event.journey.client_name
+  const opportunity=(await client.query<{id:string}>("insert into commercial_opportunities(company,contact,area,stage,estimated_value,owner_name,created_by) values($1,$2,$3,'entrada',0,$4,null) returning id",[inviteName || 'Jornada do Empreendedor',event.journey.contact_name || 'Jornada do Empreendedor','Estratégia','Integração Jornada'])).rows[0]
   const instance=(await client.query<Instance>(`insert into journey_instances(external_journey_id,opportunity_id,status,expires_at,last_event_at) values($1,$2,'generated',$3,$4) returning ${cols}`,[event.journey.id,opportunity.id,event.journey.expires_at?new Date(event.journey.expires_at):null,new Date(event.occurred_at)])).rows[0]
   await audit(client,instance.opportunity_id,'created_from_journey',event,{stage:'entrada'})
   return reply(instance,false)

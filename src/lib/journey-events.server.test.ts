@@ -5,6 +5,10 @@ const eventId='123e4567-e89b-42d3-a456-426614174000'
 const created={event_id:eventId,event_type:'journey.created',occurred_at:'2026-10-23T12:00:00.000Z',journey:{id:'j1'}}
 
 describe('contrato de eventos da Jornada',()=>{
+  it('preserva o nome informado ao gerar o convite',()=>{
+    const result=parseJourneyEvent({...created,journey:{id:'j1',client_name:'  Ana Silva  ',contact_name:null}})
+    expect(result).toMatchObject({success:true,data:{journey:{client_name:'Ana Silva',contact_name:null}}})
+  })
   it('valida segredo dedicado',()=>{process.env.JOURNEY_EVENTS_SECRET='events';expect(isValidJourneyEventsSecret(null)).toBe(false);expect(isValidJourneyEventsSecret('wrong')).toBe(false);expect(isValidJourneyEventsSecret('events')).toBe(true)})
   it('aceita todos os eventos suportados',()=>{expect(parseJourneyEvent(created).success).toBe(true);expect(parseJourneyEvent({...created,event_type:'journey.shared'}).success).toBe(true);expect(parseJourneyEvent({...created,event_type:'journey.started'}).success).toBe(true);expect(parseJourneyEvent({...created,event_type:'journey.progress',journey:{id:'j1',progress:60}}).success).toBe(true);expect(parseJourneyEvent({...created,event_type:'journey.completed',journey:{id:'j1',progress:100},diagnostic:{summary:{score:8},result_reference:'result-1'}}).success).toBe(true);expect(parseJourneyEvent({...created,event_type:'journey.revoked'}).success).toBe(true);expect(parseJourneyEvent({...created,event_type:'journey.expired'}).success).toBe(true)})
   it('exige event_id UUID e progresso válido',()=>{expect(parseJourneyEvent({...created,event_id:'e1'}).success).toBe(false);expect(parseJourneyEvent({...created,event_type:'journey.progress',journey:{id:'j1',progress:101}}).success).toBe(false);expect(parseJourneyEvent({event_type:'journey.unknown'}).success).toBe(false)})
